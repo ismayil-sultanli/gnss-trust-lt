@@ -238,7 +238,7 @@ def main():
                            "all signals usable" if all(x == "usable" for x in chk["status"].values())
                            else verdict_bands(chk["status"])))
             out.append({"start": iso(start), "end": iso(start + HOUR), "source": "air", "type": "spoofing",
-                        "h3": [c], "severity": "high", "air": {"spoof_aircraft": sp},
+                        "h3": [c], "severity": "high" if sp >= 2 else "medium", "air": {"spoof_aircraft": sp},
                         "verdict": f"Possible GNSS spoofing: {sp} aircraft reported an impossible position jump "
                                    f"(> 1,200 km/h) — treat satellite positions here as untrusted{gtxt}"})
 

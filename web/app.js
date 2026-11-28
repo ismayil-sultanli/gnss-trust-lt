@@ -25,13 +25,15 @@ const S = { hours: [], idx: 0, air: null, airIdx: new Map(), grid: null, gst: nu
 
 const $ = (id) => document.getElementById(id);
 const fmt = (ms) => new Date(ms).toISOString().slice(0, 16).replace("T", " ");
+// Lithuanian local time (EET/EEST) for non-expert users; UTC stays the reference
+const fmtLT = (ms) => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Vilnius", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(ms));
 const fmtDay = (ms) => new Date(ms).toISOString().slice(5, 16).replace("T", " ");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const n0 = (x) => Math.round(x).toLocaleString("en-US");
 
 function alertMsg(text) {
   const d = document.createElement("div");
-  d.textContent = "⚠ " + text;
+  d.textContent = text;
   $("alerts").appendChild(d);
 }
 
@@ -122,24 +124,25 @@ function positionHtml(st, h) {
     `<li><span>Galileo-only position scatter (95 %)</span><span>${r.galileo.scatter_horiz_p95_m ?? r.galileo.horiz_p95_m} m</span></li>` +
     `<li><span>GPS vs Galileo disagreement (95 %)</span><span>${r.gps_vs_galileo_horiz_p95_m} m</span></li></ul>` +
     `<div class="note">Scatter = spread around the mean position (frame-independent). Offset from the station marker ≈ ${Math.round(Math.hypot(...r.galileo.mean_offset_en_m || [0, 0]) * 10) / 10} m, the same for both systems (reference-frame difference, not an error of either).</div>` +
-    `<div class="note">${ok ? "✅ Both constellations agree with the station's known position — no sign of spoofing on the ground." :
-      "⚠️ GPS and Galileo positions disagree — possible spoofing or strong interference."}</div>`;
+    `<div class="verdict ${ok ? "good" : "crit"}"><span class="mark ${ok ? "good" : "crit"}">${ok ? "✓" : "!"}</span><span>${ok ? "GPS and Galileo positions agree. No sign of spoofing at this station." :
+      "GPS and Galileo positions disagree. Possible spoofing or strong interference."}</span></div>`;
 }
 
-const DEV_ICON = { usable: "✅", degraded: "⚠️", unreliable: "⛔" };
+const MARK = { good: "✓", warn: "!", crit: "!", none: "?" };
+const markHtml = (cls) => `<span class="mark ${cls}" aria-hidden="true">${MARK[cls]}</span>`;
 function devicesHtml(bands) {
   if (!bands || !Object.keys(bands).length || typeof deviceVerdicts !== "function") return "";
   const d = deviceVerdicts(bands);
   const key = { "Phone / basic drone (single-frequency L1/E1)": "dev_l1", "Dual-frequency phone / drone (L1 + L5/E5a)": "dev_dual",
     "RTK / survey / precision farming (multi-band)": "dev_rtk", "Aviation (GPS L1 C/A + EGNOS)": "dev_avi" };
   return d.length ? `<div class="card-label" style="margin-top:10px">${esc(T("dev_title"))}</div><ul class="devices">` +
-    d.map((x) => `<li class="dev-${x.status}"><span>${DEV_ICON[x.status]} ${esc(key[x.device] ? T(key[x.device]) : x.device)}</span><span>${esc(T(x.status))}</span><small>${esc(x.why)}</small></li>`).join("") + "</ul>" : "";
+    d.map((x) => `<li><span>${esc(key[x.device] ? T(key[x.device]) : x.device)}</span><span class="status-tag ${x.status}">${esc(T(x.status))}</span><small>${esc(x.why)}</small></li>`).join("") + "</ul>" : "";
 }
 
 /** Interference floor (line of sight): lowest degraded altitude and healthy aircraft below it. */
 function floorText(p, sep) {
   if (p.floor == null) return "";
-  const fl = "FL" + String(Math.round(p.floor / 100)).padStart(3, "0");
+  const fl = p.floor < 1500 ? `near ground (${Math.max(0, Math.round(p.floor / 100) * 100)} ft)` : "FL" + String(Math.round(p.floor / 100)).padStart(3, "0");
   if (p.okBelow >= 2) return `${sep}Affected only from ${fl} up; ${p.okBelow} aircraft below stayed OK → low-altitude drones and ground users likely less exposed`;
   return `${sep}Lowest affected aircraft at ${fl}` + (p.okBelow === 1 ? " (1 aircraft below stayed OK — too few to conclude)" : " (no healthy aircraft below to compare)");
 }
@@ -197,11 +200,17 @@ function drawHexes() {
           `GPSJam daily (24 h): <b>${p.pct}%</b> of ${p.n} aircraft with low accuracy`;
         if (p.pct == null) return `Not enough aircraft (${p.n} &lt; 3)`;
         return `<b>${p.pct}%</b> of ${p.n} aircraft with degraded GNSS` + floorText(p, "<br>") +
-          (p.spoof ? `<br>⚠ ${p.spoof} aircraft with impossible position jump` : "");
+          (p.spoof ? `<br><b>Possible spoofing:</b> ${p.spoof} aircraft with an impossible position jump` : "");
       }, { sticky: true });
     },
   }).addTo(map);
   spoofLayer = L.layerGroup().addTo(map);
+}
+
+const ST_SYM = { usable: "✓", degraded: "!", unreliable: "✕", none: "–" };
+function stationIcon(status) {
+  return L.divIcon({ className: "", iconSize: [20, 20], iconAnchor: [10, 10],
+    html: `<div class="station-marker" style="background:${STATUS_COLOR[status]}">${ST_SYM[status]}</div>` });
 }
 
 function drawStations() {
@@ -209,12 +218,12 @@ function drawStations() {
   stationLayer = L.layerGroup().addTo(map);
   for (const f of S.gst.features) {
     const p = f.properties, [lon, lat] = f.geometry.coordinates;
-    const m = L.circleMarker([lat, lon], { radius: 9, weight: 3, color: "#ffffff", fillColor: STATUS_COLOR.none, fillOpacity: 1 });
+    const m = L.marker([lat, lon], { icon: stationIcon("none"), keyboard: false, riseOnHover: true });
     m.bindTooltip(() => {
       const s = stationStatus(p.station_id, S.hours[S.idx]);
       return `<b>${esc(p.name)}</b> (${esc(p.country)}) — ${esc(s.verdict)}`;
     });
-    m.on("click", () => selectStation(p.station_id));
+    m.on("click", () => { selectStation(p.station_id); showTab("station"); });
     m.addTo(stationLayer);
     stationMarkers[p.station_id] = m;
   }
@@ -229,7 +238,7 @@ function drawSites() {
     if (p.type === "town") continue;  // searchable only — keeps the map readable
     const m = L.marker([lat, lon], { icon: L.divIcon({ className: "site-icon " + p.type, html: icon[p.type] || "●", iconSize: [16, 16] }) })
       .bindTooltip(esc(p.name), { direction: "right", offset: [8, 0], className: p.type === "city" ? "site-label" : "" ,
-                                  permanent: p.type === "city" || p.type === "port" });
+                                  permanent: p.type === "city" });
     m.on("click", () => checkPlace(f));
     m.addTo(siteLayer);
   }
@@ -238,8 +247,9 @@ function drawSites() {
 // ------------------------------------------------------------------ update per hour
 function update() {
   const h = S.hours[S.idx];
-  $("timelabel").textContent = fmt(h) + " UTC";
-  $("now-time").textContent = `${fmt(h)}–${fmt(h + HOUR).slice(11)}`;
+  $("timelabel").textContent = `${fmtLT(h)} LT · ${fmt(h).slice(11)} UTC`;
+  $("now-time").textContent = `${fmtLT(h)}–${fmtLT(h + HOUR).slice(-5)} LT  (${fmt(h).slice(11)} UTC)`;
+  updateStatusStrip(h);
 
   // air
   let red = 0, withData = 0;
@@ -254,7 +264,7 @@ function update() {
       if (p.pct != null) { withData++; if (p.pct >= S.air.thresholds.red) red++; }
       if (p.spoof > 0) {
         const [lon, lat] = layer.feature.properties.center;
-        L.marker([lat, lon], { icon: L.divIcon({ className: "spoof-marker", html: "⚠", iconSize: [28, 28] }), interactive: false }).addTo(spoofLayer);
+        L.marker([lat, lon], { icon: L.divIcon({ className: "spoof-marker", html: "!", iconSize: [26, 26] }), interactive: false }).addTo(spoofLayer);
       }
     });
   }
@@ -287,7 +297,7 @@ function update() {
   let degraded = 0, known = 0;
   for (const [st, m] of Object.entries(stationMarkers)) {
     const s = stationStatus(st, h);
-    m.setStyle({ fillColor: STATUS_COLOR[s.status] });
+    if (m._gtlStatus !== s.status) { m.setIcon(stationIcon(s.status)); m._gtlStatus = s.status; }
     if (s.status !== "none") known++;
     if (s.status === "degraded" || s.status === "unreliable") degraded++;
   }
@@ -304,7 +314,7 @@ function update() {
 
 function updateImpact(h, hasAir) {
   const body = $("impact-body");
-  if (!S.impact) return;
+  if (!S.impact) { body.textContent = "Impact data not available."; return; }
   if (!hasAir) { body.className = "waiting"; body.textContent = "No air data for this hour."; return; }
   let crop = 0, built = 0, pop = 0, cells = 0, ltCells = 0, ltPop = 0;
   for (const [id, v] of Object.entries(S.impact.cells || {})) {
@@ -315,14 +325,59 @@ function updateImpact(h, hasAir) {
     }
   }
   body.className = "";
-  body.innerHTML = cells
-    ? `<div class="kpis"><div class="kpi"><div class="kpi-val">${n0(pop)}</div><div class="kpi-lab">people</div></div>` +
-      `<div class="kpi"><div class="kpi-val">${n0(crop)}</div><div class="kpi-lab">ha cropland</div></div>` +
-      `<div class="kpi"><div class="kpi-val">${n0(built)}</div><div class="kpi-lab">ha built-up</div></div></div>` +
-      `<div class="note">Living / farming under the ${cells} interference cell(s) this hour` +
-      (ltCells ? ` — ${ltCells} in the Lithuania focus area (${n0(ltPop)} people).` : " — none in the Lithuania focus area.") +
-      `<br>Sources: ESA WorldCover 2021 (Sentinel-1/2), GHSL population 2025.</div>`
-    : `<div class="hint">No interference cell this hour.</div>`;
+  let ltCrop = 0;
+  for (const [id, v] of Object.entries(S.impact.cells || {})) {
+    const p = airPct(id, h);
+    if (v.lt_focus && p.pct != null && p.pct >= S.air.thresholds.red) ltCrop += v.cropland_ha || 0;
+  }
+  const daily = airSrcAt(h) === "gpsjam" ? " (daily GPSJam map)" : "";
+  body.className = "";
+  body.innerHTML = `<div class="kpis"><div class="kpi"><div class="kpi-val">${n0(ltPop)}</div><div class="kpi-lab">people in Lithuania area</div></div>` +
+      `<div class="kpi"><div class="kpi-val">${n0(ltCrop)}</div><div class="kpi-lab">ha cropland in Lithuania area</div></div>` +
+      `<div class="kpi"><div class="kpi-val">${ltCells}</div><div class="kpi-lab">affected cells in Lithuania area</div></div></div>` +
+      `<div class="note">Under air cells with interference this hour${daily}. Whole Baltic region: ${cells} cells, ${n0(pop)} people, ${n0(crop)} ha cropland.` +
+      ` Sources: ESA WorldCover 2021 (Copernicus Sentinel-1/2), GHSL population 2025.</div>`;
+}
+
+// ------------------------------------------------------------------ tabs + status strip
+function showTab(name) {
+  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === name)));
+  document.querySelectorAll(".tabpanel").forEach((p) => { p.hidden = p.dataset.panel !== name; });
+}
+const LT_STATIONS = ["VLNS00LTU", "VAIN00LVA", "DLKS00LVA", "SWKI00POL"];  // in or right next to Lithuania
+function ltCells() {
+  if (!S._lt) S._lt = S.impact ? Object.keys(S.impact.cells).filter((c) => S.impact.cells[c].lt_focus)
+    : (S.grid ? S.grid.features.filter((f) => { const [x, y] = f.properties.center; return x >= 20.5 && x <= 27 && y >= 53.7 && y <= 56.6; }).map((f) => f.properties.h3) : []);
+  return S._lt;
+}
+function pill(cls, html) { return `<span class="pill ${cls}">${html}</span>`; }
+function updateStatusStrip(h) {
+  $("status-when").textContent = `${T("st_lt")} · ${fmtLT(h)} LT`;
+  const out = [];
+  // air over the Lithuania focus area
+  let red = 0, amber = 0, data = 0, spoof = 0, src = airSrcAt(h);
+  for (const c of ltCells()) {
+    const a = airPct(c, h);
+    if (a.pct != null) { data++; if (a.pct >= 10) red++; else if (a.pct >= 2) amber++; }
+    for (let k = 0; k < 24; k++) { const b = airPct(c, h - k * HOUR); if (b.src === "live" && b.spoof) spoof += b.spoof; }
+  }
+  const daily = src === "gpsjam" ? ` <span>(${T("st_daily")})</span>` : "";
+  if (!data) out.push(pill("na", T("st_air_none")));
+  else if (red) out.push(pill("bad", T("st_air_bad", { n: red }) + daily));
+  else if (amber) out.push(pill("warn", T("st_air_warn", { n: amber }) + daily));
+  else out.push(pill("ok", T("st_air_ok", { n: data }) + daily));
+  // ground stations in / next to Lithuania
+  const st = LT_STATIONS.filter((x) => stationMarkers[x]).map((x) => stationStatus(x, h).status);
+  const known = st.filter((x) => x !== "none");
+  if (!known.length) out.push(pill("na", T("st_gnd_none")));
+  else if (known.includes("unreliable")) out.push(pill("bad", T("st_gnd_bad")));
+  else if (known.includes("degraded")) out.push(pill("warn", T("st_gnd_warn")));
+  else out.push(pill("ok", T("st_gnd_ok", { n: known.length })));
+  // spoofing signs in the last 24 h (live data)
+  out.push(spoof ? pill("bad", T("st_spoof", { n: spoof })) : pill("ok", T("st_nospoof")));
+  // advice
+  if (red || known.includes("unreliable")) out.push(pill("na", T("st_advice")));
+  $("lt-status").innerHTML = out.join("");
 }
 
 // ------------------------------------------------------------------ station panel + chart
@@ -408,13 +463,13 @@ function renderStation() {
   S.chart = new Chart($("chart"), cfg);
 
   const cls = { usable: "good", degraded: "warn", unreliable: "crit", none: "none" }[res.status];
-  const icon = { usable: "✅", degraded: "⚠️", unreliable: "⛔", none: "…" }[res.status];
+  const icon = markHtml(cls);
   const head = res.event
     ? `Event ${fmt(Date.parse(res.event.start)).slice(11)}–${fmt(Date.parse(res.event.end)).slice(11)} UTC (detected on 1-min data)`
     : (res.status === "none" ? "" : "Hourly mean vs normal");
   const rows = BAND_ORDER.filter((b) => res.bands[b]).map((b) =>
     `<li><span>${BAND_LABEL[b]} — ${res.bands[b]}</span><span>${res.drops[b] == null ? "n/a" : (res.drops[b] > 0 ? "+" : "") + res.drops[b] + " dB-Hz"}</span></li>`).join("");
-  $("station-verdict").innerHTML = `<div class="verdict ${cls}"><span>${icon}</span><span>${esc(res.verdict)}</span></div>` +
+  $("station-verdict").innerHTML = `<div class="verdict ${cls}">${icon}<span>${esc(res.verdict)}</span></div>` +
     (head ? `<div class="note">${esc(head)}</div>` : "") + (rows ? `<ul class="bands">${rows}</ul>` : "") + devicesHtml(res.bands) + positionHtml(st, h);
 }
 
@@ -423,15 +478,17 @@ function renderEvents() {
   const body = $("events-body");
   if (!S.events.length) {
     body.className = "hint";
-    body.textContent = S.eventsSource ? "No interference events detected in the loaded data." : "⏳ waiting for events data.";
+    body.textContent = S.eventsSource ? "No interference events in the loaded data." : "Events data not available.";
     return;
   }
   body.className = "";
   const name = (id) => (S.gst.features.find((f) => f.properties.station_id === id) || { properties: { name: id } }).properties.name;
-  const kind = (e) => e.type === "spoofing" ? "⚠ Possible spoofing" : e.source === "both" ? "Air + ground" :
+  const kind = (e) => e.type === "spoofing" ? "Possible spoofing" : e.source === "both" ? "Air + ground" :
     e.source === "ground" ? "Ground · " + name(e.station_id) : "Air";
   const order = { high: 0, medium: 1, low: 2 };
-  const list = S.events.slice().sort((a, b) => Date.parse(b.start) - Date.parse(a.start) || order[a.severity] - order[b.severity]);
+  // strongest evidence first: measured on the ground > air with ground cross-check > air only > spoofing flags
+  const rank = (e) => (e.source !== "air" ? 0 : e.type === "spoofing" ? 3 : e.ground_check && e.ground_check.status === "clean" ? 1 : 2);
+  const list = S.events.slice().sort((a, b) => rank(a) - rank(b) || order[a.severity] - order[b.severity] || Date.parse(b.start) - Date.parse(a.start));
   const nAir = S.events.filter((e) => e.source === "air" && e.type !== "spoofing").length;
   const nSp = S.events.filter((e) => e.type === "spoofing").length;
   const nG = S.events.filter((e) => e.source !== "air").length;
@@ -441,6 +498,9 @@ function renderEvents() {
         <div class="ev-head"><span>${esc(e.event_id || "")} · ${fmt(Date.parse(e.start))} UTC · ${e.duration_min ?? ""} min</span><span class="sev ${esc(e.severity)}">${esc(e.severity)}</span></div>
         <div class="ev-title">${esc(kind(e))}</div>
         <div class="ev-verdict">${esc(e.verdict)}</div></div>`).join("");
+  const tabEv = document.querySelector('.tab[data-tab="events"]');
+  if (tabEv) tabEv.innerHTML = `${esc(T("tab_events"))}<span class="badge">${S.events.length}</span>`;
+  body.className = "";
   body.querySelectorAll(".ev").forEach((el) => {
     const go = () => jumpTo(Date.parse(el.dataset.start), el.dataset.st, S.events[+el.dataset.i]);
     el.addEventListener("click", go);
@@ -449,6 +509,7 @@ function renderEvents() {
 }
 
 function jumpTo(ms, st, ev) {
+  showTab(st ? "station" : "overview");
   const h = Math.floor(ms / HOUR) * HOUR;
   const i = S.hours.indexOf(h);
   if (i >= 0) { S.idx = i; $("slider").value = i; }
@@ -517,24 +578,25 @@ function placeVerdict(f, h) {
   }
   const gsAsOf = gs && gs.status !== "none" && gsHour !== h ? ` (as of ${fmt(gsHour).slice(11)} UTC — newer data not published yet)` : "";
 
-  let cls, icon, head;
-  if (spoof24) { cls = "crit"; icon = "⛔"; head = T("h_spoof"); }
-  else if (redNow) { cls = "crit"; icon = "⚠️"; head = T("h_now"); }
-  else if (redHours) { cls = "warn"; icon = "⚠️"; head = T("h_hours", { n: redHours }); }
-  else if (!dataHours && badSeen) { cls = "warn"; icon = "⚠️"; head = T("h_sparse", { b: badSeen, s: seen }); }
-  else if (dataHours >= 3) { cls = "good"; icon = "✅"; head = T("h_clean"); }
+  let cls, head;
+  if (spoof24) { cls = "crit"; head = T("h_spoof"); }
+  else if (redNow) { cls = "crit"; head = T("h_now"); }
+  else if (redHours) { cls = "warn"; head = T("h_hours", { n: redHours }); }
+  else if (!dataHours && badSeen) { cls = "warn"; head = T("h_sparse", { b: badSeen, s: seen }); }
+  else if (dataHours >= 3) { cls = "good"; head = T("h_clean"); }
   else if (gjNear.data) {
     // no live data for this place/time: GPSJam daily map of that UTC day (24 h, independent network)
-    if (gjNear.red) { cls = "warn"; icon = "⚠️"; head = T("h_gj_red", { day: gjNear.day, red: gjNear.red, n: gjNear.data }); }
-    else { cls = "good"; icon = "✅"; head = T("h_gj_clean", { day: gjNear.day, n: gjNear.data }); }
+    if (gjNear.red) { cls = "warn"; head = T("h_gj_red", { day: gjNear.day, red: gjNear.red, n: gjNear.data }); }
+    else { cls = "good"; head = T("h_gj_clean", { day: gjNear.day, n: gjNear.data }); }
   }
   else if (gs && gs.status === "usable") {
     // only a distant ground station and few aircraft: do not show a confident green
-    cls = "none"; icon = "≈";
+    cls = "none";
     head = T("h_thin", { name: best.name, d: Math.round(best.d), s: seen });
   }
-  else { cls = "none"; icon = "…"; head = T("h_unknown", { r: PLACE_KM }); }
-  if (gs && (gs.status === "unreliable" || gs.status === "degraded") && cls !== "crit") { cls = "crit"; icon = "⚠️"; }
+  else { cls = "none"; head = T("h_unknown", { r: PLACE_KM }); }
+  if (gs && (gs.status === "unreliable" || gs.status === "degraded") && cls !== "crit") cls = "crit";
+  const icon = markHtml(cls);
 
   const facts = [
     `Air (aircraft within ${PLACE_KM} km, last 24 h to ${fmt(h + HOUR).slice(11)} UTC): ` +
@@ -560,10 +622,12 @@ function checkPlace(f, fly = true) {
   const { cls, icon, head, facts, best, gs: gsv } = placeVerdict(f, h);
   $("search-card").hidden = false;
   $("search-title").textContent = `${T("lab_place")} · ${p.name}`;
-  $("search-body").innerHTML = `<div class="big-verdict ${cls}"><span>${icon}</span><span>${esc(head)}</span></div>` +
+  $("search-body").className = "";
+  $("search-body").innerHTML = `<div class="big-verdict ${cls}">${icon}<span>${esc(head)}</span></div>` +
     `<ul class="facts">${facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` +
     (gsv && gsv.status !== "none" ? devicesHtml(gsv.bands).replace(esc(T("dev_title")), `${esc(T("dev_title"))} (${esc(best.name)})`) : "");
   S.place = f;
+  if (fly) showTab("place");
   if (map && fly) map.flyTo([lat, lon], 8, { duration: 0.8 });
   if (best) selectStation(best.id);
 }
@@ -623,12 +687,14 @@ function buildTimeline() {
 function togglePlay() {
   const btn = $("play");
   if (S.timer) { clearInterval(S.timer); S.timer = null; btn.textContent = "▶"; btn.setAttribute("aria-label", "Play"); return; }
-  if (S.idx >= S.hours.length - 1) S.idx = 0;
+  // play the 24 hours ending at the selected hour (or starting there when looking back in history)
+  const end = Math.min(S.hours.length - 1, S.idx >= S.hours.length - 2 ? S.idx : S.idx + 23);
+  S.idx = Math.max(0, end - 23); $("slider").value = S.idx; update();
   btn.textContent = "⏸"; btn.setAttribute("aria-label", "Pause");
   S.timer = setInterval(() => {
-    if (S.idx >= S.hours.length - 1) { togglePlay(); return; }
+    if (S.idx >= end) { togglePlay(); return; }
     S.idx++; $("slider").value = S.idx; update();
-  }, 500);
+  }, 300);
 }
 
 // ------------------------------------------------------------------ freshness chips
@@ -637,13 +703,13 @@ function freshness() {
   const now = Date.now();
   if (S.air) {
     const last = Date.parse(S.air.meta.last_poll), age = (now - last) / 60e3;
-    chip(`Air: last poll ${fmt(last).slice(5)} UTC${age > AIR_STALE_MIN ? ` (${Math.round(age / 60)} h old)` : ""}`, age > AIR_STALE_MIN ? "stale" : "");
-  } else chip("Air: missing", "missing");
+    chip(`Air data ${fmtLT(last).slice(-5)} LT${age > AIR_STALE_MIN ? ` · ${Math.round(age / 60)} h old` : ""}`, age > AIR_STALE_MIN ? "stale" : "");
+  } else chip("Air data missing", "missing");
   if (S.gts) {
     const last = Math.max(...Object.values(S.gts.stations).map((s) => Date.parse(s.t[s.t.length - 1]))), age = (now - last) / 60e3;
-    chip(`Ground: up to ${fmt(last).slice(5)} UTC${age > GROUND_STALE_MIN ? ` (${Math.round(age / 60)} h old)` : ""}`, age > GROUND_STALE_MIN ? "stale" : "");
-  } else chip("Ground: missing", "missing");
-  if (!S.impact) chip("Impact: waiting", "stale");
+    chip(`Ground data ${fmtLT(last).slice(-5)} LT${age > GROUND_STALE_MIN ? ` · ${Math.round(age / 60)} h old` : ""}`, age > GROUND_STALE_MIN ? "stale" : "");
+  } else chip("Ground data missing", "missing");
+  if (!S.impact) chip("Impact data missing", "missing");
 }
 
 // ------------------------------------------------------------------ offline (RRT rule 2)
@@ -652,7 +718,7 @@ function offlineBanner() {
   const cached = S.fromCache;
   if (!navigator.onLine || cached) {
     b.hidden = false;
-    b.textContent = (navigator.onLine ? "⚠ Showing cached data" : "📴 Offline") +
+    b.textContent = (navigator.onLine ? "Showing cached data" : "Offline") +
       (cached ? ` — data saved on this device at ${fmt(Date.parse(cached))} UTC` : " — no cached data yet") +
       ". The map background may be incomplete; verdicts below still work.";
   } else b.hidden = true;
@@ -764,12 +830,14 @@ function applyHash() {
   window.addEventListener("offline", offlineBanner);
   $("pack").addEventListener("click", downloadPack);
   $("about-btn").addEventListener("click", () => $("about").showModal());
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
+  if (window.innerWidth < 900) { const lg = document.querySelector(".legend"); if (lg) lg.open = false; }
   applyStaticI18n();
   $("lang-btn").textContent = T("lang_btn");
   $("lang-btn").addEventListener("click", () => {
     setLang(LANG === "lt" ? "en" : "lt");
     $("lang-btn").textContent = T("lang_btn");
-    if (S.hours.length) { if (S.place) checkPlace(S.place, false); else update(); if (S.station && !S.place) renderStation(); }
+    if (S.hours.length) { renderEvents(); if (S.place) checkPlace(S.place, false); else update(); if (S.station && !S.place) renderStation(); }
   });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch((e) => console.warn("SW not registered:", e));
   if (typeof L !== "undefined") {

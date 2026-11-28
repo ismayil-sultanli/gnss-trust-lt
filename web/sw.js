@@ -2,7 +2,7 @@
    App shell & data: network first (always fresh when online), cached copy when offline.
    Cached data responses carry X-GTL-Cached-At so the page can say how old they are.
    Map tiles and CDN libraries: cache first (tiles you have looked at stay available offline). */
-const SHELL = "gtl-shell-v4", DATA = "gtl-data-v1", TILES = "gtl-tiles-v1";
+const SHELL = "gtl-shell-v5", DATA = "gtl-data-v1", TILES = "gtl-tiles-v1";
 const MAX_TILES = 800;
 const CDN = [
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",
@@ -82,6 +82,7 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   if (url.pathname.includes("/data/") && /\.(geo)?json$/.test(url.pathname)) e.respondWith(networkFirstData(req));
   else if (url.hostname === "tile.openstreetmap.org") e.respondWith(cacheFirst(req, TILES, MAX_TILES));
-  else if (url.hostname === "cdnjs.cloudflare.com") e.respondWith(cacheFirst(req, SHELL));
+  else if (url.hostname === "cdnjs.cloudflare.com" || url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com")
+    e.respondWith(cacheFirst(req, SHELL));
   else if (url.origin === self.location.origin) e.respondWith(networkFirstShell(req));
 });

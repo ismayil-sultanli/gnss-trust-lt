@@ -4,77 +4,87 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GNSS Trust LT</title>
-<meta name="description" content="Where and when GNSS can't be trusted around Lithuania — in the air and on the ground — and which signal still works.">
+<meta name="description" content="Where and when satellite positioning cannot be trusted around Lithuania, in the air and on the ground, and which signal still works.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#1f2a44">
+<meta name="theme-color" content="#13203a">
 </head>
 <body>
 <header class="top">
-  <div class="brand">
-    <h1>GNSS Trust LT</h1>
-    <p class="tag" data-i18n="tag">Where GNSS can't be trusted — in the air and on the ground — and which signal still works</p>
-  </div>
+  <a class="brand" href="./" aria-label="GNSS Trust LT home">
+    <img src="icon.svg" alt="" width="30" height="30">
+    <span class="brand-text"><span class="brand-name">GNSS Trust LT</span>
+      <span class="tag" data-i18n="tag">Satellite positioning status for Lithuania</span></span>
+  </a>
   <form id="search" class="search" role="search" autocomplete="off">
-    <input id="q" type="search" list="sites" placeholder="Search a place, e.g. Klaipėda" data-i18n-ph="search_ph" aria-label="Search a place">
+    <input id="q" type="search" list="sites" placeholder="Check a place, e.g. Klaipėda" data-i18n-ph="search_ph" aria-label="Check a place">
     <datalist id="sites"></datalist>
-    <button class="btn" type="submit" data-i18n="check">Check</button>
+    <button class="btn btn-primary" type="submit" data-i18n="check">Check</button>
   </form>
-  <div id="freshness" class="freshness" aria-live="polite"></div>
-  <button id="about-btn" class="btn btn-about" type="button" aria-haspopup="dialog" data-i18n="about">ⓘ About &amp; methods</button>
-  <button id="lang-btn" class="btn btn-about" type="button" aria-label="Language / Kalba">LT</button>
+  <div class="top-right">
+    <div id="freshness" class="freshness" aria-live="polite"></div>
+    <button id="lang-btn" class="btn btn-ghost" type="button" aria-label="Language / Kalba">LT</button>
+    <button id="about-btn" class="btn btn-ghost" type="button" aria-haspopup="dialog" data-i18n="about">Methods</button>
+  </div>
 </header>
 
+<section class="status-strip" aria-label="Current status in Lithuania">
+  <div class="status-when" id="status-when">—</div>
+  <div class="status-items" id="lt-status" aria-live="polite"></div>
+</section>
+
 <dialog id="about" class="about" aria-labelledby="about-title">
-  <form method="dialog"><button class="btn about-close" aria-label="Close">✕</button></form>
+  <form method="dialog"><button class="btn btn-ghost about-close" aria-label="Close">Close</button></form>
   <h2 id="about-title">About GNSS Trust LT</h2>
-  <p>A public decision layer that shows <b>where and when satellite positioning (GNSS) can't be trusted</b>
-  around Lithuania — in the air and on the ground — <b>who is affected</b>, and <b>which signal still works</b>.
+  <p>A public decision layer that shows <b>where and when satellite positioning (GNSS) cannot be trusted</b>
+  around Lithuania, in the air and on the ground, <b>who is affected</b>, and <b>which signal still works</b>.
   Built during the CASSINI Hackathon Kaunas 2026 (Challenge #1) on real, open data only.</p>
 
   <h3>Data</h3>
   <table class="about-t">
     <tr><th>Layer</th><th>Source</th><th>Update</th></tr>
-    <tr><td>Air</td><td>Aircraft ADS-B position quality (NACp/NIC), <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> live API (ODbL) and, when it rate-limits, <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> open data (non-commercial) — both community receiver networks</td><td>every 60 s, published every 30 min</td></tr>
-    <tr><td>Air history</td><td><a href="https://gpsjam.org" target="_blank" rel="noopener">GPSJAM</a> daily maps (John Wiseman; ADS-B Exchange / airplanes.live data), same H3 grid — used for the days before our live collection and as an <b>independent check</b> of our live layer (see <code>data/validation.json</code>)</td><td>daily, after 00:00 UTC</td></tr>
-    <tr><td>Ground</td><td>RINEX observations of EUREF Permanent Network stations (<a href="https://www.epncb.oma.be/" target="_blank" rel="noopener">EPN</a>, BKG data centre): signal strength C/N0 of GPS L1/L2/L5, Galileo E1/E5a/E5b/E6 and <b>EGNOS</b> L1 (geostationary PRN 123/136, tracked at Virolahti and Visby)</td><td>daily files + hourly near-real-time files (~1–2 h latency)</td></tr>
+    <tr><td>Air</td><td>Aircraft ADS-B position quality (NACp/NIC), <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> live API (ODbL) and, when it rate-limits, <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> open data (non-commercial). Both are community receiver networks.</td><td>every 60 s, published every 30 min</td></tr>
+    <tr><td>Air history</td><td><a href="https://gpsjam.org" target="_blank" rel="noopener">GPSJAM</a> daily maps (John Wiseman; ADS-B Exchange / airplanes.live data) on the same H3 grid. Used for the days before our live collection and as an <b>independent check</b> of our live layer (<code>data/validation.json</code>).</td><td>daily, after 00:00 UTC</td></tr>
+    <tr><td>Ground</td><td>RINEX observations of EUREF Permanent Network stations (<a href="https://www.epncb.oma.be/" target="_blank" rel="noopener">EPN</a>, BKG data centre): signal strength C/N0 of GPS L1/L2/L5, Galileo E1/E5a/E5b/E6 and <b>EGNOS</b> L1 (PRN 123/136, at Virolahti and Visby). GPS-only and Galileo-only positions are computed at every station.</td><td>daily + hourly files (1–2 h latency)</td></tr>
     <tr><td>Impact</td><td><b>Copernicus</b>: ESA WorldCover 2021 (Sentinel-1/2) land cover; GHSL GHS-POP 2025 population (JRC / Copernicus EMS)</td><td>static</td></tr>
     <tr><td>Places</td><td>© OpenStreetMap contributors (ODbL), via Overpass; map tiles © OpenStreetMap</td><td>static</td></tr>
   </table>
 
   <h3>Method</h3>
   <ul>
-    <li><b>Air:</b> per H3 cell (≈40 km) and UTC hour, share of aircraft reporting NACp &lt; 8 (position worse than 93 m), computed like GPSJam as (degraded − 1) / all, so a single aircraft never colours a cell.
-      Only aircraft that report their own GNSS (no MLAT/TIS-B), ADS-B v1+, airborne, fresh positions; light aircraft that never
-      report good accuracy are treated as un-equipped. Colour needs ≥ 3 aircraft: green &lt; 2 %, yellow 2–10 %, red ≥ 10 %.</li>
-    <li><b>Spoofing check:</b> an aircraft whose reported position implies &gt; 1,200 km/h is flagged ⚠ at its last plausible position.
-      This is a signature, not proof.</li>
-    <li><b>Ground:</b> for each station and band, the mean C/N0 of the 6 strongest satellites is compared with the median of the
-      same sidereal time over 14 days. Event = ≥ 6 dB-Hz below normal for ≥ 3 min, or loss of lock. Band verdict:
+    <li><b>Air.</b> Per H3 cell (about 40 km) and UTC hour: share of aircraft reporting NACp &lt; 8 (position worse than 93 m), computed like GPSJam as (degraded − 1) / all, so a single aircraft never colours a cell.
+      Only aircraft reporting their own GNSS (no MLAT/TIS-B), ADS-B v1+, airborne, fresh positions. Light aircraft that never
+      report good accuracy are treated as un-equipped. A colour needs at least 3 aircraft: green &lt; 2 %, amber 2–10 %, red ≥ 10 %.</li>
+    <li><b>Spoofing check.</b> An aircraft whose reported positions imply more than 1,200 km/h within 5 minutes, with one of the two positions physically impossible, is flagged at its real position. This is a signature, not proof.</li>
+    <li><b>Ground.</b> For each station and band, the mean C/N0 of the 6 strongest satellites is compared with the median of the
+      same sidereal time over 14 days. Event: ≥ 6 dB-Hz below normal for ≥ 3 min, or loss of lock. Band status:
       usable &lt; 3, degraded 3–6, unreliable &gt; 6 dB-Hz down.</li>
-    <li><b>Fusion:</b> air and ground events within 150 km and overlapping in time are one incident; for air-only events the
-      nearest station's signals are checked for the same hours.</li>
+    <li><b>Fusion.</b> Air and ground events within 150 km that overlap in time form one incident. For air-only events the
+      nearest station is checked for the same hours.</li>
   </ul>
 
-  <h3>Limitations (read before acting)</h3>
+  <h3>Limitations</h3>
   <ul>
-    <li>Air data starts 28 Nov 2026 09:28 UTC (live collection); historical ADS-B was too large to download.</li>
-    <li>Only one ground station is inside Lithuania (Vilnius) and it tracks GPS only. A national network (LitPOS) would give much denser ground truth.</li>
-    <li>Reference stations have high-quality antennas: a clean station does not guarantee that a phone or tractor receiver nearby is fine.</li>
-    <li>Low traffic areas often have fewer than 3 aircraft per hour (grey = unknown, not "safe").</li>
+    <li>Our own air data starts on 28 Nov 2026 09:28 UTC; earlier days use the GPSJam daily map.</li>
+    <li>Only one EUREF station is inside Lithuania (Vilnius) and it tracks GPS only. A national network (LitPOS) would give denser ground truth.</li>
+    <li>Reference stations use high-quality antennas. A normal station does not guarantee that a phone or tractor receiver nearby is fine.</li>
+    <li>Low-traffic areas often have fewer than 3 aircraft per hour. Grey means unknown, not safe.</li>
   </ul>
 
   <h3>RRT design rules</h3>
   <ol class="rules">
-    <li><b>Positioning can lie</b> — spoofing check on aircraft tracks.</li>
-    <li><b>Network can be down</b> — works offline from cache; offline pack download.</li>
-    <li><b>More than one EU signal</b> — Galileo E1/E5a/E5b/E6 and EGNOS vs GPS per station.</li>
-    <li><b>Fail loudly</b> — freshness chips, "no data" states, validation before publishing.</li>
-    <li><b>Lithuanian conditions</b> — Lithuanian airspace, stations around Lithuania, Lithuanian places.</li>
+    <li><b>Positioning can lie:</b> spoofing check on aircraft tracks, GPS vs Galileo position check on the ground.</li>
+    <li><b>Network can be down:</b> works offline from cache; offline pack download.</li>
+    <li><b>More than one EU signal:</b> Galileo E1/E5a/E5b/E6 and EGNOS vs GPS at every station.</li>
+    <li><b>Fail loudly:</b> freshness labels, "no data" states, validation before publishing.</li>
+    <li><b>Lithuanian conditions:</b> Lithuanian airspace, stations around Lithuania, Lithuanian places.</li>
   </ol>
-  <p class="note">Source code: <a href="https://github.com/ismayil-sultanli/gnss-trust-lt" target="_blank" rel="noopener">github.com/ismayil-sultanli/gnss-trust-lt</a></p>
+  <p class="note">Verification report and source code: <a href="https://github.com/ismayil-sultanli/gnss-trust-lt" target="_blank" rel="noopener">github.com/ismayil-sultanli/gnss-trust-lt</a></p>
 </dialog>
 
 <div id="offline" class="offline" role="status" aria-live="polite" hidden></div>
@@ -83,68 +93,84 @@
 <main class="layout">
   <section class="mapwrap" aria-label="Map">
     <div id="map"></div>
-    <div class="legend" aria-label="Legend">
-      <div class="legend-title" data-i18n="leg_air">Aircraft with degraded GNSS (NACp &lt; 8), per hour</div>
-      <div class="legend-row"><span class="sw sw-good"></span><span data-i18n="leg_ok">OK &lt; 2 %</span></div>
-      <div class="legend-row"><span class="sw sw-warn"></span><span data-i18n="leg_some">Some interference 2–10 %</span></div>
-      <div class="legend-row"><span class="sw sw-crit"></span><span data-i18n="leg_int">Interference ≥ 10 %</span></div>
-      <div class="legend-row"><span class="sw sw-none"></span><span data-i18n="leg_nodata">No data (&lt; 3 aircraft)</span></div>
-      <div class="legend-row"><span class="spoof-icon" aria-hidden="true">⚠</span><span data-i18n="leg_spoof">Possible spoofing (impossible jump)</span></div>
-      <div class="legend-row"><span class="sw sw-dash"></span><span data-i18n="leg_dash">Dashed = GPSJam daily history</span></div>
-      <div class="legend-title legend-gap" data-i18n="leg_ground">Ground reference stations (EUREF)</div>
+    <details class="legend" open>
+      <summary data-i18n="legend">Legend</summary>
+      <div class="legend-title" data-i18n="leg_air">Aircraft with degraded GNSS, per hour</div>
+      <div class="legend-row"><span class="sw sw-good"></span><span data-i18n="leg_ok">Normal (&lt; 2 %)</span></div>
+      <div class="legend-row"><span class="sw sw-warn"></span><span data-i18n="leg_some">Some interference (2–10 %)</span></div>
+      <div class="legend-row"><span class="sw sw-crit"></span><span data-i18n="leg_int">Interference (≥ 10 %)</span></div>
+      <div class="legend-row"><span class="sw sw-none"></span><span data-i18n="leg_nodata">Too few aircraft</span></div>
+      <div class="legend-row"><span class="sw sw-dash"></span><span data-i18n="leg_dash">Daily history (GPSJam)</span></div>
+      <div class="legend-row"><span class="spoof-icon" aria-hidden="true">!</span><span data-i18n="leg_spoof">Possible spoofing</span></div>
+      <div class="legend-title legend-gap" data-i18n="leg_ground">Ground reference stations</div>
       <div class="legend-row"><span class="dot dot-good"></span><span data-i18n="leg_g_ok">All signals usable</span></div>
-      <div class="legend-row"><span class="dot dot-warn"></span><span data-i18n="leg_g_deg">Degraded (3–6 dB-Hz down)</span></div>
-      <div class="legend-row"><span class="dot dot-crit"></span><span data-i18n="leg_g_unr">Unreliable (&gt; 6 dB-Hz down)</span></div>
-      <div class="legend-row"><span class="dot dot-none"></span><span data-i18n="leg_g_none">No data for this hour</span></div>
-    </div>
+      <div class="legend-row"><span class="dot dot-warn"></span><span data-i18n="leg_g_deg">Degraded</span></div>
+      <div class="legend-row"><span class="dot dot-crit"></span><span data-i18n="leg_g_unr">Unreliable</span></div>
+      <div class="legend-row"><span class="dot dot-none"></span><span data-i18n="leg_g_none">No data this hour</span></div>
+    </details>
   </section>
 
   <aside class="panel" aria-label="Details">
-    <div class="card" id="search-card" hidden>
-      <div class="card-label" id="search-title">Place check</div>
-      <div id="search-body"></div>
-    </div>
-    <div class="card" id="now-card">
-      <div class="card-label" data-i18n="lab_hour">Selected hour (UTC)</div>
-      <div class="now-time" id="now-time">—</div>
-      <div class="kpis">
-        <div class="kpi"><div class="kpi-val" id="kpi-red">—</div><div class="kpi-lab" data-i18n="kpi_red">air cells with interference</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpi-cov">—</div><div class="kpi-lab" data-i18n="kpi_cov">air cells with data</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpi-st">—</div><div class="kpi-lab" data-i18n="kpi_st">ground stations degraded</div></div>
+    <nav class="tabs" role="tablist" aria-label="Panel sections">
+      <button role="tab" class="tab" data-tab="overview" aria-selected="true" data-i18n="tab_overview">Overview</button>
+      <button role="tab" class="tab" data-tab="place" aria-selected="false" data-i18n="tab_place">Place</button>
+      <button role="tab" class="tab" data-tab="station" aria-selected="false" data-i18n="tab_station">Station</button>
+      <button role="tab" class="tab" data-tab="events" aria-selected="false" data-i18n="tab_events">Events</button>
+    </nav>
+
+    <div class="tabpanel" data-panel="overview">
+      <div class="card" id="now-card">
+        <div class="card-label" data-i18n="lab_hour">Selected hour</div>
+        <div class="now-time" id="now-time">—</div>
+        <div class="kpis">
+          <div class="kpi"><div class="kpi-val" id="kpi-red">—</div><div class="kpi-lab" data-i18n="kpi_red">air cells with interference</div></div>
+          <div class="kpi"><div class="kpi-val" id="kpi-cov">—</div><div class="kpi-lab" data-i18n="kpi_cov">air cells with data</div></div>
+          <div class="kpi"><div class="kpi-val" id="kpi-st">—</div><div class="kpi-lab" data-i18n="kpi_st">ground stations degraded</div></div>
+        </div>
+        <div id="air-note" class="note"></div>
       </div>
-      <div id="air-note" class="note"></div>
-    </div>
-
-    <div class="card" id="impact-card">
-      <div class="card-label" data-i18n="lab_impact">Impact under interference (Copernicus)</div>
-      <div id="impact-body" class="waiting">⏳ waiting for impact data (<code>data/impact.json</code>)</div>
-    </div>
-
-    <div class="card" id="station-card">
-      <div class="card-label" id="station-title">Ground station</div>
-      <div id="station-body" class="hint" data-i18n="hint_station">Click a station on the map to see GPS vs Galileo signal strength.</div>
-      <div class="chartbox" id="chartbox" hidden>
-        <canvas id="chart" aria-label="Signal strength change versus normal, per band"></canvas>
+      <div class="card" id="impact-card">
+        <div class="card-label" data-i18n="lab_impact">Exposure under interference (Copernicus)</div>
+        <div id="impact-body" class="hint">Loading…</div>
       </div>
-      <div id="station-verdict"></div>
     </div>
 
-    <div class="card" id="events-card">
-      <div class="card-label" data-i18n="lab_events">Interference events</div>
-      <div id="events-body" class="waiting">⏳ loading…</div>
+    <div class="tabpanel" data-panel="place" hidden>
+      <div class="card" id="search-card">
+        <div class="card-label" id="search-title" data-i18n="lab_place">Place check</div>
+        <div id="search-body" class="hint" data-i18n="hint_place">Search a city, town, airport or the Klaipėda seaport above, or click a place on the map.</div>
+      </div>
+    </div>
+
+    <div class="tabpanel" data-panel="station" hidden>
+      <div class="card" id="station-card">
+        <div class="card-label" id="station-title" data-i18n="lab_station">Ground station</div>
+        <div id="station-body" class="hint" data-i18n="hint_station">Click a station on the map to compare GPS and Galileo signals.</div>
+        <div class="chartbox" id="chartbox" hidden>
+          <canvas id="chart" aria-label="Signal strength change versus normal, per band"></canvas>
+        </div>
+        <div id="station-verdict"></div>
+      </div>
+    </div>
+
+    <div class="tabpanel" data-panel="events" hidden>
+      <div class="card" id="events-card">
+        <div class="card-label" data-i18n="lab_events">Interference events</div>
+        <div id="events-body" class="hint">Loading…</div>
+      </div>
     </div>
   </aside>
 </main>
 
 <footer class="timebar" aria-label="Time">
-  <button id="play" class="btn" aria-label="Play">▶</button>
+  <button id="play" class="btn btn-icon" aria-label="Play the last 24 hours" title="Play the 24 hours up to the selected hour">▶</button>
   <div class="slider-wrap">
     <div id="avail" class="avail" aria-hidden="true"></div>
     <input id="slider" type="range" min="0" max="0" value="0" aria-label="Hour">
   </div>
   <div class="timelabel" id="timelabel">—</div>
-  <button id="pack" class="btn btn-pack" title="Save the last 24 h risk map, place verdicts and events as one GeoJSON file for use without network" data-i18n="pack">⬇ Offline pack</button>
-  <div class="sources">Data: EUREF EPN (RINEX), adsb.lol (ODbL), adsb.fi, GPSJAM history, Copernicus, map © OpenStreetMap contributors</div>
+  <button id="pack" class="btn btn-ghost-dark" title="Save the last 24 h risk map, place verdicts and events as one GeoJSON file for use without network" data-i18n="pack">Offline pack</button>
+  <div class="sources">EUREF EPN · adsb.lol (ODbL) · adsb.fi · GPSJAM · Copernicus · © OpenStreetMap</div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
