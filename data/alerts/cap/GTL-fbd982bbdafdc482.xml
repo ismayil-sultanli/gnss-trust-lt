@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>GTL-fbd982bbdafdc482</identifier>
+  <sender>gnss-trust-lt@users.noreply.github.com</sender>
+  <sent>2026-11-28T12:49:40+00:00</sent>
+  <status>Test</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <note>Not an official warning. Real open data (ADS-B, EUREF RINEX), automated analysis.</note>
+  <info>
+    <language>en-GB</language>
+    <category>Infra</category>
+    <category>Transport</category>
+    <event>GNSS interference</event>
+    <urgency>Immediate</urgency>
+    <severity>Severe</severity>
+    <certainty>Observed</certainty>
+    <effective>2026-11-28T09:00:00+00:00</effective>
+    <expires>2026-11-28T14:00:00+00:00</expires>
+    <senderName>GNSS Trust LT</senderName>
+    <headline>GNSS interference 2026-11-28 09:00 UTC</headline>
+    <description>Aircraft: GNSS degraded (peak 50 % of aircraft, 17 cell-hours); affected from FL027 up, 5 aircraft below stayed OK; ground station Redzikowo (27 km): all signals usable Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-003</web>
+    <area>
+      <areaDesc>H3 cells 841f091ffffffff, 841f093ffffffff, 841f097ffffffff, 841f099ffffffff, 841f09bffffffff …</areaDesc>
+      <polygon>54.0868,18.0277 53.8868,17.9009 53.7342,18.1586 53.7812,18.5430 53.9809,18.6718 54.1340,18.4141 54.0868,18.0277</polygon><polygon>53.9809,18.6718 53.7812,18.5430 53.6268,18.7990 53.6718,19.1836 53.8713,19.3143 54.0262,19.0584 53.9809,18.6718</polygon><polygon>53.7342,18.1586 53.5332,18.0320 53.3793,18.2880 53.4260,18.6705 53.6268,18.7990 53.7812,18.5430 53.7342,18.1586</polygon><polygon>54.4371,17.8955 54.2381,17.7684 54.0868,18.0277 54.1340,18.4141 54.3328,18.5432 54.4845,18.2839 54.4371,17.8955</polygon><polygon>54.3328,18.5432 54.1340,18.4141 53.9809,18.6718 54.0262,19.0584 54.2247,19.1893 54.3782,18.9318 54.3328,18.5432</polygon><polygon>54.7851,17.7619 54.5871,17.6345 54.4371,17.8955 54.4845,18.2839 54.6823,18.4132 54.8328,18.1522 54.7851,17.7619</polygon><polygon>54.5377,17.2465 54.3385,17.1214 54.1889,17.3823 54.2381,17.7684 54.4371,17.8955 54.5871,17.6345 54.5377,17.2465</polygon><polygon>55.2282,16.9704 55.0310,16.8448 54.8841,17.1092 54.9338,17.4991 55.1307,17.6267 55.2781,17.3623 55.2282,16.9704</polygon><polygon>55.1307,17.6267 54.9338,17.4991 54.7851,17.7619 54.8328,18.1522 55.0294,18.2818 55.1787,18.0190 55.1307,17.6267</polygon><polygon>54.6823,18.4132 54.4845,18.2839 54.3328,18.5432 54.3782,18.9318 54.5757,19.0630 54.7279,18.8038 54.6823,18.4132</polygon><polygon>55.4740,17.4901 55.2781,17.3623 55.1307,17.6267 55.1787,18.0190 55.3743,18.1489 55.5222,17.8844 55.4740,17.4901</polygon>
+    </area>
+  </info>
+</alert>
