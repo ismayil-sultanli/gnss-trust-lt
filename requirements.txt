@@ -1,0 +1,9 @@
+# GNSS Trust LT — all Python dependencies (Python 3.11+)
+requests
+hatanaka
+numpy
+pandas
+h3>=4
+rasterio
+# optional: pitch screenshots (pitch/screenshots.py) — then run `python -m playwright install chromium-headless-shell`
+playwright
