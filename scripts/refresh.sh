@@ -17,8 +17,17 @@ DATA_FILES=(data/ground_stations.geojson data/ground_timeseries.json data/ground
 
 log() { echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $*"; }
 
+ensure_collector() {
+  # watchdog: the live ADS-B collector must always run (every lost minute is lost data)
+  if ! pgrep -f "air/collect_live.py" > /dev/null; then
+    log "!!! ADS-B collector NOT running — restarting it"
+    nohup caffeinate -i "$PY" air/collect_live.py >> raw/adsb_live/collector.out 2>&1 &
+  fi
+}
+
 run_once() {
   log "=== refresh start"
+  ensure_collector
   if ! $PY -u ground/download.py --days 2 --nrt > "$LOG_DIR/refresh_download.log" 2>&1; then
     log "!!! ground download FAILED — see $LOG_DIR/refresh_download.log (continuing with files on disk)"
   fi
@@ -43,6 +52,13 @@ run_once() {
       fi
     fi
   done
+  if ! $PY scripts/validate_data.py > "$LOG_DIR/refresh_validate.log" 2>&1; then
+    log "!!! data validation FAILED — NOT publishing; restoring last published data"
+    grep ERROR "$LOG_DIR/refresh_validate.log" | head -5
+    git checkout -- data/ 2>/dev/null
+    return 1
+  fi
+  grep -E "WARN|validate_data" "$LOG_DIR/refresh_validate.log"
   local files=("${DATA_FILES[@]}")
   for f in data/events.json data/impact.json data/key_sites.geojson; do [ -f "$f" ] && files+=("$f"); done
   git add -- "${files[@]}"

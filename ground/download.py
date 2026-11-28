@@ -38,6 +38,10 @@ DEFAULT_STATIONS = [
     "REDZ00POL",  # Redzikowo, PL Baltic coast
     "KURE00EST",  # Kuressaare, EE (Saaremaa)
     "VIS600SWE",  # Visby, SE (Gotland)
+    # Gulf of Finland / Estonia (added 28 Nov: Galileo E1/E5a/E5b/E6 confirmed in RINEX)
+    "VIR200FIN",  # Virolahti, FI (Gulf of Finland, eastern border)
+    "SUR400EST",  # Suurupi, EE (near Tallinn)
+    "TOR300EST",  # Toravere, EE
 ]
 # Not on the BKG mirror (checked 28 Nov): RIGA00LVA, LAMA00POL.
 

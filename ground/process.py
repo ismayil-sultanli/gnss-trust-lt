@@ -40,6 +40,7 @@ LOST_FRACTION = 0.5        # nsat below this fraction of baseline = loss of lock
 DETECT_STEP_MIN = 1        # events are detected on 1-min data (5-min means hide short bursts)
 MIN_EVENT_MIN = 3          # minimum event duration
 MERGE_GAP_MIN = 2          # merge flagged runs separated by <= 2 clean minutes
+MIN_DAYS = 7               # stations with fewer days are not published (weak baseline)
 
 # band name -> (system letter, preferred RINEX SNR codes in order)
 BANDS = {
@@ -61,6 +62,7 @@ STATION_META = {
     "BPDL00POL": ("Biala Podlaska", "PL"), "REDZ00POL": ("Redzikowo", "PL"),
     "KURE00EST": ("Kuressaare", "EE"), "VIS600SWE": ("Visby", "SE"),
     "RIGA00LVA": ("Riga", "LV"), "LAMA00POL": ("Olsztyn", "PL"),
+    "VIR200FIN": ("Virolahti", "FI"), "SUR400EST": ("Suurupi", "EE"), "TOR300EST": ("Toravere", "EE"),
 }
 ISO3_TO_2 = {"LTU": "LT", "LVA": "LV", "POL": "PL", "EST": "EE", "SWE": "SE", "FIN": "FI"}
 
@@ -333,8 +335,10 @@ def main():
         if missing:
             print(f"  note: no {missing} on this receiver")
         days = cn0.index.normalize().nunique()
-        if days < 4:
-            print(f"  ! only {days} days — baseline is weak, events unreliable")
+        if days < MIN_DAYS:
+            # a median baseline from a few days is not robust -> would create false events
+            print(f"  ! {st}: only {days} days of data (< {MIN_DAYS}) — NOT published until the download is complete")
+            continue
 
         name, cc = STATION_META.get(st, (st[:4], ISO3_TO_2.get(st[-3:], st[-3:])))
         lon, lat = ecef_to_lonlat(*info["xyz"]) if info["xyz"] else (None, None)
