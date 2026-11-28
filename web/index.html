@@ -141,6 +141,10 @@
         </div>
         <div id="air-note" class="note"></div>
       </div>
+      <div class="card" id="avg-card">
+        <div class="card-label" data-i18n="lab_avg">Air vs ground</div>
+        <div id="avg-body" class="hint">—</div>
+      </div>
       <div class="card" id="impact-card">
         <div class="card-label" data-i18n="lab_impact">Exposure under interference (Copernicus)</div>
         <div id="impact-body" class="hint">Loading…</div>
@@ -148,6 +152,14 @@
     </div>
 
     <div class="tabpanel" data-panel="place" hidden>
+      <label class="persona-row"><span data-i18n="persona_lab">I am a</span>
+        <select id="persona" class="select" aria-label="User type">
+          <option value="" data-i18n="p_general">General user</option>
+          <option value="farmer" data-i18n="p_farmer">Farmer (RTK machinery)</option>
+          <option value="drone" data-i18n="p_drone">Drone pilot</option>
+          <option value="port" data-i18n="p_port">Port / shipping operator</option>
+          <option value="airline" data-i18n="p_airline">Airline / pilot</option>
+        </select></label>
       <div class="card" id="search-card">
         <div class="card-label" id="search-title" data-i18n="lab_place">Place check</div>
         <div id="search-body" class="hint" data-i18n="hint_place">Search a city, town, airport or the Klaipėda seaport above, or click a place on the map.</div>

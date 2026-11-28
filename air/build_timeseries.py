@@ -141,6 +141,7 @@ def main():
     alt = defaultdict(dict)  # (cell, hour) -> {hex: [min alt degraded, min alt]}
     fixes = defaultdict(list)  # hex -> [(t_pos, lat, lon)]
     polls, t_first, t_last = 0, None, None
+    coverage = {}  # UTC hour -> polls, poll points, sources (gaps = Mac asleep, rate limits)
 
     for f in files:
         with open(f) as fh:
@@ -153,6 +154,11 @@ def main():
                     stats["bad_lines"] += 1
                     continue
                 polls += 1
+                hk = iso(t.replace(minute=0, second=0, microsecond=0))
+                cv = coverage.setdefault(hk, {"polls": 0, "points": 0, "sources": set()})
+                cv["polls"] += 1
+                cv["points"] += rec.get("points", 1)
+                cv["sources"].update(x for x in rec.get("source", "").split(",") if x)
                 t_first = t if t_first is None else min(t_first, t)
                 t_last = t if t_last is None else max(t_last, t)
                 for a in rec["ac"]:
@@ -322,6 +328,8 @@ def main():
             "excluded_aircraft": len(suspects),
             "spoof_rule": f"> {SPOOF_KMH:.0f} km/h over > {SPOOF_MIN_KM:.0f} km within <= {SPOOF_MAX_GAP_S} s, or > {JUMP_KM:.0f} km in < {JUMP_S:.0f} s; one end implausible",
             "counts": dict(stats),
+            "coverage": {h: {"polls": v["polls"], "avg_points": round(v["points"] / v["polls"], 2),
+                             "sources": sorted(v["sources"])} for h, v in sorted(coverage.items())},
         },
     }
     (DATA / "air_timeseries.json").write_text(json.dumps(out, separators=(",", ":")))

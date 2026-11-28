@@ -315,6 +315,11 @@ function update() {
   } else if (S.airIdx.get(h) === S.air.hours.length - 1) {
     note.className = "note"; note.textContent = `Hour in progress — last poll ${fmt(Date.parse(S.air.meta.last_poll)).slice(11)} UTC.`;
   } else { note.className = "note"; note.textContent = `Cells need ≥ 3 aircraft in the hour to be coloured.`; }
+  const cov = S.air && S.air.meta.coverage && S.air.meta.coverage[new Date(h).toISOString().slice(0, 19) + "Z"];
+  if (src === "live" && S.air.meta.coverage && S.airIdx.get(h) !== S.air.hours.length - 1 && (!cov || cov.polls < 40)) {
+    note.className = "note warn";
+    note.textContent += ` ${T("cov_partial", { p: cov ? cov.polls : 0 })}`;
+  }
   if (fp && src === "live") {
     const fl = (x) => (x == null ? "?" : x < 1000 ? `${Math.max(0, Math.round(x / 100) * 100)} ft` : "FL" + String(Math.round(x / 100)).padStart(3, "0"));
     note.textContent += ` Affected airspace (dashed outline): ${n0(fp.area_km2)} km², degraded aircraft between ${fl(fp.alt_min_ft)} and ${fl(fp.alt_max_ft)}.`;
@@ -331,12 +336,41 @@ function update() {
   $("kpi-st").textContent = known ? `${degraded} / ${known}` : "—";
 
   updateImpact(h, hasAir);
+  updateAirGround(h);
   if (S.place) checkPlace(S.place, false);
   else if (S.station) renderStation();
   document.querySelectorAll(".ev").forEach((el) => {
     const on = Date.parse(el.dataset.start) < h + HOUR && Date.parse(el.dataset.end) > h;
     el.style.borderColor = on ? "var(--crit)" : "";
   });
+}
+
+/** Air vs ground for the selected hour: red air cells and the ground stations within 150 km of them. */
+function updateAirGround(h) {
+  const body = $("avg-body");
+  if (!S.grid || !S.gst) return;
+  const red = [];
+  for (const f of S.grid.features) {
+    const a = airPct(f.properties.h3, h);
+    if (a.pct != null && a.pct >= S.air.thresholds.red) red.push(f.properties.center);
+  }
+  const near = new Map();
+  for (const st of S.gst.features) {
+    const [lon, lat] = st.geometry.coordinates;
+    if (red.some(([x, y]) => kmBetween(lat, lon, y, x) <= 150)) near.set(st.properties.station_id, stationStatus(st.properties.station_id, h).status);
+  }
+  const known = [...near.values()].filter((s) => s !== "none");
+  const ok = known.filter((s) => s === "usable").length;
+  // last 24 h: air events and how their ground cross-check came out
+  const since = h - 23 * HOUR;
+  const air = S.events.filter((e) => e.source === "air" && e.type !== "spoofing" && Date.parse(e.start) >= since && Date.parse(e.start) <= h);
+  const clean = air.filter((e) => e.ground_check && e.ground_check.status === "clean").length;
+  const affected = air.filter((e) => e.ground_check && e.ground_check.status === "affected").length;
+  const daily = airSrcAt(h) === "gpsjam" ? ` <span class="hint">(${T("st_daily")})</span>` : "";
+  body.className = "";
+  body.innerHTML = `<div class="kpis two"><div class="kpi"><div class="kpi-val">${red.length}</div><div class="kpi-lab">${esc(T("avg_air"))}${daily}</div></div>` +
+    `<div class="kpi"><div class="kpi-val">${known.length ? `${ok} / ${known.length}` : "—"}</div><div class="kpi-lab">${esc(T("avg_gnd"))}</div></div></div>` +
+    `<div class="note">${esc(air.length ? T("avg_24h", { n: air.length, c: clean, a: affected }) : T("avg_none"))}</div>`;
 }
 
 function updateImpact(h, hasAir) {
@@ -659,7 +693,9 @@ function checkPlace(f, fly = true) {
   $("search-card").hidden = false;
   $("search-title").textContent = `${T("lab_place")} · ${p.name}`;
   $("search-body").className = "";
-  $("search-body").innerHTML = `<div class="big-verdict ${cls}">${icon}<span>${esc(head)}</span></div>` +
+  const pv = personaVerdict(f, h, cls);
+  $("search-body").innerHTML = (pv ? `<div class="persona-verdict ${pv.cls}">${markHtml(pv.cls)}<span><b>${esc(pv.who)}:</b> ${esc(pv.text)}</span></div>` : "") +
+    `<div class="big-verdict ${cls}">${icon}<span>${esc(head)}</span></div>` +
     `<ul class="facts">${facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` +
     (gsv && gsv.status !== "none" ? devicesHtml(gsv.bands).replace(esc(T("dev_title")), `${esc(T("dev_title"))} (${esc(best.name)})`) : "");
   S.place = f;
@@ -668,7 +704,48 @@ function checkPlace(f, fly = true) {
   if (best) selectStation(best.id);
 }
 
+// ------------------------------------------------------------------ user type (persona)
+const PERSONA = {
+  farmer: { dev: "RTK / survey / precision farming (multi-band)", air: false },
+  drone: { dev: "Phone / basic drone (single-frequency L1/E1)", air: true },
+  port: { dev: "Phone / basic drone (single-frequency L1/E1)", air: false },
+  airline: { dev: "Aviation (GPS L1 C/A + EGNOS)", air: true },
+};
+function personaVerdict(place, h, placeCls) {
+  const key = $("persona") ? $("persona").value : "";
+  const P = PERSONA[key];
+  if (!P || !S.gst || typeof deviceVerdicts !== "function") return null;
+  const who = T("p_" + key);
+  // nearest station that can judge this receiver type (e.g. RTK needs a multi-band station; Vilnius is GPS-only)
+  const [plon, plat] = place.geometry.coordinates;
+  const ranked = S.gst.features.map((s) => ({ s, d: kmBetween(plat, plon, s.geometry.coordinates[1], s.geometry.coordinates[0]) }))
+    .sort((a, b) => a.d - b.d);
+  let dev = null, used = null;
+  for (const { s, d } of ranked) {
+    let gs = null;
+    for (let k = 0; k < 4 && !(gs && gs.status !== "none"); k++) gs = stationStatus(s.properties.station_id, h - k * HOUR);
+    if (!gs || gs.status === "none") continue;
+    const v = deviceVerdicts(gs.bands).find((x) => x.device === P.dev);
+    if (v) { dev = v; used = { name: s.properties.name, d: Math.round(d) }; break; }
+  }
+  let st = dev ? dev.status : null;
+  let why = dev ? T("pv_ground", { name: used.name, d: used.d }) : T("pv_noground");
+  // airborne users: interference seen by aircraft nearby is directly relevant
+  if (P.air && (placeCls === "crit" || placeCls === "warn")) {
+    if (!st || st === "usable") st = "degraded";
+    why = T("pv_air");
+  }
+  if (!st) return { who, cls: "none", text: why };
+  const cls = { usable: "good", degraded: "warn", unreliable: "crit" }[st];
+  return { who, cls, text: `${T("pv_" + st)} ${why}` };
+}
+
 function initSearch() {
+  const ps = $("persona");
+  if (ps) {
+    try { ps.value = localStorage.getItem("gtl-persona") || ""; } catch (_) { /* storage blocked */ }
+    ps.addEventListener("change", () => { try { localStorage.setItem("gtl-persona", ps.value); } catch (_) { /* */ } if (S.place) checkPlace(S.place, false); });
+  }
   const feats = S.sites ? S.sites.features : [];
   $("sites").innerHTML = feats.map((f) => `<option value="${esc(f.properties.name)}">`).join("");
   $("search").addEventListener("submit", (ev) => {
@@ -704,7 +781,9 @@ function buildTimeline() {
   const gEnd = S.gts ? Math.max(...Object.values(S.gts.stations).map((s) => Date.parse(s.t[s.t.length - 1]))) : -Infinity;
   strip.innerHTML = S.hours.map((h) => {
     const a = S.airIdx.has(h), j = !a && S.gj && S.gjIdx.has(new Date(h).toISOString().slice(0, 10)), g = h <= gEnd;
-    return `<span style="background:${a ? "#2a78d6" : j ? "#9ec5f4" : g ? "#cfcdc6" : "transparent"}"></span>`;
+    const cv = a && S.air.meta.coverage ? S.air.meta.coverage[new Date(h).toISOString().slice(0, 19) + "Z"] : null;
+    const thin = a && S.air.meta.coverage && (!cv || cv.polls < 40) && S.airIdx.get(h) !== S.air.hours.length - 1;
+    return `<span title="${a ? (thin ? "partial hour" : "live air data") : j ? "daily GPSJam" : g ? "ground only" : ""}" style="background:${a ? (thin ? "#8e8e93" : "#1d1d1f") : j ? "#aeaeb2" : g ? "#e5e5ea" : "transparent"}"></span>`;
   }).join("");
   const sl = $("slider");
   sl.max = S.hours.length - 1;

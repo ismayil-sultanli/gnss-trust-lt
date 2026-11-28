@@ -269,3 +269,11 @@ a { color: var(--ink); text-underline-offset: 2px; }
   .now-time { font-size: 20px; }
 }
 @media (min-width: 760px) and (max-width: 1100px) { .tabpanel { padding-bottom: 80px; } }
+
+.kpis.two { grid-template-columns: 1fr 1fr; }
+
+.persona-row { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text-secondary); }
+.persona-row .select { margin: 0; flex: 1; }
+.persona-verdict { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; font-size: 14px; background: var(--fill); }
+.persona-verdict.good { background: var(--good-bg); color: #0d6630; } .persona-verdict.warn { background: var(--warn-bg); color: #7a4f0c; }
+.persona-verdict.crit { background: var(--crit-bg); color: #9b2424; }
