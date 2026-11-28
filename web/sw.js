@@ -2,7 +2,7 @@
    App shell & data: network first (always fresh when online), cached copy when offline.
    Cached data responses carry X-GTL-Cached-At so the page can say how old they are.
    Map tiles and CDN libraries: cache first (tiles you have looked at stay available offline). */
-const SHELL = "gtl-shell-v5", DATA = "gtl-data-v1", TILES = "gtl-tiles-v1";
+const SHELL = "gtl-shell-v6", DATA = "gtl-data-v1", TILES = "gtl-tiles-v2";
 const MAX_TILES = 800;
 const CDN = [
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",
@@ -66,9 +66,11 @@ async function cacheFirst(req, name, limit) {
   try {
     const resp = await fetch(req);
     if (resp.ok || resp.type === "opaque") {
-      const c = await caches.open(name);
-      await c.put(req, resp.clone());
-      if (limit) c.keys().then((k) => { if (k.length > limit) k.slice(0, k.length - limit).forEach((x) => c.delete(x)); });
+      // never let a failed cache write turn a good response into an error
+      const copy = resp.clone();
+      caches.open(name).then((c) => c.put(req, copy).then(() => {
+        if (limit) c.keys().then((k) => { if (k.length > limit) k.slice(0, k.length - limit).forEach((x) => c.delete(x)); });
+      })).catch(() => {});
     }
     return resp;
   } catch (_) {

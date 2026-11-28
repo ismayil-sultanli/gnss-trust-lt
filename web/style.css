@@ -199,7 +199,7 @@ a { color: var(--ink); text-underline-offset: 2px; }
 
 /* ---------- guided demo */
 .tour {
-  position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 800; width: min(620px, calc(100% - 24px));
+  position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 800; width: min(620px, calc(100% - 24px));
   background: rgba(29, 29, 31, 0.92); color: #fff; border-radius: 16px; padding: 16px 18px; box-shadow: 0 12px 32px rgba(0, 0, 0, .28);
   backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
 }
@@ -254,3 +254,18 @@ a { color: var(--ink); text-underline-offset: 2px; }
 
 @media (max-width: 900px) { .pill { white-space: normal; max-width: 100%; } }
 .tour { z-index: 1100; }
+
+/* audit 2 polish */
+.tour-highlight { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink) !important; border-radius: 999px; transition: box-shadow .2s; }
+.ev.active { background: var(--fill-2); box-shadow: inset 3px 0 0 var(--ink); }
+.pill.ok { color: #1b6b2f; }
+#slider:focus-visible, .leaflet-control a:focus-visible, .select:focus-visible { outline: 3px solid rgba(0, 0, 0, 0.3); outline-offset: 2px; }
+@media (min-width: 1600px) {
+  body { font-size: 15px; }
+  .pill { font-size: 14.5px; }
+  .kpi-val { font-size: 32px; }
+  .kpi-lab, .card-label { font-size: 13px; }
+  .tour-text { font-size: 18px; }
+  .now-time { font-size: 20px; }
+}
+@media (min-width: 760px) and (max-width: 1100px) { .tabpanel { padding-bottom: 80px; } }

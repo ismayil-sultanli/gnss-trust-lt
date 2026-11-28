@@ -26,10 +26,11 @@ const S = { hours: [], idx: 0, air: null, airIdx: new Map(), grid: null, gst: nu
 const $ = (id) => document.getElementById(id);
 const fmt = (ms) => new Date(ms).toISOString().slice(0, 16).replace("T", " ");
 // Lithuanian local time (EET/EEST) for non-expert users; UTC stays the reference
-const fmtLT = (ms) => new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Vilnius", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(ms));
+const fmtLT = (ms) => new Intl.DateTimeFormat(typeof LANG !== "undefined" && LANG === "lt" ? "lt-LT" : "en-GB", { timeZone: "Europe/Vilnius", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date(ms));
 const fmtDay = (ms) => new Date(ms).toISOString().slice(5, 16).replace("T", " ");
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const n0 = (x) => Math.round(x).toLocaleString("en-US");
+const nC = (x) => (Math.abs(x) >= 1e5 ? new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 2 }).format(x) : n0(x));
 
 function alertMsg(text) {
   const d = document.createElement("div");
@@ -91,7 +92,7 @@ function stationStatus(st, h) {
     return { status: worst, bands: e.status, drops: e.drop_db, verdict: verdictText(e.status), event: e };
   }
   const s = groundIndex(st);
-  if (!s || h < s._t0 || h > s._tN) return { status: "none", bands: {}, drops: {}, verdict: "No ground data for this hour" };
+  if (!s || h < s._t0 || h > s._tN) return { status: "none", bands: {}, drops: {}, verdict: T("no_ground") };
   const i0 = Math.round((h - s._t0) / (5 * 60e3));
   const bands = {}, drops = {};
   let any = false;
@@ -103,7 +104,7 @@ function stationStatus(st, h) {
     }
     if (n) { any = true; drops[b] = Math.round((sum / n) * 10) / 10; bands[b] = bandStatus(drops[b]); }
   }
-  if (!any) return { status: "none", bands: {}, drops: {}, verdict: "No ground data for this hour" };
+  if (!any) return { status: "none", bands: {}, drops: {}, verdict: T("no_ground") };
   const worst = Object.values(bands).reduce((a, b) => (STATUS_RANK[b] > STATUS_RANK[a] ? b : a), "usable");
   return { status: worst, bands, drops, verdict: verdictText(bands) };
 }
@@ -118,13 +119,13 @@ function positionHtml(st, h) {
   const r = p[k];
   if (!r || !r.gps) return "";
   if (!r.galileo) {  // GPS-only receiver (e.g. Vilnius): show GPS scatter, no comparison
-    return `<div class="card-label" style="margin-top:10px">Position integrity · GPS-only</div>` +
+    return `<div class="card-label" style="margin-top:10px">${T("pos_title")} · GPS-only</div>` +
       `<ul class="bands"><li><span>GPS-only position scatter (95 %)</span><span>${r.gps.scatter_horiz_p95_m ?? r.gps.horiz_p95_m} m</span></li></ul>` +
       `<div class="note">This receiver does not track Galileo, so no GPS–Galileo comparison is possible here.</div>`;
   }
   const ok = r.gps_vs_galileo_horiz_p95_m != null && r.gps_vs_galileo_horiz_p95_m < 10;
   const date = new Date(Date.UTC(2026, 0, +k)).toISOString().slice(0, 10);
-  return `<div class="card-label" style="margin-top:10px">Position integrity · GPS-only vs Galileo-only · ${date}</div>` +
+  return `<div class="card-label" style="margin-top:10px">${T("pos_title")} · GPS-only vs Galileo-only · ${date}</div>` +
     `<ul class="bands"><li><span>GPS-only position scatter (95 %)</span><span>${r.gps.scatter_horiz_p95_m ?? r.gps.horiz_p95_m} m</span></li>` +
     `<li><span>Galileo-only position scatter (95 %)</span><span>${r.galileo.scatter_horiz_p95_m ?? r.galileo.horiz_p95_m} m</span></li>` +
     `<li><span>GPS vs Galileo disagreement (95 %)</span><span>${r.gps_vs_galileo_horiz_p95_m} m</span></li></ul>` +
@@ -194,7 +195,7 @@ function hexStyle(p) {
 function initMap() {
   map = L.map("map", { zoomControl: true, preferCanvas: false }).setView([55.6, 22.8], 6);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    maxZoom: 12,
+    maxZoom: 12, crossOrigin: true,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
   // Lithuania focus box (AOI used for impact)
@@ -358,8 +359,8 @@ function updateImpact(h, hasAir) {
   }
   const daily = airSrcAt(h) === "gpsjam" ? " (daily GPSJam map)" : "";
   body.className = "";
-  body.innerHTML = `<div class="kpis"><div class="kpi"><div class="kpi-val">${n0(ltPop)}</div><div class="kpi-lab">people in Lithuania focus box</div></div>` +
-      `<div class="kpi"><div class="kpi-val">${n0(ltCrop)}</div><div class="kpi-lab">ha cropland in focus box</div></div>` +
+  body.innerHTML = `<div class="kpis"><div class="kpi"><div class="kpi-val">${nC(ltPop)}</div><div class="kpi-lab">people in Lithuania focus box</div></div>` +
+      `<div class="kpi"><div class="kpi-val">${nC(ltCrop)}</div><div class="kpi-lab">ha cropland in focus box</div></div>` +
       `<div class="kpi"><div class="kpi-val">${ltCells}</div><div class="kpi-lab">affected cells in focus box</div></div></div>` +
       `<div class="note">Under air cells with interference this hour${daily}. The focus box includes border areas of neighbouring countries. Whole Baltic region: ${cells} cells, ${n0(pop)} people, ${n0(crop)} ha cropland.` +
       ` Sources: ESA WorldCover 2021 (Copernicus Sentinel-1/2), GHSL population 2025.</div>`;
@@ -511,8 +512,8 @@ function renderEvents() {
   }
   body.className = "";
   const name = (id) => (S.gst.features.find((f) => f.properties.station_id === id) || { properties: { name: id } }).properties.name;
-  const kind = (e) => e.type === "spoofing" ? "Possible spoofing" : e.source === "both" ? "Air + ground" :
-    e.source === "ground" ? "Ground · " + name(e.station_id) : "Air";
+  const kind = (e) => e.type === "spoofing" ? T("kind_spoof") : e.source === "both" ? T("kind_both") :
+    e.source === "ground" ? T("kind_ground") + " · " + name(e.station_id) : T("kind_air");
   const order = { high: 0, medium: 1, low: 2 };
   // strongest evidence first: measured on the ground > air with ground cross-check > air only > spoofing flags
   const rank = (e) => (e.source !== "air" ? 0 : e.type === "spoofing" ? 3 : e.ground_check && e.ground_check.status === "clean" ? 1 : 2);
@@ -520,10 +521,10 @@ function renderEvents() {
   const nAir = S.events.filter((e) => e.source === "air" && e.type !== "spoofing").length;
   const nSp = S.events.filter((e) => e.type === "spoofing").length;
   const nG = S.events.filter((e) => e.source !== "air").length;
-  body.innerHTML = `<div class="note" style="margin:0 0 8px">${S.events.length} event(s): ${nAir} air, ${nSp} spoofing, ${nG} ground · ${esc(S.eventsSource)}</div>` +
+  body.innerHTML = `<div class="note" style="margin:0 0 8px">${esc(T("ev_summary", { n: S.events.length, a: nAir, s: nSp, g: nG }))}</div>` +
     list.map((e, i) =>
       `<div class="ev" role="button" tabindex="0" data-i="${S.events.indexOf(e)}" data-start="${esc(e.start)}" data-end="${esc(e.end)}" data-st="${esc(e.station_id || "")}">
-        <div class="ev-head"><span>${esc(e.event_id || "")} · ${fmt(Date.parse(e.start))} UTC · ${e.duration_min ?? ""} min</span><span class="sev ${esc(e.severity)}">${esc(e.severity)}</span></div>
+        <div class="ev-head"><span>${esc(e.event_id || "")} · ${fmt(Date.parse(e.start))} UTC · ${e.duration_min ?? ""} min</span><span class="sev ${esc(e.severity)}">${esc(T("sev_" + e.severity))}</span></div>
         <div class="ev-title">${esc(kind(e))}</div>
         <div class="ev-verdict">${esc(e.verdict)}</div></div>`).join("");
   const tabEv = document.querySelector('.tab[data-tab="events"]');
@@ -723,7 +724,7 @@ function togglePlay() {
   const btn = $("play");
   if (S.timer) { clearInterval(S.timer); S.timer = null; btn.textContent = "▶"; btn.setAttribute("aria-label", "Play"); return; }
   // play the 24 hours ending at the selected hour (or starting there when looking back in history)
-  const end = Math.min(S.hours.length - 1, S.idx >= S.hours.length - 2 ? S.idx : S.idx + 23);
+  const end = S.idx;  // play the 24 hours up to the selected hour (matches the button tooltip)
   S.idx = Math.max(0, end - 23); $("slider").value = S.idx; update();
   btn.textContent = "⏸"; btn.setAttribute("aria-label", "Pause");
   S.timer = setInterval(() => {
@@ -738,11 +739,11 @@ function freshness() {
   const now = Date.now();
   if (S.air) {
     const last = Date.parse(S.air.meta.last_poll), age = (now - last) / 60e3;
-    chip(`Air data ${fmtLT(last).slice(-5)} LT${age > AIR_STALE_MIN ? ` · ${Math.round(age / 60)} h old` : ""}`, age > AIR_STALE_MIN ? "stale" : "");
+    chip(`${T("chip_air")} ${fmtLT(last).slice(-5)}${age > AIR_STALE_MIN ? ` · ${T("old_h", { h: Math.round(age / 60) })}` : ""}`, age > AIR_STALE_MIN ? "stale" : "");
   } else chip("Air data missing", "missing");
   if (S.gts) {
     const last = Math.max(...Object.values(S.gts.stations).map((s) => Date.parse(s.t[s.t.length - 1]))), age = (now - last) / 60e3;
-    chip(`Ground data ${fmtLT(last).slice(-5)} LT${age > GROUND_STALE_MIN ? ` · ${Math.round(age / 60)} h old` : ""}`, age > GROUND_STALE_MIN ? "stale" : "");
+    chip(`${T("chip_gnd")} ${fmtLT(last).slice(-5)}${age > GROUND_STALE_MIN ? ` · ${T("old_h", { h: Math.round(age / 60) })}` : ""}`, age > GROUND_STALE_MIN ? "stale" : "");
   } else chip("Ground data missing", "missing");
   if (!S.impact) chip("Impact data missing", "missing");
 }
@@ -823,15 +824,28 @@ const TOUR = [
   { t: "<b>The problem.</b> Aircraft over the Baltic report degraded satellite positioning. Each hexagon is about 40 km; red means at least 10 % of aircraft (and at least two of them) lost GNSS accuracy in that hour. Live ADS-B data, refreshed every 30 minutes.",
     go: () => { const h = latestRedHour(); if (h) jumpTo(h); showTab("overview"); map.flyTo([56.0, 21.5], 6, { duration: 0.8 }); } },
   { t: "<b>Positioning can lie.</b> An airliner at cruise altitude suddenly reports itself parked at a fixed point at near-zero speed, then jumps back to its route: a pattern consistent with spoofing. We flag it where the aircraft really was.",
-    go: () => applyHashString("event=spoofing") },
+    go: () => {
+      applyHashString("event=spoofing");
+      setTimeout(() => {
+        // open the flagged position's details and show the event in the list
+        const e = S.events.filter((x) => x.type === "spoofing").sort((a, b) => Date.parse(b.start) - Date.parse(a.start))[0];
+        if (e && hexLayer) hexLayer.eachLayer((l) => { if (l.feature.properties.h3 === e.h3[0]) l.openTooltip(l.getBounds().getCenter()); });
+        showTab("events");
+        const card = e && document.querySelector(`.ev[data-i="${S.events.indexOf(e)}"]`);
+        if (card) { card.classList.add("active"); card.scrollIntoView({ block: "center" }); }
+      }, 900);
+    } },
   { t: "<b>Which signal still works?</b> Redzikowo reference station, 23 Nov: GPS L1/L2 and Galileo E1 dropped 10–13 dB, while the L5/E5 band lost only about 3 dB: GPS L5 stayed usable, Galileo E5a/E5b degraded but still tracked. It is the frequency band that matters. The panel translates this for phones, drones, RTK tractors and aircraft.",
     go: () => applyHashString("event=ground") },
   { t: "<b>Ground check.</b> At every station we compute GPS-only and Galileo-only positions. 95 % of epochs agree within about 3 m, so there is no sign of spoofing in the positions on the days checked, and on normal days Galileo positions scatter about half as much as GPS.",
     go: () => { applyHashString("event=ground"); setTimeout(() => { const el = [...document.querySelectorAll("#station-verdict .card-label")].find((x) => x.textContent.startsWith("Position")); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 600); } },
-  { t: "<b>A user's question.</b> A port operator checks Klaipėda: recent air interference nearby, the nearest ground station's signals, and what that means for each type of receiver. Exposure figures come from Copernicus land cover and population.",
-    go: () => applyHashString("place=Klaipeda") },
+  { t: "<b>A user's question.</b> A port operator checks Klaipėda (23 Nov): the daily air map shows interference nearby, and it recurs on most days of the last two weeks. The card adds the nearest ground station's signals, what that means for each receiver type, and Copernicus exposure figures.",
+    go: () => applyHashString("h=2026-11-23T11&place=Klaipeda") },
   { t: "<b>When the network is down.</b> The dashboard keeps working offline from its cache, and crews can download an offline pack. Every layer shows how fresh its data is, and nothing is invented: grey means unknown.",
-    go: () => { showTab("overview"); } },
+    go: () => {
+      const h = latestRedHour(); if (h) jumpTo(h); showTab("overview");
+      ["pack", "freshness"].forEach((id) => { const el = $(id); el.classList.add("tour-highlight"); setTimeout(() => el.classList.remove("tour-highlight"), 6000); });
+    } },
 ];
 let tourIdx = -1;
 function applyHashString(hs) { history.replaceState(null, "", "#" + hs); applyHash(); }
@@ -841,7 +855,8 @@ function tourShow(i) {
   $("tour-step").textContent = `Guided demo · ${tourIdx + 1} / ${TOUR.length}`;
   $("tour-text").innerHTML = TOUR[tourIdx].t;
   $("tour-prev").disabled = tourIdx === 0;
-  $("tour-next").textContent = tourIdx === TOUR.length - 1 ? "Finish" : "Next";
+  $("tour-next").textContent = tourIdx === TOUR.length - 1 ? T("finish") : T("next");
+  $("tour-prev").textContent = T("back"); $("tour-close").textContent = T("close");
   TOUR[tourIdx].go();
 }
 function tourEnd() { $("tour").hidden = true; tourIdx = -1; }
@@ -914,9 +929,11 @@ function applyHash() {
   if (window.innerWidth < 900) { const lg = document.querySelector(".legend"); if (lg) lg.open = false; }
   applyStaticI18n();
   $("lang-btn").textContent = T("lang_btn");
+  $("tour-btn").textContent = T("tour_btn");
   $("lang-btn").addEventListener("click", () => {
     setLang(LANG === "lt" ? "en" : "lt");
     $("lang-btn").textContent = T("lang_btn");
+    $("freshness").innerHTML = ""; freshness(); $("tour-btn").textContent = T("tour_btn");
     if (S.hours.length) { renderEvents(); if (S.place) checkPlace(S.place, false); else update(); if (S.station && !S.place) renderStation(); }
   });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch((e) => console.warn("SW not registered:", e));
@@ -929,7 +946,11 @@ function applyHash() {
   if (!S.sites) { $("q").placeholder = "Search unavailable — key sites missing"; $("q").disabled = true; }
   update();
   // show the Vilnius station by default (fallback: first station)
-  const first = S.gst && (S.gst.features.find((f) => f.properties.station_id === "VLNS00LTU") || S.gst.features[0]);
+  const hNow = S.hours[S.idx];
+  const withData = (id) => stationStatus(id, hNow).status !== "none";
+  const prefer = ["VLNS00LTU", "VAIN00LVA", "DLKS00LVA", "SWKI00POL"].concat(S.gst ? S.gst.features.map((f) => f.properties.station_id) : []);
+  const firstId = prefer.find((id) => stationMarkers[id] && withData(id)) || prefer.find((id) => stationMarkers[id]);
+  const first = firstId && S.gst.features.find((f) => f.properties.station_id === firstId);
   if (first) selectStation(first.properties.station_id);
   applyHash();
   window.addEventListener("hashchange", applyHash);
