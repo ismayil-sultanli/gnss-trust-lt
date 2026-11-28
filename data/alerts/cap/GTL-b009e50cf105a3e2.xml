@@ -2,7 +2,7 @@
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
   <identifier>GTL-b009e50cf105a3e2</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-11-28T12:49:40+00:00</sent>
+  <sent>2026-11-28T12:56:37+00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -19,9 +19,9 @@
     <expires>2026-11-28T13:00:00+00:00</expires>
     <senderName>GNSS Trust LT</senderName>
     <headline>GNSS interference 2026-11-28 11:00 UTC</headline>
-    <description>Aircraft: GNSS degraded (peak 60 % of aircraft, 4 cell-hours); affected from FL370 up, 3 aircraft below stayed OK; ground station Biala Podlaska (6 km): no data yet for these hours Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <description>Aircraft: GNSS degraded (peak 60 % of aircraft, 4 cell-hours); affected from FL370 up, 3 aircraft below stayed OK; ground station Biala Podlaska (6 km): all signals usable Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
     <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
-    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-016</web>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-015</web>
     <area>
       <areaDesc>H3 cells 841e2d9ffffffff, 841f517ffffffff, 841f5e5ffffffff, 841f5edffffffff</areaDesc>
       <polygon>51.9372,22.2950 51.7347,22.1589 51.5671,22.3994 51.6016,22.7755 51.8038,22.9132 51.9719,22.6731 51.9372,22.2950</polygon><polygon>52.9051,22.6039 52.7059,22.4649 52.5402,22.7081 52.5732,23.0898 52.7721,23.2304 52.9383,22.9876 52.9051,22.6039</polygon><polygon>52.1731,22.8112 51.9719,22.6731 51.8038,22.9132 51.8366,23.2909 52.0375,23.4305 52.2060,23.1909 52.1731,22.8112</polygon><polygon>52.5402,22.7081 52.3400,22.5696 52.1731,22.8112 52.2060,23.1909 52.4059,23.3310 52.5732,23.0898 52.5402,22.7081</polygon>

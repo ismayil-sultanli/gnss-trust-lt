@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>GTL-576b8140849c405e</identifier>
+  <sender>gnss-trust-lt@users.noreply.github.com</sender>
+  <sent>2026-11-28T12:56:37+00:00</sent>
+  <status>Test</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <note>Not an official warning. Real open data (ADS-B, EUREF RINEX), automated analysis.</note>
+  <info>
+    <language>en-GB</language>
+    <category>Infra</category>
+    <category>Transport</category>
+    <event>GNSS interference</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <effective>2026-11-28T12:00:00+00:00</effective>
+    <expires>2026-11-28T14:00:00+00:00</expires>
+    <senderName>GNSS Trust LT</senderName>
+    <headline>GNSS interference 2026-11-28 12:00 UTC</headline>
+    <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 4 cell-hours); affected from FL320 up, 6 aircraft below stayed OK; ground station Irbene (8 km): no data yet for these hours Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-021</web>
+    <area>
+      <areaDesc>H3 cells 8408933ffffffff, 841f645ffffffff, 841f64dffffffff, 841f669ffffffff</areaDesc>
+      <polygon>58.3237,21.4570 58.1418,21.3089 57.9940,21.5777 58.0276,21.9942 58.2092,22.1443 58.3575,21.8759 58.3237,21.4570</polygon><polygon>57.8781,22.2607 57.6954,22.1111 57.5446,22.3757 57.5759,22.7894 57.7582,22.9409 57.9095,22.6768 57.8781,22.2607</polygon><polygon>58.2092,22.1443 58.0276,21.9942 57.8781,22.2607 57.9095,22.6768 58.0907,22.8288 58.2409,22.5628 58.2092,22.1443</polygon><polygon>57.6620,21.6970 57.4779,21.5498 57.3276,21.8148 57.3608,22.2266 57.5446,22.3757 57.6954,22.1111 57.6620,21.6970</polygon>
+    </area>
+  </info>
+</alert>
