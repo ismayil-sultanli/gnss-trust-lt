@@ -1373,5 +1373,30 @@
   "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Suwalki (103 km): all signals usable",
   "event_id": "EV-029",
   "duration_min": 60
+ },
+ {
+  "start": "2026-11-28T20:00:00Z",
+  "end": "2026-11-28T21:00:00Z",
+  "h3": [
+   "841e2c9ffffffff"
+  ],
+  "air": {
+   "peak_pct": 16.7,
+   "cell_hours": 1,
+   "degraded_reports": 2,
+   "aircraft_n": 6,
+   "spoof": 0,
+   "last_hour_partial": false,
+   "alt_floor_ft": 13075,
+   "ok_below_max": 4
+  },
+  "ground_check": {
+   "status": "no_station"
+  },
+  "source": "air",
+  "severity": "medium",
+  "verdict": "Aircraft: GNSS degraded (peak 17 % of aircraft, 1 cell-hour); affected from FL131 up, 4 aircraft below stayed OK; no ground reference station within 150 km",
+  "event_id": "EV-030",
+  "duration_min": 60
  }
 ]
