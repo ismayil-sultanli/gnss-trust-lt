@@ -139,6 +139,15 @@ function devicesHtml(bands) {
     d.map((x) => `<li><span>${esc(key[x.device] ? T(key[x.device]) : x.device)}</span><span class="status-tag ${x.status}">${esc(T(x.status))}</span><small>${esc(x.why)}</small></li>`).join("") + "</ul>" : "";
 }
 
+/** Chronic interference: on how many of the GPSJam history days was this cell red? */
+function chronic(h3) {
+  const g = S.gj && S.gj.cells[h3];
+  if (!g) return null;
+  let red = 0, data = 0;
+  g.pct.forEach((p, i) => { if (p != null && g.n[i] >= 3) { data++; if (p >= S.gj.thresholds.red) red++; } });
+  return data ? { red, data } : null;
+}
+
 /** Interference floor (line of sight): lowest degraded altitude and healthy aircraft below it. */
 function floorText(p, sep) {
   if (p.floor == null) return "";
@@ -195,12 +204,14 @@ function drawHexes() {
     onEachFeature: (f, layer) => {
       layer.bindTooltip(() => {
         const p = airPct(f.properties.h3, S.hours[S.idx]);
-        if (!p.has) return "No air data for this hour";
-        if (p.src === "gpsjam") return p.pct == null ? `GPSJam daily: not enough aircraft (${p.n})` :
-          `GPSJam daily (24 h): <b>${p.pct}%</b> of ${p.n} aircraft with low accuracy`;
-        if (p.pct == null) return `Not enough aircraft (${p.n} &lt; 3)`;
+        const ch = chronic(f.properties.h3);
+        const chTxt = ch ? `<br><span style="color:#6e6e73">Red on ${ch.red} of ${ch.data} days in the last two weeks (GPSJam)</span>` : "";
+        if (!p.has) return "No air data for this hour" + chTxt;
+        if (p.src === "gpsjam") return (p.pct == null ? `GPSJam daily: not enough aircraft (${p.n})` :
+          `GPSJam daily (24 h): <b>${p.pct}%</b> of ${p.n} aircraft with low accuracy`) + chTxt;
+        if (p.pct == null) return `Not enough aircraft (${p.n} &lt; 3)` + chTxt;
         return `<b>${p.pct}%</b> of ${p.n} aircraft with degraded GNSS` + floorText(p, "<br>") +
-          (p.spoof ? `<br><b>Possible spoofing:</b> ${p.spoof} aircraft with an impossible position jump` : "");
+          (p.spoof ? `<br><b>Possible spoofing:</b> ${p.spoof} aircraft with an impossible position jump` : "") + chTxt;
       }, { sticky: true });
     },
   }).addTo(map);
@@ -618,6 +629,12 @@ function placeVerdict(f, h) {
       (spoof24 ? `; ${spoof24} impossible position jump(s)` : ""),
     best ? `Ground: ${best.name} station (${Math.round(best.d)} km) — ${gs.verdict}${gsAsOf}` : "Ground: no station",
   ];
+  const chr = near.map((id) => chronic(id)).filter(Boolean);
+  if (chr.length) {
+    const mx = chr.reduce((a, b) => (b.red > a.red ? b : a));
+    facts.push(`History: interference near this place on ${mx.red} of the last ${mx.data} days (GPSJam daily maps)` +
+      (mx.red >= Math.ceil(mx.data / 2) ? ", a recurring problem here" : ""));
+  }
   if (S.impact) {
     const own = S.impact.cells[p.h3];
     if (own) facts.push(`Under this place's cell: ${n0(own.population)} people, ${n0(own.cropland_ha)} ha cropland (Copernicus)`);
