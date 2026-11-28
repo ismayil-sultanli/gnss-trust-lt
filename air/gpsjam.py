@@ -141,11 +141,26 @@ def main():
         red_o = {p[0] for p in pairs if p[1] == "red"}
         red_j = {p[0] for p in pairs if p[2] == "red"}
         both = len(red_o & red_j)
-        val.append({"day": d, "cells_compared": len(pairs), "class_agreement_pct": round(100 * agree / len(pairs), 1),
-                    "red_ours": len(red_o), "red_gpsjam": len(red_j), "red_both": both,
-                    "red_precision_pct": round(100 * both / len(red_o), 1) if red_o else None,
-                    "red_recall_pct": round(100 * both / len(red_j), 1) if red_j else None,
-                    "note": "ours = live collection only (partial day if collection started/ended mid-day)"})
+        # binary red / not-red confusion matrix and Cohen's kappa (agreement beyond chance)
+        N = len(pairs)
+        tp = both
+        fp = len(red_o - red_j)
+        fn = len(red_j - red_o)
+        tn = N - tp - fp - fn
+        po = (tp + tn) / N
+        pe = ((tp + fp) * (tp + fn) + (fn + tn) * (fp + tn)) / (N * N)
+        kappa = (po - pe) / (1 - pe) if pe < 1 else None
+        prec = tp / (tp + fp) if tp + fp else None
+        rec = tp / (tp + fn) if tp + fn else None
+        f1 = 2 * prec * rec / (prec + rec) if prec and rec else None
+        val.append({"day": d, "cells_compared": N, "class_agreement_pct": round(100 * agree / N, 1),
+                    "confusion_red": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
+                    "red_precision_pct": round(100 * prec, 1) if prec is not None else None,
+                    "red_recall_pct": round(100 * rec, 1) if rec is not None else None,
+                    "red_f1": round(f1, 3) if f1 is not None else None,
+                    "cohen_kappa": round(kappa, 3) if kappa is not None else None,
+                    "note": "ours = our live collection only (partial UTC day, different receiver network and "
+                            "coverage circles); GPSJam = full day, ADS-B Exchange/airplanes.live feeders"})
     (DATA / "validation.json").write_text(json.dumps({
         "method": "Same UTC day, same H3 res-4 cells (≥ 3 aircraft in both), our aircraft aggregated per day with "
                   "GPSJam's formula; classes green < 2 %, yellow 2–10 %, red ≥ 10 %.",
