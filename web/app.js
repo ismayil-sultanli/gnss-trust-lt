@@ -121,7 +121,7 @@ function floorText(p, sep) {
 }
 
 // ------------------------------------------------------------------ map
-let map, hexLayer, spoofLayer, stationLayer, siteLayer;
+let map, hexLayer, spoofLayer, stationLayer, siteLayer, fpLayer;
 const stationMarkers = {};
 
 function airCell(h3) { return S.air ? S.air.cells[h3] : null; }
@@ -235,6 +235,12 @@ function update() {
     });
   }
   $("kpi-red").textContent = hasAir ? String(red) : "—";
+  // affected-airspace footprint (live hours only)
+  if (fpLayer) { fpLayer.remove(); fpLayer = null; }
+  const fp = S.fp && S.fp[new Date(h).toISOString().slice(0, 19) + "Z"];
+  if (fp && map) {
+    fpLayer = L.geoJSON(fp.geometry, { style: { color: "#7a1c1c", weight: 2.5, dashArray: "8 5", fill: false }, interactive: false }).addTo(map);
+  }
   $("kpi-cov").textContent = hasAir ? String(withData) : "—";
   const note = $("air-note");
   if (!S.air) { note.className = "note warn"; note.textContent = "Air layer missing — see warning above."; }
@@ -248,6 +254,10 @@ function update() {
   } else if (S.airIdx.get(h) === S.air.hours.length - 1) {
     note.className = "note"; note.textContent = `Hour in progress — last poll ${fmt(Date.parse(S.air.meta.last_poll)).slice(11)} UTC.`;
   } else { note.className = "note"; note.textContent = `Cells need ≥ 3 aircraft in the hour to be coloured.`; }
+  if (fp && src === "live") {
+    const fl = (x) => (x == null ? "?" : x < 1000 ? `${Math.max(0, Math.round(x / 100) * 100)} ft` : "FL" + String(Math.round(x / 100)).padStart(3, "0"));
+    note.textContent += ` Affected airspace (dashed outline): ${n0(fp.area_km2)} km², degraded aircraft between ${fl(fp.alt_min_ft)} and ${fl(fp.alt_max_ft)}.`;
+  }
 
   // ground
   let degraded = 0, known = 0;
@@ -692,11 +702,12 @@ function applyHash() {
 // ------------------------------------------------------------------ boot
 (async function main() {
   if (typeof L === "undefined") { alertMsg("Map library could not load (offline?). Data panels still work."); }
-  const [grid, air, gst, gts, gev, fev, imp, sites, gj] = await Promise.all([
+  const [grid, air, gst, gts, gev, fev, imp, sites, gj, fpr] = await Promise.all([
     load("hex_grid.geojson"), load("air_timeseries.json"), load("ground_stations.geojson"),
     load("ground_timeseries.json"), load("ground_events.json"), load("events.json"),
-    load("impact.json"), load("key_sites.geojson"), load("gpsjam_daily.json"),
+    load("impact.json"), load("key_sites.geojson"), load("gpsjam_daily.json"), load("footprints.json"),
   ]);
+  S.fp = fpr.data ? fpr.data.hours : null;
   S.gj = gj.data || null;
   S.gjIdx = new Map(S.gj ? S.gj.days.map((d, i) => [d, i]) : []);
   const need = { "hex_grid.geojson": grid, "air_timeseries.json": air, "ground_stations.geojson": gst, "ground_timeseries.json": gts };

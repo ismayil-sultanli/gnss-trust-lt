@@ -13,7 +13,7 @@ PY=.venv/bin/python
 LOG_DIR="$HOME/gnss-trust-lt-local"
 REFRESH_MIN="${REFRESH_MIN:-30}"
 DATA_FILES=(data/ground_stations.geojson data/ground_timeseries.json data/ground_events.json
-            data/hex_grid.geojson data/air_timeseries.json)
+            data/hex_grid.geojson data/air_timeseries.json data/footprints.json)
 
 log() { echo "$(date -u +%Y-%m-%dT%H:%M:%SZ) $*"; }
 

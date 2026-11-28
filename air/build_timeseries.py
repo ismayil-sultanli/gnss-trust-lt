@@ -179,9 +179,10 @@ def main():
                     key = (c, tpos.replace(minute=0, second=0, microsecond=0))
                     ch[key][a["hex"]] = ch[key].get(a["hex"], False) or degraded(a)
                     # altitudes for the interference floor (feet, barometric)
-                    al = alt[key].setdefault(a["hex"], [None, None])  # [min alt while degraded, min alt overall]
+                    al = alt[key].setdefault(a["hex"], [None, None, None])  # [min alt degraded, min alt, max alt degraded]
                     if degraded(a):
                         al[0] = a["alt_baro"] if al[0] is None else min(al[0], a["alt_baro"])
+                        al[2] = a["alt_baro"] if al[2] is None else max(al[2], a["alt_baro"])
                     al[1] = a["alt_baro"] if al[1] is None else min(al[1], a["alt_baro"])
 
     # spoof check over each aircraft's own track (whole 250 NM area, attributed in AOI cells)
@@ -268,7 +269,28 @@ def main():
             sp.append(len(spoof.get((c, h), ())) if n > 0 else None)
         out_cells[c] = {"pct": pct, "n": ns, "bad": bad, "spoof": sp, "alt_bad_min": floor, "ok_below": okb}
 
+    # affected-airspace footprint per hour: outline of the red cells + altitude band of degraded aircraft
+    footprints = {}
+    for i, h in enumerate(hours):
+        red_cells = [c for c in cells if out_cells[c]["pct"][i] is not None and out_cells[c]["pct"][i] >= RED]
+        if not red_cells:
+            continue
+        geo = h3.cells_to_h3shape(red_cells).__geo_interface__
+        lows, highs = [], []
+        for c in red_cells:
+            for hx, v in alt.get((c, h), {}).items():
+                if v[0] is not None:
+                    lows.append(v[0])
+                    highs.append(v[2])
+        footprints[iso(h)] = {"geometry": geo, "cells": len(red_cells),
+                              "area_km2": round(sum(h3.cell_area(c, "km^2") for c in red_cells)),
+                              "alt_min_ft": min(lows) if lows else None, "alt_max_ft": max(highs) if highs else None}
+
     DATA.mkdir(exist_ok=True)
+    (DATA / "footprints.json").write_text(json.dumps(
+        {"note": "Outline of cells with >= 10 % degraded aircraft per UTC hour and the altitude band (ft) of the "
+                 "degraded aircraft in them. Describes the affected airspace only — no source location estimate.",
+         "hours": footprints}, separators=(",", ":")))
     (DATA / "hex_grid.geojson").write_text(json.dumps(grid, separators=(",", ":")))
     out = {
         "hours": [iso(h) for h in hours],
