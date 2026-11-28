@@ -1,0 +1,35 @@
+[
+ {
+  "station_id": "REDZ00POL",
+  "start": "2026-11-23T11:21:00Z",
+  "end": "2026-11-23T11:27:00Z",
+  "duration_min": 6,
+  "severity": "medium",
+  "drop_db": {
+   "GPS_L1": -9.4,
+   "GPS_L2": -13.5,
+   "GPS_L5": -3.0,
+   "GAL_E1": -11.2,
+   "GAL_E5a": -3.4,
+   "GAL_E5b": -3.1
+  },
+  "peak_drop_db": {
+   "GPS_L1": -11.7,
+   "GPS_L2": -14.2,
+   "GPS_L5": -3.7,
+   "GAL_E1": -12.7,
+   "GAL_E5a": -4.2,
+   "GAL_E5b": -4.2
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "unreliable",
+   "GPS_L2": "unreliable",
+   "GPS_L5": "degraded",
+   "GAL_E1": "unreliable",
+   "GAL_E5a": "degraded",
+   "GAL_E5b": "degraded"
+  },
+  "verdict": "GPS L1, GPS L2, Galileo E1 unreliable; GPS L5, Galileo E5a, Galileo E5b degraded"
+ }
+]

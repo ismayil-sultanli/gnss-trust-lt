@@ -7,7 +7,7 @@ Per station, band and 5-min slot we compute:
   nsat  number of satellites tracked on that band
   baseline of both = median of the same time-of-day slot over all days (see BASELINE)
 
-Interference event = for >= 10 min, on a band that is normally tracked:
+Interference event (detected on 1-min data) = for >= 3 min, on a band that is normally tracked:
   C/N0 >= 6 dB-Hz below baseline, OR satellite count < 50 % of baseline (loss of lock).
 
 Outputs:
@@ -37,8 +37,9 @@ SIDEREAL_S = 86164.0905
 DROP_UNRELIABLE = 6.0      # dB-Hz below baseline
 DROP_DEGRADED = 3.0
 LOST_FRACTION = 0.5        # nsat below this fraction of baseline = loss of lock
-MIN_EVENT_SLOTS = 2        # 2 x 5 min = 10 min
-MERGE_GAP_SLOTS = 1        # merge flagged runs separated by <= 1 clean slot
+DETECT_STEP_MIN = 1        # events are detected on 1-min data (5-min means hide short bursts)
+MIN_EVENT_MIN = 3          # minimum event duration
+MERGE_GAP_MIN = 2          # merge flagged runs separated by <= 2 clean minutes
 
 # band name -> (system letter, preferred RINEX SNR codes in order)
 BANDS = {
@@ -172,23 +173,30 @@ def ecef_to_lonlat(x, y, z):
 
 
 # ---------------------------------------------------------------- analysis
-def slot_baseline(s: pd.Series, period_s: float) -> pd.Series:
-    """Median of the same 5-min slot of a repeating period across all days (robust to events)."""
+def slot_baseline(s: pd.Series, period_s: float, step_min: int = STEP_MIN) -> pd.Series:
+    """Median of the same time slot of a repeating period across all days (robust to events)."""
     if s.empty:
         return s
     secs = (s.index - s.index[0].normalize()).total_seconds()
-    slot = ((secs % period_s) // (STEP_MIN * 60)).astype(int)
+    slot = ((secs % period_s) // (step_min * 60)).astype(int)
     med = s.groupby(slot).median()
     return pd.Series(med.reindex(slot).values, index=s.index)
 
 
-# GPS geometry repeats every sidereal day. Galileo repeats only every 10 sidereal days,
-# so for Galileo the period is chosen from the data (see BASELINE_PERIOD, set in main()).
+# GPS geometry repeats every sidereal day. Galileo repeats only every 10 sidereal days; with
+# 14 days of data that cannot be used, and on our stations sidereal-day slots fit Galileo as
+# well as solar-day slots (robust SD ~0.7 dB-Hz both), so sidereal is used for all systems.
 BASELINE_PERIOD = {"G": SIDEREAL_S, "E": SIDEREAL_S}
 
 
-def runs(flag: pd.Series):
-    """Contiguous True runs (allowing MERGE_GAP_SLOTS clean slots inside), as index lists."""
+def baselines(cn0: pd.DataFrame, nsat: pd.DataFrame, step_min: int):
+    b = pd.DataFrame({k: slot_baseline(cn0[k], BASELINE_PERIOD[BANDS[k][0]], step_min) for k in cn0})
+    nb = pd.DataFrame({k: slot_baseline(nsat[k], BASELINE_PERIOD[BANDS[k][0]], step_min) for k in nsat})
+    return b, nb
+
+
+def runs(flag: pd.Series, max_gap: int):
+    """Contiguous True runs (allowing max_gap clean slots inside), as index lists."""
     out, cur, gap = [], [], 0
     for t, f in flag.items():
         if f:
@@ -196,7 +204,7 @@ def runs(flag: pd.Series):
             gap = 0
         elif cur:
             gap += 1
-            if gap > MERGE_GAP_SLOTS:
+            if gap > max_gap:
                 out.append(cur)
                 cur, gap = [], 0
     if cur:
@@ -221,39 +229,44 @@ def verdict(status: dict) -> str:
     return "; ".join(parts)
 
 
-def find_events(station, cn0, base, nsat, nbase):
+def find_events(station, cn0, base, nsat, nbase, step_min=DETECT_STEP_MIN):
     drop = cn0 - base
     usable_band = nbase >= MIN_SATS_FOR_CN0           # band normally tracked at this time
     lost = (nsat < LOST_FRACTION * nbase) & usable_band
     weak = (drop <= -DROP_UNRELIABLE) & usable_band
     flag = (lost | weak).any(axis=1)
     out = []
-    for r in runs(flag):
-        if len(r) < MIN_EVENT_SLOTS:
+    for r in runs(flag, MERGE_GAP_MIN // step_min):
+        dur = int((r[-1] - r[0]).total_seconds() / 60) + step_min
+        if dur < MIN_EVENT_MIN:
             continue
         seg_drop = drop.loc[r[0]:r[-1]]
         seg_lost = lost.loc[r[0]:r[-1]]
-        drop_db, status, lost_bands = {}, {}, []
+        # drop_db = median drop over the event (typical), peak_drop_db = worst minute.
+        # Band status uses the median so one noisy minute does not decide the verdict.
+        drop_db, peak_db, status, lost_bands = {}, {}, {}, []
         for b in cn0.columns:
             if not usable_band.loc[r[0]:r[-1], b].any():
                 continue
-            d = seg_drop[b].min()
+            d, pk = seg_drop[b].median(), seg_drop[b].min()
             d = None if pd.isna(d) else round(float(d), 1)
+            peak_db[b] = None if pd.isna(pk) else round(float(pk), 1)
             is_lost = bool(seg_lost[b].any())
             drop_db[b] = d
             if is_lost:
                 lost_bands.append(b)
             status[b] = band_status(d, is_lost)
-        mags = [-v for v in drop_db.values() if v is not None]
+        mags = [-v for v in peak_db.values() if v is not None]
         mag = max(mags, default=0)
         sev = "high" if (mag >= 15 or lost_bands) else "medium" if mag >= 10 else "low"
         out.append({
             "station_id": station,
             "start": r[0].strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "end": (r[-1] + pd.Timedelta(minutes=STEP_MIN)).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "duration_min": int((r[-1] - r[0]).total_seconds() / 60) + STEP_MIN,
+            "end": (r[-1] + pd.Timedelta(minutes=step_min)).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "duration_min": dur,
             "severity": sev,
             "drop_db": drop_db,
+            "peak_drop_db": peak_db,
             "lost_lock": lost_bands,
             "status": status,
             "verdict": verdict(status),
@@ -288,15 +301,15 @@ def load_station(sdir: Path):
     print(f"  parsed {ok}/{len(files)} daily files, receiver {info['receiver']}")
     if not cn0:
         return None
-    rs = lambda parts: pd.DataFrame(  # noqa: E731
-        {b: pd.concat(v).sort_index() for b, v in parts.items()}
-    ).pipe(lambda d: d[~d.index.duplicated()]).resample(f"{STEP_MIN}min").mean()
-    c, n = rs(cn0), rs(nsat)
-    empty = [b for b in c.columns if c[b].notna().sum() == 0]  # code in header but never tracked
+    cat = lambda parts: pd.DataFrame(  # noqa: E731
+        {b: pd.concat(v).sort_index() for b, v in parts.items()}).pipe(lambda d: d[~d.index.duplicated()])
+    c30, n30 = cat(cn0), cat(nsat)
+    empty = [b for b in c30.columns if c30[b].notna().sum() == 0]  # in header but never tracked
     if empty:
         print(f"  note: {empty} listed in RINEX header but never tracked — dropped")
-        c, n = c.drop(columns=empty), n.drop(columns=empty)
-    return c, n, info
+        c30, n30 = c30.drop(columns=empty), n30.drop(columns=empty)
+    rs = lambda d, m: d.resample(f"{m}min").mean()  # noqa: E731
+    return (rs(c30, STEP_MIN), rs(n30, STEP_MIN)), (rs(c30, DETECT_STEP_MIN), rs(n30, DETECT_STEP_MIN)), info
 
 
 def main():
@@ -313,9 +326,9 @@ def main():
         if loaded is None:
             print(f"  ! {st}: no usable data — SKIPPED")
             continue
-        cn0, nsat, info = loaded
-        base = pd.DataFrame({b: slot_baseline(cn0[b], BASELINE_PERIOD[BANDS[b][0]]) for b in cn0})
-        nbase = pd.DataFrame({b: slot_baseline(nsat[b], BASELINE_PERIOD[BANDS[b][0]]) for b in nsat})
+        (cn0, nsat), (cn0_1, nsat_1), info = loaded
+        base, _ = baselines(cn0, nsat, STEP_MIN)
+        base_1, nbase_1 = baselines(cn0_1, nsat_1, DETECT_STEP_MIN)
         missing = [b for b in BANDS if b not in cn0.columns]
         if missing:
             print(f"  note: no {missing} on this receiver")
@@ -341,7 +354,7 @@ def main():
             "baseline": {b: clean(base[b].values) for b in base.columns},
             "nsat": {b: clean(nsat[b].values) for b in nsat.columns},
         }
-        ev = find_events(st, cn0, base, nsat, nbase)
+        ev = find_events(st, cn0_1, base_1, nsat_1, nbase_1)
         print(f"  {days} days, {len(cn0)} slots, bands {list(cn0.columns)}, {len(ev)} events")
         all_events += ev
 
