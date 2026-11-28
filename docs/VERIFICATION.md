@@ -89,6 +89,22 @@ Air (grid cells only): red cell-hours if "degraded" meant NACp < 7: 25; **NACp <
 | Spoof "speed" across a 14-min gap | Speed rule only across ≤ 5 min |
 | GPSJam 23 Nov presented as corroboration | Presented as context with the 15-day range |
 
+## 6. Audit round 2 (28 Nov evening): three independent agents (QA, claims red team, live UX)
+
+| Finding | Fix |
+|---|---|
+| Fusion recomputed degraded aircraft as bad−1 → false "single aircraft" labels on 8 of 14 air events | uses the real `bad` count; 0 false labels |
+| Jammed aircraft flagged as spoofing from cross-network timestamp jitter (16.6 km in 49 s at 493 kt) | jump must exceed the aircraft's own reported speed by > 5 km; each response's arrival time is used |
+| adsb.lol kept receiving requests while rate-limited | 10-minute circuit breaker per host after HTTP 429 |
+| Day counts inflated by the GPS→UTC shift (208 → 194 station-days) | only UTC days with ≥ 12 h of data count |
+| Sweep air counts included cells outside the grid | grid cells only (NACp < 9: 228 → 145) |
+| Claims ahead of the data (spoofing "over Lithuania", "Galileo better", "no spoofing on the ground", "ground users less exposed") | reworded to what the data shows: band effect not constellation, one day per station, mixed altitude evidence |
+| CAP times "+00:00" | "-00:00" as CAP 1.2 requires; 28/28 valid against the XSD |
+| Tour captions contradicted panels; KPIs and status strip used different scopes; half-English LT mode | captions corrected, "Baltic" vs "Lithuania" labelled, 87 EN/LT keys (parity tested) |
+| `.git` pointer on the iCloud Desktop evicted while the Mac slept | excluded from iCloud sync |
+
+Re-checks after the fixes: independent air recount 1070/1071 identical (1 diff in the hour still being collected), altitude floor 1071/1071, CAP 28/28 valid, device tests 9/9, data validation 0 errors.
+
 ## Known limits (stated on the dashboard)
 
 Live air data starts on 28 Nov 09:28 UTC (history comes from GPSJam daily maps). Only one station is inside Lithuania, and it tracks GPS only. Reference-station antennas are better than consumer receivers. The spoofing flag is a kinematic signature, not cryptographic proof.
