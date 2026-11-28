@@ -130,24 +130,28 @@ class Ground:
                 best = (sid, d)
         return best
 
-    def check(self, sid, start, end):
+    def check(self, sid, start, end):  # noqa: C901
         """Mean drop per band over [start, end) from the 5-min series; None if no data."""
         s = self.ts.get(sid)
         if not s or end <= s["_t0"] or start > s["_tN"]:
             return None
         i0 = max(0, int((start - s["_t0"]).total_seconds() // 300))
         i1 = min(len(s["t"]), int((end - s["_t0"]).total_seconds() // 300))
-        drops = {}
+        drops, worst, have = {}, {}, set()
         for b, vals in s["cn0"].items():
             base = s["baseline"].get(b, [])
-            d = [vals[i] - base[i] for i in range(i0, i1) if vals[i] is not None and base[i] is not None]
+            d = [(i, vals[i] - base[i]) for i in range(i0, i1) if vals[i] is not None and base[i] is not None]
             if d:
-                drops[b] = round(sum(d) / len(d), 1)
+                drops[b] = round(sum(x for _, x in d) / len(d), 1)
+                worst[b] = round(min(x for _, x in d), 1)   # worst 5-min slot, not the mean
+                have.update(i for i, _ in d)
         if not drops:
             return None
-        covered = min(end, s["_tN"] + dt.timedelta(minutes=5)) - max(start, s["_t0"])
-        return {"drops": drops, "status": {b: band_status(v) for b, v in drops.items()},
-                "coverage": round(covered / (end - start), 2)}
+        coverage = round(len(have) / max(1, (end - start).total_seconds() / 300), 2)
+        # 1-min ground events at this station overlapping the window (short bursts vanish in means)
+        ev = [e for e in self.events if e["station_id"] == sid and t(e["start"]) < end and t(e["end"]) > start]
+        return {"drops": drops, "worst": worst, "status": {b: band_status(v) for b, v in worst.items()},
+                "coverage": coverage, "ground_events": len(ev)}
 
 
 def main():
@@ -197,11 +201,20 @@ def main():
                     gtxt = f"ground station {g.name(sid)} ({round(d)} km): no data yet for these hours"
                     rec["ground_check"] = {"status": "no_data"}
                 else:
-                    bad = [b for b, s in chk["status"].items() if s != "usable"]
-                    gtxt = (f"ground station {g.name(sid)} ({round(d)} km): "
-                            + ("all signals usable" if not bad else verdict_bands(chk["status"])))
-                    rec["ground_check"] = {"status": "clean" if not bad else "affected", "bands": chk["status"],
-                                           "drops": chk["drops"], "coverage": chk["coverage"]}
+                    bad = [b for b, s in chk["status"].items() if s != "usable"] or chk["ground_events"] > 0
+                    if bad:
+                        st_ = "affected"
+                        gtxt = f"ground station {g.name(sid)} ({round(d)} km): {verdict_bands(chk['status'])}"
+                    elif chk["coverage"] < 0.8:
+                        st_ = "partial"
+                        gtxt = (f"ground station {g.name(sid)} ({round(d)} km): signals usable in the "
+                                f"{round(100 * chk['coverage'])} % of the window with data — not conclusive")
+                    else:
+                        st_ = "clean"
+                        gtxt = f"ground station {g.name(sid)} ({round(d)} km): all signals usable (no 5-min slot > 3 dB down)"
+                    rec["ground_check"] = {"status": st_, "bands": chk["status"], "drops": chk["drops"],
+                                           "worst_5min": chk["worst"], "coverage": chk["coverage"],
+                                           "ground_events_1min": chk["ground_events"]}
                     rec["drop_db"] = chk["drops"]
             else:
                 gtxt = "no ground reference station within 150 km"
@@ -262,6 +275,8 @@ def main():
     n = lambda f: sum(1 for r in out if f(r))  # noqa: E731
     print(f"events: {len(out)} (air {n(lambda r: r['source'] == 'air')}, ground {n(lambda r: r['source'] == 'ground')}, "
           f"both {n(lambda r: r['source'] == 'both')})")
+    print(f"air events with partial ground coverage: {n(lambda r: r.get('ground_check', {}).get('status') == 'partial')}; "
+          f"ground affected: {n(lambda r: r.get('ground_check', {}).get('status') == 'affected')}")
     print(f"air events with a clean ground station within {MATCH_KM:.0f} km: "
           f"{n(lambda r: r.get('ground_check', {}).get('status') == 'clean')}; "
           f"ground data not yet available: {n(lambda r: r.get('ground_check', {}).get('status') == 'no_data')}; "
