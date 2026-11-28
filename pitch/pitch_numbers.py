@@ -144,6 +144,15 @@ def main():
         gj = json.loads(gjf.read_text())
         w(f"- GPSJam history: {len(gj['days'])} days ({gj['days'][0]} → {gj['days'][-1]}); on 23 Nov "
           + next((e["verdict"].split("; daily air map (GPSJam) ")[1] for e in ev if "daily air map (GPSJam)" in e.get("verdict", "")), "n/a").strip())
+    if gjf.exists():
+        site = json.loads((DATA / "key_sites.geojson").read_text())
+        for nm in ("Vilnius", "Kaunas", "Klaipėda"):
+            f = next((x for x in site["features"] if x["properties"]["name"] == nm), None)
+            c = gj["cells"].get(f["properties"]["h3"]) if f else None
+            if c:
+                red = sum(1 for p, n in zip(c["pct"], c["n"]) if p is not None and n >= 3 and p >= 10)
+                dat = sum(1 for p, n in zip(c["pct"], c["n"]) if p is not None and n >= 3)
+                w(f"- Chronic: the H3 cell of **{nm}** was red on **{red} of {dat} days** (GPSJam daily, 13–27 Nov)")
     val = DATA / "validation.json"
     if val.exists():
         vd = json.loads(val.read_text())["days"]
