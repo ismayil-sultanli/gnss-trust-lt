@@ -112,14 +112,25 @@ function airCell(h3) { return S.air ? S.air.cells[h3] : null; }
 function airPct(h3, h) {
   const i = S.airIdx.get(h);
   const c = airCell(h3);
-  return i == null || !c ? { pct: null, n: 0, spoof: null, has: false } :
-    { pct: c.pct[i], n: c.n[i], bad: c.bad ? c.bad[i] : null, spoof: c.spoof ? c.spoof[i] : null, has: true };
+  if (i != null && c) return { pct: c.pct[i], n: c.n[i], bad: c.bad ? c.bad[i] : null, spoof: c.spoof ? c.spoof[i] : null, has: true, src: "live" };
+  if (h == null || !isFinite(h)) return { pct: null, n: 0, spoof: null, has: false };
+  // history: GPSJam daily value for that UTC day (no live data yet)
+  const d = S.gj && S.gjIdx.get(new Date(h).toISOString().slice(0, 10));
+  const g = d != null && S.gj.cells[h3];
+  if (g) { const n = g.n[d]; return { pct: n >= 3 ? g.pct[d] : null, n, bad: g.bad[d], spoof: null, has: true, src: "gpsjam" }; }
+  return { pct: null, n: 0, spoof: null, has: false };
+}
+function airSrcAt(h) {
+  if (S.airIdx.has(h)) return "live";
+  if (h == null || !isFinite(h)) return null;
+  return S.gj && S.gjIdx.has(new Date(h).toISOString().slice(0, 10)) ? "gpsjam" : null;
 }
 function hexStyle(p) {
   if (p.pct == null) return { color: "#a8a7a1", weight: 0.3, fillColor: "#b9b8b2", fillOpacity: p.has ? 0.10 : 0.02 };
   const t = S.air.thresholds;
   const col = p.pct >= t.red ? STATUS_COLOR.unreliable : p.pct >= t.yellow ? STATUS_COLOR.degraded : STATUS_COLOR.usable;
-  return { color: "#ffffff", weight: 1, fillColor: col, fillOpacity: p.pct >= t.yellow ? 0.6 : 0.35 };
+  if (p.src === "gpsjam") return { color: "#52514e", weight: 0.8, dashArray: "3 3", fillColor: col, fillOpacity: p.pct >= t.yellow ? 0.45 : 0.25 };
+  return { color: "#ffffff", weight: 1, dashArray: null, fillColor: col, fillOpacity: p.pct >= t.yellow ? 0.6 : 0.35 };
 }
 
 function initMap() {
@@ -141,6 +152,8 @@ function drawHexes() {
       layer.bindTooltip(() => {
         const p = airPct(f.properties.h3, S.hours[S.idx]);
         if (!p.has) return "No air data for this hour";
+        if (p.src === "gpsjam") return p.pct == null ? `GPSJam daily: not enough aircraft (${p.n})` :
+          `GPSJam daily (24 h): <b>${p.pct}%</b> of ${p.n} aircraft with low accuracy`;
         if (p.pct == null) return `Not enough aircraft (${p.n} &lt; 3)`;
         return `<b>${p.pct}%</b> of ${p.n} aircraft with degraded GNSS` + (p.spoof ? `<br>⚠ ${p.spoof} aircraft with impossible position jump` : "");
       }, { sticky: true });
@@ -188,7 +201,8 @@ function update() {
 
   // air
   let red = 0, withData = 0;
-  const hasAir = S.airIdx.has(h);
+  const src = airSrcAt(h);
+  const hasAir = !!src;
   if (hexLayer) {
     spoofLayer.clearLayers();
     hexLayer.eachLayer((layer) => {
@@ -208,8 +222,11 @@ function update() {
   if (!S.air) { note.className = "note warn"; note.textContent = "Air layer missing — see warning above."; }
   else if (!hasAir) {
     note.className = "note warn";
-    note.textContent = `No air data for this hour. Live ADS-B collection started ${fmt(Date.parse(S.air.meta.first_poll))} UTC; ` +
-      "historical ADS-B archives were too large to download (≈3.5 GB/day). Ground stations still show this hour.";
+    note.textContent = `No air data for this hour. Live ADS-B collection started ${fmt(Date.parse(S.air.meta.first_poll))} UTC. Ground stations still show this hour.`;
+  } else if (src === "gpsjam") {
+    note.className = "note warn";
+    note.textContent = "History: GPSJam daily map for this UTC day (24 h, dashed cells; gpsjam.org, ADS-B Exchange / airplanes.live data). " +
+      `Our own hourly live layer starts ${fmt(Date.parse(S.air.meta.first_poll))} UTC.`;
   } else if (S.airIdx.get(h) === S.air.hours.length - 1) {
     note.className = "note"; note.textContent = `Hour in progress — last poll ${fmt(Date.parse(S.air.meta.last_poll)).slice(11)} UTC.`;
   } else { note.className = "note"; note.textContent = `Cells need ≥ 3 aircraft in the hour to be coloured.`; }
@@ -501,6 +518,7 @@ function initSearch() {
 function buildTimeline() {
   let lo = Infinity, hi = -Infinity;
   if (S.air) for (const t of S.air.hours) { const v = Date.parse(t); lo = Math.min(lo, v); hi = Math.max(hi, v); }
+  if (S.gj && S.gj.days.length) lo = Math.min(lo, Date.parse(S.gj.days[0] + "T00:00:00Z"));
   if (S.gts) for (const s of Object.values(S.gts.stations)) {
     if (!s.t.length) continue;
     lo = Math.min(lo, Date.parse(s.t[0])); hi = Math.max(hi, Math.floor(Date.parse(s.t[s.t.length - 1]) / HOUR) * HOUR);
@@ -512,8 +530,8 @@ function buildTimeline() {
   const strip = $("avail");
   const gEnd = S.gts ? Math.max(...Object.values(S.gts.stations).map((s) => Date.parse(s.t[s.t.length - 1]))) : -Infinity;
   strip.innerHTML = S.hours.map((h) => {
-    const a = S.airIdx.has(h), g = h <= gEnd;
-    return `<span style="background:${a ? "#2a78d6" : g ? "#cfcdc6" : "transparent"}"></span>`;
+    const a = S.airIdx.has(h), j = !a && S.gj && S.gjIdx.has(new Date(h).toISOString().slice(0, 10)), g = h <= gEnd;
+    return `<span style="background:${a ? "#2a78d6" : j ? "#9ec5f4" : g ? "#cfcdc6" : "transparent"}"></span>`;
   }).join("");
   const sl = $("slider");
   sl.max = S.hours.length - 1;
@@ -650,11 +668,13 @@ function applyHash() {
 // ------------------------------------------------------------------ boot
 (async function main() {
   if (typeof L === "undefined") { alertMsg("Map library could not load (offline?). Data panels still work."); }
-  const [grid, air, gst, gts, gev, fev, imp, sites] = await Promise.all([
+  const [grid, air, gst, gts, gev, fev, imp, sites, gj] = await Promise.all([
     load("hex_grid.geojson"), load("air_timeseries.json"), load("ground_stations.geojson"),
     load("ground_timeseries.json"), load("ground_events.json"), load("events.json"),
-    load("impact.json"), load("key_sites.geojson"),
+    load("impact.json"), load("key_sites.geojson"), load("gpsjam_daily.json"),
   ]);
+  S.gj = gj.data || null;
+  S.gjIdx = new Map(S.gj ? S.gj.days.map((d, i) => [d, i]) : []);
   const need = { "hex_grid.geojson": grid, "air_timeseries.json": air, "ground_stations.geojson": gst, "ground_timeseries.json": gts };
   for (const [n, r] of Object.entries(need)) if (r.missing) alertMsg(`Missing data file data/${n} — that layer is not shown.`);
   S.grid = grid.data || null; S.air = air.data || null; S.gst = gst.data || null; S.gts = gts.data || null;

@@ -97,6 +97,7 @@ code { font-size: 0.9em; }
 .sw-warn { background: var(--warn); opacity: .75; }
 .sw-crit { background: var(--crit); opacity: .75; }
 .sw-none { background: var(--none); opacity: .35; }
+.sw-dash { background: transparent; border: 1.5px dashed #52514e; }
 .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 2px solid #fff; box-shadow: 0 0 0 1px #555; }
 .dot-good { background: var(--good); } .dot-warn { background: var(--warn); }
 .dot-crit { background: var(--crit); } .dot-none { background: var(--none); }

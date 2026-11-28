@@ -154,6 +154,18 @@ def main():
             if name == "events.json" and e.get("source") not in ("air", "ground", "both"):
                 err(name, f"bad source {e.get('source')}")
 
+    gj = load("gpsjam_daily.json", required=False)
+    if gj:
+        for c, v in gj.get("cells", {}).items():
+            if not (len(v["pct"]) == len(v["n"]) == len(gj["days"])):
+                err("gpsjam_daily.json", f"{c} arrays not aligned with days")
+                break
+            if any(p is not None and not (0 <= p <= 100) for p in v["pct"]):
+                err("gpsjam_daily.json", f"{c} pct out of range")
+                break
+        if ids and set(gj.get("cells", {})) != ids:
+            err("gpsjam_daily.json", "cells differ from hex_grid.geojson")
+
     imp = load("impact.json", required=False)
     if imp and ids and set(imp.get("cells", {})) != ids:
         err("impact.json", "cells differ from hex_grid.geojson")

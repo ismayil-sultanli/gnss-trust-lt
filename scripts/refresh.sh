@@ -43,7 +43,7 @@ run_once() {
   # optional later stages (P4); a failure there must not block ground/air publishing
   # impact is static (land cover + population): build only when missing
   [ -f data/impact.json ] || steps_impact=impact/build_impact.py
-  for step in ${steps_impact:-} fusion/fuse.py; do
+  for step in ${steps_impact:-} air/gpsjam.py fusion/fuse.py; do
     if [ -f "$step" ]; then
       if $PY "$step" > "$LOG_DIR/refresh_$(basename "$step" .py).log" 2>&1; then
         log "ok $step"
@@ -60,7 +60,7 @@ run_once() {
   fi
   grep -E "WARN|validate_data" "$LOG_DIR/refresh_validate.log"
   local files=("${DATA_FILES[@]}")
-  for f in data/events.json data/impact.json data/key_sites.geojson; do [ -f "$f" ] && files+=("$f"); done
+  for f in data/events.json data/impact.json data/key_sites.geojson data/gpsjam_daily.json data/validation.json; do [ -f "$f" ] && files+=("$f"); done
   git add -- "${files[@]}"
   if git diff --cached --quiet -- "${files[@]}"; then
     log "no data change — nothing to publish"; return 0

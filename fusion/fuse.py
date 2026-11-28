@@ -222,16 +222,28 @@ def main():
                         "verdict": f"Possible GNSS spoofing: {sp} aircraft reported an impossible position jump "
                                    f"(> 1,200 km/h) — treat satellite positions here as untrusted{gtxt}"})
 
+    gj = load("gpsjam_daily.json", required=False)
     for k, ge in enumerate(gev):
         if k in used_ground:
             continue
         la, lo = g.pos(ge["station_id"])
+        # daily air context from GPSJam for ground events before our live collection
+        air_ctx = ""
+        day = ge["start"][:10]
+        if gj and day in gj["days"]:
+            di = gj["days"].index(day)
+            near = [(c, v["pct"][di]) for c, v in gj["cells"].items()
+                    if v["pct"][di] is not None and km(la, lo, *h3.cell_to_latlng(c)) <= MATCH_KM]
+            red = [c for c, p in near if p >= gj["thresholds"]["red"]]
+            air_ctx = (f"; GPSJam daily air data {day}: {len(red)} of {len(near)} cells within {MATCH_KM:.0f} km red"
+                       if near else f"; GPSJam {day}: no aircraft data within {MATCH_KM:.0f} km")
+            ge = {**ge, "air_daily": {"source": "GPSJam", "day": day, "red_cells_150km": len(red), "cells_150km": len(near)}}
         out.append({"start": ge["start"], "end": ge["end"], "source": "ground", "station_id": ge["station_id"],
                     "h3": [h3.latlng_to_cell(la, lo, 4)], "severity": ge["severity"], "drop_db": ge["drop_db"],
                     "peak_drop_db": ge.get("peak_drop_db"), "status": ge.get("status"),
                     "lost_lock": ge.get("lost_lock", []), "duration_min": ge.get("duration_min"),
-                    "verdict": f"{ge['verdict']} — ground station {g.name(ge['station_id'])}"
-                               + ("" if t(ge["start"]) >= t(air["hours"][0]) else " (before live air collection started)")})
+                    "air_daily": ge.get("air_daily"),
+                    "verdict": f"{ge['verdict']} — ground station {g.name(ge['station_id'])}" + air_ctx})
 
     out.sort(key=lambda r: r["start"])
     for i, r in enumerate(out, 1):
