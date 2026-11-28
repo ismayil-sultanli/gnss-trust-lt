@@ -1,0 +1,192 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.90448,
+     54.89821
+    ]
+   },
+   "properties": {
+    "name": "Kaunas",
+    "type": "city",
+    "h3": "841f40dffffffff",
+    "osm": "node/27193090",
+    "population_osm": "315993"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.28291,
+     54.68705
+    ]
+   },
+   "properties": {
+    "name": "Vilnius",
+    "type": "city",
+    "h3": "841f403ffffffff",
+    "osm": "node/27193093",
+    "population_osm": "581475"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.13505,
+     55.71275
+    ]
+   },
+   "properties": {
+    "name": "Klaipėda",
+    "type": "city",
+    "h3": "841f71dffffffff",
+    "osm": "node/27193094",
+    "population_osm": "162360"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.31578,
+     55.93408
+    ]
+   },
+   "properties": {
+    "name": "Šiauliai",
+    "type": "city",
+    "h3": "841f627ffffffff",
+    "osm": "node/27193269",
+    "population_osm": "109328"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.35781,
+     55.7345
+    ]
+   },
+   "properties": {
+    "name": "Panevėžys",
+    "type": "city",
+    "h3": "841f44bffffffff",
+    "osm": "node/33187331",
+    "population_osm": "99690"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.12081,
+     55.71948
+    ]
+   },
+   "properties": {
+    "name": "Klaipėda seaport",
+    "type": "port",
+    "h3": "841f71dffffffff",
+    "osm": "way/183315136"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.39045,
+     55.89261
+    ]
+   },
+   "properties": {
+    "name": "Šiauliai Air Base (SQQ)",
+    "type": "airport",
+    "h3": "841f449ffffffff",
+    "osm": "way/296559890",
+    "name_en": "Šiauliai Air Base"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.45354,
+     55.72587
+    ]
+   },
+   "properties": {
+    "name": "Panevėžys Air Base (PNV)",
+    "type": "airport",
+    "h3": "841f44bffffffff",
+    "osm": "way/1459800783",
+    "name_en": "Panevėžys Air Base"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.09533,
+     55.97275
+    ]
+   },
+   "properties": {
+    "name": "Palanga International Airport (PLQ)",
+    "type": "airport",
+    "h3": "841f757ffffffff",
+    "osm": "relation/3534698",
+    "name_en": "Palanga International Airport"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.28759,
+     54.63488
+    ]
+   },
+   "properties": {
+    "name": "Vilnius International Airport (VNO)",
+    "type": "airport",
+    "h3": "841f403ffffffff",
+    "osm": "relation/3536240",
+    "name_en": "Vilnius International Airport"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.08659,
+     54.96449
+    ]
+   },
+   "properties": {
+    "name": "Kaunas International Airport (KUN)",
+    "type": "airport",
+    "h3": "841f40dffffffff",
+    "osm": "relation/7306770",
+    "name_en": "Kaunas International Airport"
+   }
+  }
+ ],
+ "source": "© OpenStreetMap contributors (ODbL), via Overpass API"
+}
