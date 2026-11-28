@@ -661,6 +661,7 @@ function applyHash() {
   window.addEventListener("online", offlineBanner);
   window.addEventListener("offline", offlineBanner);
   $("pack").addEventListener("click", downloadPack);
+  $("about-btn").addEventListener("click", () => $("about").showModal());
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch((e) => console.warn("SW not registered:", e));
   if (typeof L !== "undefined") {
     initMap(); drawHexes(); drawStations(); drawSites();
