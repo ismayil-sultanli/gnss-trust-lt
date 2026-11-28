@@ -49,9 +49,9 @@
   <h3>Data</h3>
   <table class="about-t">
     <tr><th>Layer</th><th>Source</th><th>Update</th></tr>
-    <tr><td>Air</td><td>Aircraft ADS-B position quality (NACp/NIC), <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> live API (ODbL) and, when it rate-limits, <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> open data (non-commercial). Both are community receiver networks.</td><td>every 60 s, published every 30 min</td></tr>
-    <tr><td>Air history</td><td><a href="https://gpsjam.org" target="_blank" rel="noopener">GPSJAM</a> daily maps (John Wiseman; ADS-B Exchange / airplanes.live data) on the same H3 grid. Used for the days before our live collection and as an <b>independent check</b> of our live layer (<code>data/validation.json</code>).</td><td>daily, after 00:00 UTC</td></tr>
-    <tr><td>Ground</td><td>RINEX observations of EUREF Permanent Network stations (<a href="https://www.epncb.oma.be/" target="_blank" rel="noopener">EPN</a>, BKG data centre): signal strength C/N0 of GPS L1/L2/L5, Galileo E1/E5a/E5b/E6 and <b>EGNOS</b> L1 (PRN 123/136, at Virolahti and Visby). GPS-only and Galileo-only positions are computed at every station.</td><td>daily + hourly files (1–2 h latency)</td></tr>
+    <tr><td>Air</td><td>Aircraft ADS-B position quality (NACp/NIC), <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> live API (ODbL) and, when it rate-limits, <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> open data (non-commercial). Both are community receiver networks.</td><td>polled about every 60 s (gaps when rate-limited), published every 30 min</td></tr>
+    <tr><td>Air history</td><td><a href="https://gpsjam.org" target="_blank" rel="noopener">GPSJAM</a> daily maps (John Wiseman; ADS-B Exchange / airplanes.live data) on the same H3 grid. Used for the days before our live collection; from 29 Nov it also serves as an <b>independent check</b> of our live layer (<code>data/validation.json</code>).</td><td>daily, after 00:00 UTC</td></tr>
+    <tr><td>Ground</td><td>RINEX observations of EUREF Permanent Network stations (<a href="https://www.epncb.oma.be/" target="_blank" rel="noopener">EPN</a>, BKG data centre): signal strength C/N0 of GPS L1/L2/L5, Galileo E1/E5a/E5b/E6 and <b>EGNOS</b> L1 (PRN 123/136, at Virolahti and Visby). GPS-only and Galileo-only positions are computed daily at the 12 Galileo-capable stations (E6 at 9 stations, EGNOS at 2).</td><td>daily + hourly files (1–2 h latency)</td></tr>
     <tr><td>Impact</td><td><b>Copernicus</b>: ESA WorldCover 2021 (Sentinel-1/2) land cover; GHSL GHS-POP 2025 population (JRC / Copernicus EMS)</td><td>static</td></tr>
     <tr><td>Places</td><td>© OpenStreetMap contributors (ODbL), via Overpass; map tiles © OpenStreetMap</td><td>static</td></tr>
   </table>
@@ -61,7 +61,7 @@
     <li><b>Air.</b> Per H3 cell (about 40 km) and UTC hour: share of aircraft reporting NACp &lt; 8 (position worse than 93 m), computed like GPSJam as (degraded − 1) / all, so a single aircraft never colours a cell.
       Only aircraft reporting their own GNSS (no MLAT/TIS-B), ADS-B v1+, airborne, fresh positions. Light aircraft that never
       report good accuracy are treated as un-equipped. A colour needs at least 3 aircraft: green &lt; 2 %, amber 2–10 %, red ≥ 10 %.</li>
-    <li><b>Spoofing check.</b> An aircraft whose reported positions imply more than 1,200 km/h within 5 minutes, with one of the two positions physically impossible, is flagged at its real position. This is a signature, not proof.</li>
+    <li><b>Spoofing check.</b> An aircraft whose reported positions imply more than 1,200 km/h within 5 minutes, where one of the two positions is implausible (impossible speed for its altitude, or low integrity), is flagged at its plausible position. This is a kinematic signature, not proof.</li>
     <li><b>Ground.</b> For each station and band, the mean C/N0 of the 6 strongest satellites is compared with the median of the
       same sidereal time over 14 days. Event: ≥ 6 dB-Hz below normal for ≥ 3 min, or loss of lock. Band status:
       usable &lt; 3, degraded 3–6, unreliable &gt; 6 dB-Hz down.</li>
@@ -75,13 +75,15 @@
     <li>Only one EUREF station is inside Lithuania (Vilnius) and it tracks GPS only. A national network (LitPOS) would give denser ground truth.</li>
     <li>Reference stations use high-quality antennas. A normal station does not guarantee that a phone or tractor receiver nearby is fine.</li>
     <li>Low-traffic areas often have fewer than 3 aircraft per hour. Grey means unknown, not safe.</li>
+    <li>No incident has yet been observed by air and ground at the same time; the only ground event (23 Nov) predates our live air collection.</li>
+    <li>Data licence: derived data shared under ODbL with attribution; adsb.fi data is non-commercial, so a commercial service would need licensed ADS-B feeds.</li>
   </ul>
 
   <h3>RRT design rules</h3>
   <ol class="rules">
     <li><b>Positioning can lie:</b> spoofing check on aircraft tracks, GPS vs Galileo position check on the ground.</li>
     <li><b>Network can be down:</b> works offline from cache; offline pack download.</li>
-    <li><b>More than one EU signal:</b> Galileo E1/E5a/E5b/E6 and EGNOS vs GPS at every station.</li>
+    <li><b>More than one EU signal:</b> Galileo E1/E5a/E5b/E6 and EGNOS vs GPS per station (where the receiver tracks them).</li>
     <li><b>Fail loudly:</b> freshness labels, "no data" states, validation before publishing.</li>
     <li><b>Lithuanian conditions:</b> Lithuanian airspace, stations around Lithuania, Lithuanian places.</li>
   </ol>

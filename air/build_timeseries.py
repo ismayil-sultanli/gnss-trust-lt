@@ -304,7 +304,8 @@ def main():
         "cells": out_cells,
         "thresholds": {"yellow": YELLOW, "red": RED},
         "meta": {
-            "source": "adsb.lol live API (ODbL), polled every 60 s by air/collect_live.py",
+            "source": "adsb.lol live API (ODbL), fallback adsb.fi open data (non-commercial); polled about every 60 s by air/collect_live.py",
+            "spoof_aircraft": len(flagged_ac),
             "generated": iso(dt.datetime.now(dt.timezone.utc)),
             "first_poll": iso(t_first), "last_poll": iso(t_last), "polls": polls,
             "last_hour_partial": True,

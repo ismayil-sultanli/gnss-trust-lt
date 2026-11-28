@@ -1,4 +1,4 @@
-# GNSS Trust LT — pitch numbers (generated 2026-11-28 13:46 UTC)
+# GNSS Trust LT — pitch numbers (generated 2026-11-28 13:55 UTC)
 
 All numbers come from the files in `data/` (and the raw live ADS-B log). Re-run `python3 pitch/pitch_numbers.py`.
 
@@ -11,30 +11,32 @@ All numbers come from the files in `data/` (and the raw live ADS-B log). Re-run 
 - Note: VLNS00LTU (Vilnius) is an older receiver that tracks GPS only — no Galileo comparison there.
 
 ## Air (live ADS-B, Baltic region, H3 res-4 cells, hourly)
-- Live collection 2026-11-28T09:28 → 2026-11-28T13:29 UTC (225 polls, every 60 s)
-- 871 aircraft with own-GNSS ADS-B seen; **134 (15 %)** reported degraded GNSS (NACp < 8) at least once
-- Cells that were red at least once (GPSJam formula 100·(bad−1)/n ≥ 10 %, so ≥ 2 degraded aircraft): **27** of 450
+- Live collection 2026-11-28T09:28 → 2026-11-28T13:55 UTC (251 polls, every 60 s)
+- 900 aircraft with own-GNSS ADS-B seen; **141 (16 %)** reported degraded GNSS (NACp < 8) at least once
+- Cells that were red at least once (GPSJam formula 100·(bad−1)/n ≥ 10 %, so ≥ 2 degraded aircraft): **32** of 450
 - Worst complete hour: **2026-11-28T12:00 UTC** — 16 of 157 cells with data red (10 %); under them **1,110,566 people** and **360,737 ha cropland** (Copernicus); 0 of these cells in the Lithuania focus area
-- Possible spoofing (impossible position jump > 1,200 km/h): **5** event(s)
+- Possible spoofing (implausible position jump): **5 aircraft** flagged, in **7** cell-hour(s) on the map
   - 2026-11-28T12:00 UTC cell 841f091ffffffff: Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Redzikowo (97 km): no data yet for this hour
   - 2026-11-28T12:00 UTC cell 841f099ffffffff: Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Redzikowo (70 km): no data yet for this hour
   - 2026-11-28T12:00 UTC cell 841f52dffffffff: Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted
   - 2026-11-28T12:00 UTC cell 841f567ffffffff: Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted
   - 2026-11-28T12:00 UTC cell 841f569ffffffff: Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted
+  - 2026-11-28T13:00 UTC cell 841f407ffffffff: Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Vilnius (47 km): no data yet for this hour
+  - 2026-11-28T13:00 UTC cell 841f56dffffffff: Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted
 
 ## Fusion (air + ground)
-- Events: 22 total — air 16, spoofing 5, ground 1, both 0
-- Air events where the nearest ground station (≤ 150 km) stayed **clean** (no 1-min event, no 5-min slot > 3 dB down, ≥ 80 % coverage): **12** · partial coverage: 1 · ground affected: 0 · ground data not yet published: 2 · no station nearby: 1
+- Events: 28 total — air 20, spoofing 7, ground 1, both 0
+- Air events where the nearest ground station (≤ 150 km) stayed **clean** (no 1-min event, no 5-min slot > 3 dB down, ≥ 80 % coverage): **12** · partial coverage: 1 · ground affected: 0 · ground data not yet published: 5 · no station nearby: 2
 - The only ground event (23 Nov) predates our live air collection. GPSJam's daily air map shows red cells around the station that day — but also on every other day (recurring interference), so it is context, not proof of the same source.
 
 ## Altitude floor, position integrity, external history
-- Red cell-hours where **≥ 2 healthy aircraft flew below the lowest affected aircraft**: **12 of 31** (median lowest affected altitude 33,000 ft) — line of sight: low altitude/ground less exposed
+- Red cell-hours where **≥ 2 healthy aircraft flew below the lowest affected aircraft**: **16 of 38** (median lowest affected altitude 34,012 ft) — line of sight: low altitude/ground less exposed
 - GPS-only vs Galileo-only positions at 13 station-days (95 % horizontal scatter, frame-independent): GPS 1.99–2.88 m, **Galileo 0.84–1.42 m** — Galileo tighter in **13 of 13**; GPS–Galileo disagreement 95 % ≤ 3.13 m (no spoofing sign at any station)
 - Threshold robustness: with the 3-min rule every threshold 4–8 dB finds exactly 1 event in 208 station-days; false-alarm 95 % upper bound 0.014 per station-day. Redzikowo GPS L1 drop = -47.1 σ
 - GPSJam history: 15 days (2026-11-13 → 2026-11-27); on 23 Nov 2026-11-23: 14 red cells within 150 km (other days 6–16; interference in the area is recurring)
-- Chronic: the H3 cell of **Vilnius** was red on **0 of 15 days** (GPSJam daily, 13–27 Nov)
-- Chronic: the H3 cell of **Kaunas** was red on **13 of 15 days** (GPSJam daily, 13–27 Nov)
-- Chronic: the H3 cell of **Klaipėda** was red on **5 of 13 days** (GPSJam daily, 13–27 Nov)
+- Chronic: the H3 cell of **Vilnius** was red on **0 of 15 days with data** (41–59 aircraft/day; GPSJam daily, 13–27 Nov)
+- Chronic: the H3 cell of **Kaunas** was red on **13 of 15 days with data** (18–40 aircraft/day; GPSJam daily, 13–27 Nov)
+- Chronic: the H3 cell of **Klaipėda** was red on **5 of 13 days with data** (3–12 aircraft/day; GPSJam daily, 13–27 Nov)
 - External validation vs GPSJam: pending (GPSJam publishes 28 Nov after 00:00 UTC)
 
 ## Copernicus exposure (static)

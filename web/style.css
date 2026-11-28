@@ -87,7 +87,7 @@ a { color: var(--ink); text-underline-offset: 2px; }
   padding: 10px 24px; background: var(--surface-1); border-bottom: 1px solid var(--border);
 }
 .status-when { font-weight: 600; color: var(--text-primary); white-space: nowrap; }
-.status-items { display: flex; flex-wrap: wrap; gap: 8px; }
+.status-items { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .pill {
   display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
   font-size: 13px; font-weight: 500; border: 0; white-space: nowrap;
@@ -251,3 +251,6 @@ a { color: var(--ink); text-underline-offset: 2px; }
   .sources { display: none; }
   #pack { font-size: 13px; padding: 0 10px; }
 }
+
+@media (max-width: 900px) { .pill { white-space: normal; max-width: 100%; } }
+.tour { z-index: 1100; }

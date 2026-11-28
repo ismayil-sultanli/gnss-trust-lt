@@ -14,15 +14,15 @@
 A live, public decision layer that shows where and when satellite positioning can't be trusted around Lithuania, in the air and on the ground, who is affected, and which signal still works.
 
 ## Problem
-GNSS interference in the region is now routine. Pilots filed 302 interference reports over Lithuania between January and early March 2026 (RRT / Oro navigacija via LRT). The same signals steer tractors, drones, port cranes and survey equipment. Existing public maps are built from aircraft data only, show the sky a day late, and give ground users no answer to the practical question: *can I rely on GNSS here and now, and on which signal?*
+GNSS interference in the region is now routine. Pilots filed 302 interference reports over Lithuania between January and early March 2026 (RRT / Oro navigacija via LRT). The same signals steer tractors, drones, port cranes and survey equipment. Popular public maps are built from aircraft data only (mostly daily aggregates) and give ground users no answer to the practical question: *can I rely on GNSS here and now, and on which signal?*
 
 ## Solution
 GNSS Trust LT fuses three open, real data streams into one verdict per place and hour:
 1. **Air:** live ADS-B position-quality reports (NACp/NIC) from aircraft over the Baltic region, aggregated into ≈45 km hexagons every hour. It also includes a kinematic spoofing check (impossible position jumps).
-2. **Ground:** RINEX observations from EUREF reference stations around Lithuania. For each **Galileo (E1, E5a, E5b, E6)** and GPS (L1, L2, L5) band, we measure the drop in signal strength against the station's own sidereal-day baseline and derive per-signal verdicts such as "GPS L1 unreliable, Galileo E5a degraded but usable".
+2. **Ground:** RINEX observations from EUREF reference stations around Lithuania. For each **Galileo (E1, E5a, E5b, E6)** and GPS (L1, L2, L5) band, we measure the drop in signal strength against the station's own sidereal-day baseline and derive per-signal verdicts such as "GPS L1 unreliable; GPS L5 usable; Galileo E5a degraded but tracked". The dashboard also translates them per receiver type (single-frequency phone/drone, dual-frequency, RTK, aviation).
 3. **Impact:** **Copernicus** land cover (ESA WorldCover, Sentinel-1/2) and GHSL population show how many people and how much cropland lie under an affected area.
 
-Users can search a place (e.g. "Klaipėda") and get a verdict card. They can replay the last 14 days, and they can download an offline pack for field work. The dashboard keeps working without a network (service worker cache) and states loudly how fresh each layer is.
+Users can search a place (e.g. "Klaipėda") and get a verdict card. They can replay 14 days (ground hourly, air as GPSJam daily maps; our hourly air layer since 28 Nov), and they can download an offline pack for field work. The dashboard keeps working without a network (service worker cache) and states loudly how fresh each layer is.
 
 ## Use of EU space assets
 - **Galileo:** multi-frequency signal comparison (E1/E5a/E5b/E6 vs GPS) per reference station shows which signal survives interference. Galileo OSNMA authentication is the next step for spoofing confirmation.
@@ -32,8 +32,8 @@ Users can search a place (e.g. "Klaipėda") and get a verdict card. They can rep
 ## Evidence from real data (this weekend)
 - Redzikowo (Baltic coast), 23 Nov 2026, 11:20–11:26 UTC: GPS L1 −9.6 dB-Hz and Galileo E1 −11.3 dB-Hz, while Galileo E5a dropped only about −3 dB-Hz and stayed tracked.
 - <N> of <M> aircraft seen over the Baltic reported degraded GNSS at least once (live since 28 Nov 09:28 UTC). <K> air events had a clean ground reference station within 150 km.
-- A track over central Lithuania with integrity dropping to zero and an impossible position jump, consistent with spoofing.
-- Stations in and next to Lithuania showed no ground event ≥ 6 dB in 14 days. We say this openly: ground and air risk differ.
+- A recurring "parked aircraft" pattern over the southern Baltic / northern Poland: an airliner at FL270 reported at a fixed point at 8 kt, jumping 106–262 km within a minute, five times in 20 minutes. This is consistent with spoofing (a kinematic signature, not proof).
+- Stations in and next to Lithuania showed no ground event ≥ 6 dB in 14 days. No incident has yet been observed by air and ground at the same time; we say this openly.
 
 ## RRT design rules
 Positioning can lie (spoofing check) · Network can be down (offline cache + offline pack) · More than one EU signal (Galileo vs GPS per band) · Fail loudly (freshness, "no data" states, validation before publishing) · Lithuanian conditions (Lithuanian airspace, stations, places).

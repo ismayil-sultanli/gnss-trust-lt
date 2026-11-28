@@ -94,7 +94,7 @@ def main():
           f"({100 * rc / max(1, dc):.0f} %); under them **{pop:,} people** and **{crop:,} ha cropland** "
           f"(Copernicus); {len(lt)} of these cells in the Lithuania focus area")
     spoof = [e for e in ev if e.get("type") == "spoofing"]
-    w(f"- Possible spoofing (impossible position jump > 1,200 km/h): **{len(spoof)}** event(s)"
+    w(f"- Possible spoofing (implausible position jump): **{m.get('spoof_aircraft', '?')} aircraft** flagged, in **{len(spoof)}** cell-hour(s) on the map"
       + "".join(f"\n  - {e['start'][:16]} UTC cell {e['h3'][0]}: {e['verdict']}" for e in spoof))
     w("")
 
@@ -152,7 +152,9 @@ def main():
             if c:
                 red = sum(1 for p, n in zip(c["pct"], c["n"]) if p is not None and n >= 3 and p >= 10)
                 dat = sum(1 for p, n in zip(c["pct"], c["n"]) if p is not None and n >= 3)
-                w(f"- Chronic: the H3 cell of **{nm}** was red on **{red} of {dat} days** (GPSJam daily, 13–27 Nov)")
+                ns = [n for n in c["n"] if n >= 3]
+                w(f"- Chronic: the H3 cell of **{nm}** was red on **{red} of {dat} days with data** "
+                  f"({min(ns) if ns else 0}–{max(ns) if ns else 0} aircraft/day; GPSJam daily, 13–27 Nov)")
     val = DATA / "validation.json"
     if val.exists():
         vd = json.loads(val.read_text())["days"]

@@ -24,7 +24,7 @@ open the five demo links below in tabs, and set the screen zoom so the side pane
 > Popular public maps (gpsjam, Flightradar24) show only the sky and don't tell ground users **what to do**."
 
 ## 0:30–2:00 · Live demo (90 s)
-1. **Tab 1, air layer (15 s).** "Each hexagon is about 45 km across. Colour = share of aircraft that report
+1. **Tab 1, air layer (15 s).** "Each hexagon is about 40 km across. Colour = share of aircraft that report
    degraded GNSS, from live ADS-B we have collected every minute since this morning. This is 10:00 UTC today:
    **[numbers.md: red cells / cells with data]** cells red across the Baltic. We filter out MLAT, light aircraft without
    certified GNSS and stale positions, so a red cell means at least two aircraft lost accuracy in that hour."
@@ -60,7 +60,7 @@ open the five demo links below in tabs, and set the screen zoom so the side pane
 ---
 
 ## Honest answers (Q&A)
-- **"vs gpsjam?"** gpsjam covers air only, daily and globally. We add ground truth, a per-signal verdict and Copernicus impact for Lithuania, plus near-real-time data (ground data has ~1 h latency, air is live).
+- **"vs gpsjam?"** gpsjam covers air only, daily and globally. We add ground truth, a per-signal verdict and Copernicus impact for Lithuania, plus near-real-time data (ground data has 1–2 h latency, air is polled about every minute).
 - **"Did Galileo really hold up?"** In our only ground event (Redzikowo, 23 Nov) E5a lost about 3 dB against 9.6–11.3 dB for L1/E1. It was degraded, not untouched. One event is evidence, not a statistic.
 - **"Ground stations in Lithuania?"** In 14 days the stations in and next to Lithuania (Vilnius, Vainode, Daugavpils, Suwałki) showed no event ≥ 6 dB. Vilnius tracks GPS only. That is why we want LitPOS.
 - **"Ground events invisible in air data?"** Our one ground event (23 Nov) happened before live air collection began (28 Nov), so we can't compare them yet. Since this morning we cross-check every air event against the nearest station. Refresh this from numbers.md.

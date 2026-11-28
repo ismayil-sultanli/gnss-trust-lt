@@ -14,8 +14,8 @@ Demo deep links: `#event=spoofing` · `#event=ground` · `#place=Klaipeda` · `#
 
 | Layer | Data (real, open) | What we compute |
 |---|---|---|
-| **Air** | Live ADS-B from [adsb.lol](https://adsb.lol) (ODbL), fallback [adsb.fi](https://adsb.fi) open data; 2 requests/min (Lithuania + rotating corner point) | Share of aircraft per H3 cell (≈45 km) and hour that report degraded GNSS (NACp < 8); impossible position jumps (> 1,200 km/h) as a spoofing signature |
-| **Ground** | RINEX 3 from 13 EUREF Permanent Network stations around the Baltic (daily + hourly near-real-time files) | C/N0 per band (**GPS L1/L2/L5, Galileo E1/E5a/E5b/E6**) vs. each station's sidereal-day baseline; events (≥ 6 dB-Hz drop ≥ 3 min, or loss of lock) with a per-signal verdict |
+| **Air** | Live ADS-B from [adsb.lol](https://adsb.lol) (ODbL), fallback [adsb.fi](https://adsb.fi) open data; 2 requests/min (Lithuania + rotating corner point) | Share of aircraft per H3 cell (~40 km across) and hour that report degraded GNSS (NACp < 8); impossible position jumps (> 1,200 km/h) as a spoofing signature |
+| **Ground** | RINEX 3 from 13 EUREF Permanent Network stations around the Baltic (daily + hourly near-real-time files) | C/N0 per band (**GPS L1/L2/L5, Galileo E1/E5a/E5b/E6** at the 12 Galileo-capable stations; E6 at 9, **EGNOS** at 2) vs. each station's sidereal-day baseline; events (≥ 6 dB-Hz drop ≥ 3 min, or loss of lock) with a per-signal verdict |
 | **Impact** | **Copernicus**: ESA WorldCover 2021 (Sentinel-1/2), GHSL GHS-POP 2025 (JRC / Copernicus EMS) | People, cropland, built-up and forest area under every cell |
 | **Fusion** | all of the above + OpenStreetMap places | Air + ground incidents matched within 150 km / overlapping time; place verdicts ("Klaipėda: …") |
 
@@ -25,8 +25,9 @@ positioning can lie (spoofing check) · network can be down (offline cache + off
 ## Findings so far (from `pitch/numbers.md`, regenerated from the data)
 
 - One ground interference event in 14 days across 13 stations: **Redzikowo (PL), 23 Nov 2026 11:20–11:26 UTC**. GPS L1 dropped −9.6 and Galileo E1 −11.3 dB-Hz, while **Galileo E5a dropped only about −3 dB-Hz** and stayed tracked.
-- GPS-only vs Galileo-only positions at the stations: **Galileo scatters about half as much as GPS** (95 %: ~1 m vs ~2.4 m, 13 of 13 station-days), and the two never disagree by more than ~3 m, so there is no spoofing sign on the ground.
-- A share of aircraft over the Baltic report degraded GNSS (current figures in `pitch/numbers.md`), while nearby ground stations mostly stay clean. Aircraft see interference from far away by line of sight, so ground users are usually less exposed. This is not guaranteed: low-altitude jammers exist.
+- GPS-only vs Galileo-only positions at the stations (normal days, one day per station so far): **Galileo scatters about half as much as GPS** (95 %: ~1 m vs ~2.4 m, 13 of 13 station-days; GPS uses C1C without a P1–C1 bias correction), and 95 % of epochs agree within 3.1 m: no spoofing sign in the positions on the days checked.
+- A share of aircraft over the Baltic report degraded GNSS (current figures in `pitch/numbers.md`), while nearby ground stations mostly stay clean. In some red cell-hours lower aircraft in the same cell stayed unaffected (line of sight), in others degradation reached below 3,000 ft, so ground users are not automatically safe.
+- The one ground event shows a **frequency-band** effect, not a constellation effect: L1/E1/L2 lost ~10–13 dB while the L5/E5 band lost ~3 dB, for both GPS and Galileo (n = 1).
 - Recurring "parked aircraft" spoofing pattern: aircraft at FL270–FL370 suddenly reported at fixed points at 8–68 kt, then back on their route.
 
 ## Repository
@@ -66,6 +67,8 @@ python3 -m http.server 8000                      # open http://localhost:8000/we
 
 ## Data credits
 
-EUREF Permanent Network / BKG · adsb.lol contributors (ODbL) · ESA WorldCover 2021 (contains modified Copernicus Sentinel data) · GHSL, European Commission JRC · © OpenStreetMap contributors (ODbL).
+EUREF Permanent Network / BKG · adsb.lol contributors (ODbL) · adsb.fi open data (non-commercial) · GPSJAM daily maps (gpsjam.org) · ESA WorldCover 2021 (contains modified Copernicus Sentinel data) · GHSL, European Commission JRC · © OpenStreetMap contributors (ODbL).
+
+**Data licence:** the published `data/` files derive partly from ODbL data (adsb.lol, OpenStreetMap) and are shared under ODbL with attribution; adsb.fi data is used for this non-commercial prototype only. A commercial service would use licensed ADS-B feeds.
 
 Code: MIT licence (see `LICENSE`).

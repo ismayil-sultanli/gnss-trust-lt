@@ -124,7 +124,7 @@ function positionHtml(st, h) {
     `<li><span>Galileo-only position scatter (95 %)</span><span>${r.galileo.scatter_horiz_p95_m ?? r.galileo.horiz_p95_m} m</span></li>` +
     `<li><span>GPS vs Galileo disagreement (95 %)</span><span>${r.gps_vs_galileo_horiz_p95_m} m</span></li></ul>` +
     `<div class="note">Scatter = spread around the mean position (frame-independent). Offset from the station marker ≈ ${Math.round(Math.hypot(...r.galileo.mean_offset_en_m || [0, 0]) * 10) / 10} m, the same for both systems (reference-frame difference, not an error of either).</div>` +
-    `<div class="verdict ${ok ? "good" : "crit"}"><span class="mark ${ok ? "good" : "crit"}">${ok ? "✓" : "!"}</span><span>${ok ? "GPS and Galileo positions agree. No sign of spoofing at this station." :
+    `<div class="verdict ${ok ? "good" : "crit"}"><span class="mark ${ok ? "good" : "crit"}">${ok ? "✓" : "!"}</span><span>${ok ? "GPS and Galileo positions agree on this day. No sign of spoofing at this station." :
       "GPS and Galileo positions disagree. Possible spoofing or strong interference."}</span></div>`;
 }
 
@@ -152,7 +152,7 @@ function chronic(h3) {
 function floorText(p, sep) {
   if (p.floor == null) return "";
   const fl = p.floor < 1500 ? `near ground (${Math.max(0, Math.round(p.floor / 100) * 100)} ft)` : "FL" + String(Math.round(p.floor / 100)).padStart(3, "0");
-  if (p.okBelow >= 2) return `${sep}Affected only from ${fl} up; ${p.okBelow} aircraft below stayed OK → low-altitude drones and ground users likely less exposed`;
+  if (p.okBelow >= 2) return `${sep}Affected from ${fl} up; ${p.okBelow} aircraft flying lower in this cell stayed OK (line of sight: lower altitude can be less exposed)`;
   return `${sep}Lowest affected aircraft at ${fl}` + (p.okBelow === 1 ? " (1 aircraft below stayed OK — too few to conclude)" : " (no healthy aircraft below to compare)");
 }
 
@@ -353,10 +353,10 @@ function updateImpact(h, hasAir) {
   }
   const daily = airSrcAt(h) === "gpsjam" ? " (daily GPSJam map)" : "";
   body.className = "";
-  body.innerHTML = `<div class="kpis"><div class="kpi"><div class="kpi-val">${n0(ltPop)}</div><div class="kpi-lab">people in Lithuania area</div></div>` +
-      `<div class="kpi"><div class="kpi-val">${n0(ltCrop)}</div><div class="kpi-lab">ha cropland in Lithuania area</div></div>` +
-      `<div class="kpi"><div class="kpi-val">${ltCells}</div><div class="kpi-lab">affected cells in Lithuania area</div></div></div>` +
-      `<div class="note">Under air cells with interference this hour${daily}. Whole Baltic region: ${cells} cells, ${n0(pop)} people, ${n0(crop)} ha cropland.` +
+  body.innerHTML = `<div class="kpis"><div class="kpi"><div class="kpi-val">${n0(ltPop)}</div><div class="kpi-lab">people in Lithuania focus box</div></div>` +
+      `<div class="kpi"><div class="kpi-val">${n0(ltCrop)}</div><div class="kpi-lab">ha cropland in focus box</div></div>` +
+      `<div class="kpi"><div class="kpi-val">${ltCells}</div><div class="kpi-lab">affected cells in focus box</div></div></div>` +
+      `<div class="note">Under air cells with interference this hour${daily}. The focus box includes border areas of neighbouring countries. Whole Baltic region: ${cells} cells, ${n0(pop)} people, ${n0(crop)} ha cropland.` +
       ` Sources: ESA WorldCover 2021 (Copernicus Sentinel-1/2), GHSL population 2025.</div>`;
 }
 
@@ -819,9 +819,9 @@ const TOUR = [
     go: () => { const h = latestRedHour(); if (h) jumpTo(h); showTab("overview"); map.flyTo([56.0, 21.5], 6, { duration: 0.8 }); } },
   { t: "<b>Positioning can lie.</b> An airliner at cruise altitude suddenly reports itself parked at a fixed point at near-zero speed, then jumps back to its route: a pattern consistent with spoofing. We flag it where the aircraft really was.",
     go: () => applyHashString("event=spoofing") },
-  { t: "<b>Which signal still works?</b> Redzikowo reference station, 23 Nov: GPS L1 and Galileo E1 dropped about 10 dB, while Galileo E5a and GPS L5 lost only about 3 dB and stayed usable. The panel translates this for phones, drones, RTK tractors and aircraft.",
+  { t: "<b>Which signal still works?</b> Redzikowo reference station, 23 Nov: GPS L1/L2 and Galileo E1 dropped 10–13 dB, while the L5/E5 band lost only about 3 dB: GPS L5 stayed usable, Galileo E5a/E5b degraded but still tracked. It is the frequency band that matters. The panel translates this for phones, drones, RTK tractors and aircraft.",
     go: () => applyHashString("event=ground") },
-  { t: "<b>Ground check.</b> At every station we compute GPS-only and Galileo-only positions. They agree within about 3 m, so there is no spoofing on the ground, and Galileo positions scatter about half as much as GPS.",
+  { t: "<b>Ground check.</b> At every station we compute GPS-only and Galileo-only positions. 95 % of epochs agree within about 3 m, so there is no sign of spoofing in the positions on the days checked, and on normal days Galileo positions scatter about half as much as GPS.",
     go: () => { applyHashString("event=ground"); setTimeout(() => { const el = [...document.querySelectorAll("#station-verdict .card-label")].find((x) => x.textContent.startsWith("Position")); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 600); } },
   { t: "<b>A user's question.</b> A port operator checks Klaipėda: recent air interference nearby, the nearest ground station's signals, and what that means for each type of receiver. Exposure figures come from Copernicus land cover and population.",
     go: () => applyHashString("place=Klaipeda") },
