@@ -29,7 +29,7 @@ cell-hour; `ok_below` = number of aircraft that stayed healthy there and flew lo
 sight, so healthy aircraft below the floor indicate that low-altitude users (drones, ground) are less exposed.
 
 Spoof check (RRT rule 1, "positioning can lie"): consecutive position fixes of one aircraft
-implying > 1,200 km/h over > 5 km, or a jump > 20 km in < 60 s, AND at least one end of the jump is
+implying > 1,200 km/h over > 5 km within <= 5 min, or a jump > 20 km in < 60 s, AND at least one end of the jump is
 implausible (ground speed > 700 kt, or < 150 kt above FL150, or NACp < 8). Jumps between two normal-looking
 fixes are counted as `weak_jumps_not_shown` (likely ADS-B position-decoding glitches). The flag is counted
 per cell-hour in the cell of the plausible end of the jump (where the aircraft really was).
@@ -62,6 +62,7 @@ MAX_SEEN_POS_S = 30
 OK_TYPES = {"adsb_icao", "adsr_icao"}
 CERTIFIED_CATS = {"A2", "A3", "A4", "A5"}  # small/large/high-vortex/heavy transport aircraft
 SPOOF_KMH = 1200.0
+SPOOF_MAX_GAP_S = 300
 SPOOF_MIN_KM = 5.0
 JUMP_KM, JUMP_S = 20.0, 60.0
 
@@ -205,7 +206,9 @@ def main():
             if ds <= 0:
                 continue
             km = haversine_km(la1, lo1, la2, lo2)
-            fast = km > SPOOF_MIN_KM and km / (ds / 3600) > SPOOF_KMH
+            # speed rule only across short gaps: after a long gap (> 5 min) an aircraft may simply have been
+            # out of receiver coverage, so an "implied speed" is not evidence (audit 28 Nov)
+            fast = km > SPOOF_MIN_KM and km / (ds / 3600) > SPOOF_KMH and ds <= SPOOF_MAX_GAP_S
             jump = km > JUMP_KM and ds < JUMP_S
             if not (fast or jump):
                 continue
@@ -310,7 +313,7 @@ def main():
             "min_n": MIN_N, "res": RES, "region": AOI,
             "equipment_filter": "non-A2..A5 aircraft never reporting NACp>=8 are excluded",
             "excluded_aircraft": len(suspects),
-            "spoof_rule": f"> {SPOOF_KMH:.0f} km/h over > {SPOOF_MIN_KM:.0f} km, or > {JUMP_KM:.0f} km in < {JUMP_S:.0f} s",
+            "spoof_rule": f"> {SPOOF_KMH:.0f} km/h over > {SPOOF_MIN_KM:.0f} km within <= {SPOOF_MAX_GAP_S} s, or > {JUMP_KM:.0f} km in < {JUMP_S:.0f} s; one end implausible",
             "counts": dict(stats),
         },
     }

@@ -34,6 +34,7 @@ STEP_MIN = 5
 TOP_N = 6                  # mean of the N strongest satellites per epoch (less geometry noise)
 MIN_SATS_FOR_CN0 = 3       # fewer tracked sats -> C/N0 value not representative (NaN)
 SIDEREAL_S = 86164.0905
+GPS_UTC_LEAP_S = 18
 DROP_UNRELIABLE = 6.0      # dB-Hz below baseline
 DROP_DEGRADED = 3.0
 LOST_FRACTION = 0.5        # nsat below this fraction of baseline = loss of lock
@@ -131,8 +132,9 @@ def parse_snr(path: Path):
             i += 1 + ns
             continue
         sec = float(ln[18:29])
+        # RINEX epochs are in GPS time (header TIME OF FIRST OBS ... GPS); UTC = GPS - 18 s (leap seconds 2017-)
         t = dt.datetime(int(ln[2:6]), int(ln[7:9]), int(ln[10:12]), int(ln[13:15]),
-                        int(ln[16:18])) + dt.timedelta(seconds=sec)
+                        int(ln[16:18])) + dt.timedelta(seconds=sec - GPS_UTC_LEAP_S)
         vals = defaultdict(list)
         for k in range(1, ns + 1):
             if i + k >= n:

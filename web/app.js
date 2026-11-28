@@ -118,9 +118,10 @@ function positionHtml(st, h) {
   const ok = r.gps_vs_galileo_horiz_p95_m != null && r.gps_vs_galileo_horiz_p95_m < 10;
   const date = new Date(Date.UTC(2026, 0, +k)).toISOString().slice(0, 10);
   return `<div class="card-label" style="margin-top:10px">Position integrity · GPS-only vs Galileo-only · ${date}</div>` +
-    `<ul class="bands"><li><span>GPS position error (median / 95 %)</span><span>${r.gps.horiz_median_m} / ${r.gps.horiz_p95_m} m</span></li>` +
-    `<li><span>Galileo position error (median / 95 %)</span><span>${r.galileo.horiz_median_m} / ${r.galileo.horiz_p95_m} m</span></li>` +
+    `<ul class="bands"><li><span>GPS-only position scatter (95 %)</span><span>${r.gps.scatter_horiz_p95_m ?? r.gps.horiz_p95_m} m</span></li>` +
+    `<li><span>Galileo-only position scatter (95 %)</span><span>${r.galileo.scatter_horiz_p95_m ?? r.galileo.horiz_p95_m} m</span></li>` +
     `<li><span>GPS vs Galileo disagreement (95 %)</span><span>${r.gps_vs_galileo_horiz_p95_m} m</span></li></ul>` +
+    `<div class="note">Scatter = spread around the mean position (frame-independent). Offset from the station marker ≈ ${Math.round(Math.hypot(...r.galileo.mean_offset_en_m || [0, 0]) * 10) / 10} m, the same for both systems (reference-frame difference, not an error of either).</div>` +
     `<div class="note">${ok ? "✅ Both constellations agree with the station's known position — no sign of spoofing on the ground." :
       "⚠️ GPS and Galileo positions disagree — possible spoofing or strong interference."}</div>`;
 }

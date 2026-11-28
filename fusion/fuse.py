@@ -252,10 +252,13 @@ def main():
         day = ge["start"][:10]
         if gj and day in gj["days"]:
             di = gj["days"].index(day)
-            near = [(c, v["pct"][di]) for c, v in gj["cells"].items()
-                    if v["pct"][di] is not None and km(la, lo, *h3.cell_to_latlng(c)) <= MATCH_KM]
+            ring = [c for c in gj["cells"] if km(la, lo, *h3.cell_to_latlng(c)) <= MATCH_KM]
+            near = [(c, gj["cells"][c]["pct"][di]) for c in ring if gj["cells"][c]["pct"][di] is not None]
             red = [c for c, p in near if p >= gj["thresholds"]["red"]]
-            air_ctx = (f"; GPSJam daily air data {day}: {len(red)} of {len(near)} cells within {MATCH_KM:.0f} km red"
+            per_day = [sum(1 for c in ring if (gj["cells"][c]["pct"][k] or 0) >= gj["thresholds"]["red"]) for k in range(len(gj["days"]))]
+            # context, not corroboration: show how that day compares with the other days (audit 28 Nov)
+            air_ctx = (f"; daily air map (GPSJam) {day}: {len(red)} red cells within {MATCH_KM:.0f} km "
+                       f"(other days {min(per_day)}–{max(per_day)}; interference in the area is recurring)"
                        if near else f"; GPSJam {day}: no aircraft data within {MATCH_KM:.0f} km")
             ge = {**ge, "air_daily": {"source": "GPSJam", "day": day, "red_cells_150km": len(red), "cells_150km": len(near)}}
         out.append({"start": ge["start"], "end": ge["end"], "source": "ground", "station_id": ge["station_id"],

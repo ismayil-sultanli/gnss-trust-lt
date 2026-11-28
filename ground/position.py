@@ -4,7 +4,9 @@ For each station and epoch we compute two independent single-point positions fro
   GPS     : ionosphere-free L1/L2 code (C1C/C1W + C2W/C2X/C2L/C2S); broadcast clock refers to L1/L2
   Galileo : ionosphere-free E1/E5b code (C1C/C1X + C7Q/C7X/C7I); I/NAV clock refers to E1/E5b
 Elevation mask 10°, Saastamoinen-type troposphere, iterative least squares (x, y, z, clock).
-Both are compared with the station's known position (RINEX header). On a normal day both should agree
+Both are compared with the station's marker position (RINEX header, ETRS89 — about 1 m from the broadcast
+orbits' ITRF-type frame in 2026, so the absolute error includes that offset). Frame-independent measures are
+reported too: scatter around the mean position, and the GPS–Galileo disagreement. On a normal day both should agree
 to a few metres. A spoofed or heavily jammed constellation shows up as a large error or a GPS–Galileo
 disagreement. This needs no extra hardware; Galileo OSNMA would add cryptographic proof.
 
@@ -265,12 +267,19 @@ def read_obs(path, step, window):
 
 
 def stats(errs):
+    """Error vs the station marker (includes a ~1 m ETRS89-vs-ITRF frame offset, audit 28 Nov) and the
+    frame-independent scatter around the mean position (precision)."""
     if not errs:
         return None
-    h = np.array([math.hypot(e[0], e[1]) for e in errs])
-    v = np.array([abs(e[2]) for e in errs])
+    E = np.array(errs)
+    h = np.hypot(E[:, 0], E[:, 1])
+    v = np.abs(E[:, 2])
+    m = E.mean(axis=0)
+    hs = np.hypot(E[:, 0] - m[0], E[:, 1] - m[1])
     return {"n": len(errs), "horiz_median_m": round(float(np.median(h)), 2), "horiz_p95_m": round(float(np.percentile(h, 95)), 2),
-            "vert_median_m": round(float(np.median(v)), 2), "vert_p95_m": round(float(np.percentile(v, 95)), 2)}
+            "vert_median_m": round(float(np.median(v)), 2), "vert_p95_m": round(float(np.percentile(v, 95)), 2),
+            "mean_offset_en_m": [round(float(m[0]), 2), round(float(m[1]), 2)],
+            "scatter_horiz_median_m": round(float(np.median(hs)), 2), "scatter_horiz_p95_m": round(float(np.percentile(hs, 95)), 2)}
 
 
 def main():
@@ -288,7 +297,7 @@ def main():
         series = []
         for t, obs in epochs:
             sow, _ = gps_sow(t)
-            row = {"t": t.strftime("%Y-%m-%dT%H:%M:%SZ")}
+            row = {"t": (t - dt.timedelta(seconds=18)).strftime("%Y-%m-%dT%H:%M:%SZ")}  # GPS time -> UTC label
             pos = {}
             for s in ("G", "E"):
                 x, nsat = solve(obs[s], eph, s, sow, ref)
