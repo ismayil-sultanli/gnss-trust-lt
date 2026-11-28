@@ -39,6 +39,8 @@ async function load(name) {
   try {
     const r = await fetch(DATA + name, { cache: "no-cache" });
     if (!r.ok) return { missing: true, status: r.status };
+    const cachedAt = r.headers.get("X-GTL-Cached-At");
+    if (cachedAt && (!S.fromCache || cachedAt < S.fromCache)) S.fromCache = cachedAt;
     return { data: await r.json() };
   } catch (e) {
     return { missing: true, error: e.message };
@@ -395,8 +397,9 @@ function kmBetween(lat1, lon1, lat2, lon2) {
 }
 const PLACE_KM = 40;
 
-function checkPlace(f, fly = true) {
-  const [lon, lat] = f.geometry.coordinates, p = f.properties, h = S.hours[S.idx];
+/** Verdict for a place at hour h (used by the search card and by the offline pack). */
+function placeVerdict(f, h) {
+  const [lon, lat] = f.geometry.coordinates, p = f.properties;
   const near = cellCenters().filter(([, c]) => kmBetween(lat, lon, c[1], c[0]) <= PLACE_KM).map(([id]) => id);
   // air: last 24 h up to and including the selected hour
   let redHours = 0, dataHours = 0, redNow = false, spoof24 = 0;
@@ -442,6 +445,12 @@ function checkPlace(f, fly = true) {
     const own = S.impact.cells[p.h3];
     if (own) facts.push(`Under this place's cell: ${n0(own.population)} people, ${n0(own.cropland_ha)} ha cropland (Copernicus)`);
   }
+  return { cls, icon, head, facts, best, redHours, dataHours, spoof24 };
+}
+
+function checkPlace(f, fly = true) {
+  const [lon, lat] = f.geometry.coordinates, p = f.properties, h = S.hours[S.idx];
+  const { cls, icon, head, facts, best } = placeVerdict(f, h);
   $("search-card").hidden = false;
   $("search-title").textContent = `Place check · ${p.name}`;
   $("search-body").innerHTML = `<div class="big-verdict ${cls}"><span>${icon}</span><span>${esc(head)}</span></div>` +
@@ -527,6 +536,65 @@ function freshness() {
   if (!S.impact) chip("Impact: waiting", "stale");
 }
 
+// ------------------------------------------------------------------ offline (RRT rule 2)
+function offlineBanner() {
+  const b = $("offline");
+  const cached = S.fromCache;
+  if (!navigator.onLine || cached) {
+    b.hidden = false;
+    b.textContent = (navigator.onLine ? "⚠ Showing cached data" : "📴 Offline") +
+      (cached ? ` — data saved on this device at ${fmt(Date.parse(cached))} UTC` : " — no cached data yet") +
+      ". The map background may be incomplete; verdicts below still work.";
+  } else b.hidden = true;
+}
+
+/** Offline pack: one GeoJSON file for field crews — last 24 h risk per cell, place verdicts, events. */
+function downloadPack() {
+  const h = S.hours[S.idx], from = h - 23 * HOUR;
+  const feats = [];
+  if (S.grid && S.air) for (const f of S.grid.features) {
+    const id = f.properties.h3;
+    let red = 0, data = 0, spoof = 0, last = null;
+    for (let hh = from; hh <= h; hh += HOUR) {
+      const a = airPct(id, hh);
+      if (a.pct != null) { data++; last = a.pct; if (a.pct >= S.air.thresholds.red) red++; }
+      if (a.spoof) spoof += a.spoof;
+    }
+    if (!data && !spoof) continue;
+    const imp = S.impact && S.impact.cells[id];
+    feats.push({ type: "Feature", geometry: f.geometry, properties: {
+      kind: "air_cell", h3: id, hours_with_interference_24h: red, hours_with_data_24h: data,
+      spoof_jumps_24h: spoof, last_pct_degraded: last,
+      risk: spoof ? "possible spoofing" : red ? "interference" : "ok",
+      population: imp ? imp.population : null, cropland_ha: imp ? imp.cropland_ha : null } });
+  }
+  for (const f of S.sites ? S.sites.features : []) {
+    const v = placeVerdict(f, h);
+    feats.push({ type: "Feature", geometry: f.geometry, properties: {
+      kind: "key_site", name: f.properties.name, type: f.properties.type, verdict: v.head, details: v.facts } });
+  }
+  for (const f of S.gst ? S.gst.features : []) {
+    const s = stationStatus(f.properties.station_id, h);
+    feats.push({ type: "Feature", geometry: f.geometry, properties: {
+      kind: "ground_station", station_id: f.properties.station_id, name: f.properties.name, status: s.status, verdict: s.verdict } });
+  }
+  const events = S.events.filter((e) => Date.parse(e.end) > from && Date.parse(e.start) <= h + HOUR);
+  const pack = { type: "FeatureCollection",
+    name: "GNSS Trust LT offline pack",
+    generated_utc: new Date().toISOString(), window_utc: [fmt(from), fmt(h + HOUR)],
+    how_to_read: "risk per H3 cell from aircraft GNSS integrity (NACp) over the last 24 h; key_site verdicts; " +
+      "ground station signal status (GPS vs Galileo). Open in any GIS / map app that reads GeoJSON.",
+    sources: ["EUREF EPN RINEX", "adsb.lol (ODbL)", "ESA WorldCover 2021 (Copernicus Sentinel-1/2)",
+      "GHSL GHS-POP 2025 (JRC / Copernicus EMS)", "OpenStreetMap (ODbL)"],
+    events, features: feats };
+  const blob = new Blob([JSON.stringify(pack)], { type: "application/geo+json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `gnss-trust-lt-offline-pack-${new Date(h + HOUR).toISOString().slice(0, 13).replace(/[-T]/g, "")}Z.geojson`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+}
+
 // ------------------------------------------------------------------ boot
 (async function main() {
   if (typeof L === "undefined") { alertMsg("Map library could not load (offline?). Data panels still work."); }
@@ -543,6 +611,11 @@ function freshness() {
   else if (gev.data) { S.events = gev.data; S.eventsSource = "ground stations (ground_events.json)"; }
 
   freshness();
+  offlineBanner();
+  window.addEventListener("online", offlineBanner);
+  window.addEventListener("offline", offlineBanner);
+  $("pack").addEventListener("click", downloadPack);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch((e) => console.warn("SW not registered:", e));
   if (typeof L !== "undefined") {
     initMap(); drawHexes(); drawStations(); drawSites();
   }

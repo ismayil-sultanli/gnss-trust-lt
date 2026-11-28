@@ -22,6 +22,7 @@
   <div id="freshness" class="freshness" aria-live="polite"></div>
 </header>
 
+<div id="offline" class="offline" role="status" aria-live="polite" hidden></div>
 <div id="alerts" class="alerts" role="status" aria-live="polite"></div>
 
 <main class="layout">
@@ -86,6 +87,7 @@
     <input id="slider" type="range" min="0" max="0" value="0" aria-label="Hour">
   </div>
   <div class="timelabel" id="timelabel">—</div>
+  <button id="pack" class="btn btn-pack" title="Save the last 24 h risk map, place verdicts and events as one GeoJSON file for use without network">⬇ Offline pack</button>
   <div class="sources">Data: EUREF EPN (RINEX), adsb.lol (ODbL), map © OpenStreetMap contributors</div>
 </footer>
 
