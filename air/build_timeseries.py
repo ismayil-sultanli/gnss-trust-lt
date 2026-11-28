@@ -1,0 +1,250 @@
+"""Build the air layer from the live ADS-B collection (raw/adsb_live/*.jsonl).
+
+Outputs (contracts in docs/GNSS_Trust_LT_TEAM_HANDOFF.md §7):
+  data/hex_grid.geojson      H3 res-4 cells covering the Baltic region (see AOI)
+  data/air_timeseries.json   per cell and UTC hour: n aircraft, % degraded, spoof count
+
+Quality filters — only messages where the aircraft itself reports its own GNSS state:
+  * type adsb_icao / adsr_icao (excludes MLAT, TIS-B, non-transponder and Mode-S only:
+    their position is computed by ground stations, so NIC/NACp say nothing about GNSS)
+  * ADS-B version >= 1 (version 0 does not transmit NACp)
+  * airborne (alt_baro numeric), position younger than MAX_SEEN_POS_S
+
+Degraded aircraft: NACp < 8 (position accuracy worse than 93 m). NIC < 7 is used only when
+NACp is missing. Reason: in our live data some aircraft report a constant low NIC together
+with NACp 10-11 (< 10 m accuracy) — an equipment/installation setting, not interference.
+Under jamming NACp drops to 0 as well, so NACp alone catches it.
+
+Equipment filter: light aircraft, ultralights, gliders and unknown categories (anything but
+A2-A5) that NEVER report NACp >= 8 during the whole collection are excluded — in our data
+these are low-flying GA transponders with no certified GNSS source (constant NACp 0), not
+interference. Airliners/business jets (A2-A5) are always kept.
+
+Each aircraft is counted once per cell-hour with its worst value. pct = null if n < 3.
+
+Spoof check (RRT rule 1, "positioning can lie"): consecutive position fixes of one aircraft
+implying > 1,200 km/h over > 5 km, or a jump > 20 km in < 60 s. Counted per cell-hour
+(number of aircraft flagged) in the cell of the later fix.
+
+Usage:  python3 air/build_timeseries.py
+"""
+import datetime as dt
+import glob
+import json
+import math
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import h3
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "raw" / "adsb_live"
+DATA = ROOT / "data"
+
+# Air layer covers the Baltic region around Lithuania (not only the LT box): live traffic over
+# Lithuania alone is too sparse for hourly cells, and all 10 ground stations lie in this region.
+# Lithuania AOI (lon 20.5-27.0, lat 53.7-56.6) stays the focus of the map and impact layer.
+# The 250 NM poll circle around (55.2, 23.7) does not reach the far corners -> those stay null.
+AOI = {"lon_min": 16.5, "lon_max": 28.5, "lat_min": 51.5, "lat_max": 59.5}
+RES = 4
+MIN_N = 3
+YELLOW, RED = 2, 10
+MAX_SEEN_POS_S = 30
+OK_TYPES = {"adsb_icao", "adsr_icao"}
+CERTIFIED_CATS = {"A2", "A3", "A4", "A5"}  # small/large/high-vortex/heavy transport aircraft
+SPOOF_KMH = 1200.0
+SPOOF_MIN_KM = 5.0
+JUMP_KM, JUMP_S = 20.0, 60.0
+
+
+def iso(t: dt.datetime) -> str:
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def haversine_km(lat1, lon1, lat2, lon2):
+    r = 6371.0088
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * r * math.asin(math.sqrt(a))
+
+
+def build_grid():
+    a = AOI
+    ring = [(a["lat_min"], a["lon_min"]), (a["lat_min"], a["lon_max"]),
+            (a["lat_max"], a["lon_max"]), (a["lat_max"], a["lon_min"])]
+    cells = sorted(h3.h3shape_to_cells(h3.LatLngPoly(ring), RES))
+    feats = []
+    for c in cells:
+        lat, lon = h3.cell_to_latlng(c)
+        bnd = [[round(x, 5), round(y, 5)] for y, x in h3.cell_to_boundary(c)]
+        bnd.append(bnd[0])
+        feats.append({"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [bnd]},
+                      "properties": {"h3": c, "center": [round(lon, 4), round(lat, 4)]}})
+    return cells, {"type": "FeatureCollection", "features": feats}
+
+
+def degraded(a) -> bool:
+    nacp = a.get("nac_p")
+    if nacp is not None:
+        return nacp < 8
+    nic = a.get("nic")
+    return nic is not None and nic < 7
+
+
+def usable(a) -> bool:
+    return (a.get("type") in OK_TYPES and (a.get("version") or 0) >= 1
+            and isinstance(a.get("alt_baro"), (int, float)) and "lat" in a)
+
+
+def equipment_suspects(files):
+    """Non-transport aircraft that never report NACp >= 8 -> no usable GNSS source fitted."""
+    ever_good, cat = defaultdict(bool), {}
+    for f in files:
+        with open(f) as fh:
+            for line in fh:
+                try:
+                    rec = json.loads(line)
+                except Exception:  # noqa: BLE001  (reported in main pass)
+                    continue
+                for a in rec["ac"]:
+                    if not usable(a):
+                        continue
+                    if a.get("category"):
+                        cat[a["hex"]] = a["category"]
+                    nacp = a.get("nac_p")
+                    ever_good[a["hex"]] |= nacp is not None and nacp >= 8
+    return {h for h, g in ever_good.items() if not g and cat.get(h) not in CERTIFIED_CATS}
+
+
+def main():
+    files = sorted(glob.glob(str(RAW / "*.jsonl")))
+    if not files:
+        sys.exit("!!! No live ADS-B data in raw/adsb_live — is air/collect_live.py running? !!!")
+    suspects = equipment_suspects(files)
+
+    cells, grid = build_grid()
+    cellset = set(cells)
+    stats = defaultdict(int)
+    # (cell, hour) -> {hex: worst_degraded_bool}
+    ch = defaultdict(dict)
+    fixes = defaultdict(list)  # hex -> [(t_pos, lat, lon)]
+    polls, t_first, t_last = 0, None, None
+
+    for f in files:
+        with open(f) as fh:
+            for ln_no, line in enumerate(fh, 1):
+                try:
+                    rec = json.loads(line)
+                    t = dt.datetime.fromisoformat(rec["t"].replace("Z", "+00:00"))
+                except Exception as e:  # noqa: BLE001
+                    print(f"  ! {Path(f).name}:{ln_no} unreadable line skipped ({e})")
+                    stats["bad_lines"] += 1
+                    continue
+                polls += 1
+                t_first = t if t_first is None else min(t_first, t)
+                t_last = t if t_last is None else max(t_last, t)
+                for a in rec["ac"]:
+                    stats["records"] += 1
+                    if a.get("type") not in OK_TYPES:
+                        stats["drop_type"] += 1
+                        continue
+                    if (a.get("version") or 0) < 1:
+                        stats["drop_v0"] += 1
+                        continue
+                    if not isinstance(a.get("alt_baro"), (int, float)):
+                        stats["drop_ground_or_noalt"] += 1
+                        continue
+                    if "lat" not in a or a.get("seen_pos", 1e9) > MAX_SEEN_POS_S:
+                        stats["drop_stale_pos"] += 1
+                        continue
+                    if a["hex"] in suspects:
+                        stats["drop_no_gnss_equipment"] += 1
+                        continue
+                    tpos = t - dt.timedelta(seconds=a["seen_pos"])
+                    fixes[a["hex"]].append((tpos, a["lat"], a["lon"]))
+                    c = h3.latlng_to_cell(a["lat"], a["lon"], RES)
+                    if c not in cellset:
+                        stats["outside_aoi"] += 1
+                        continue
+                    stats["used"] += 1
+                    key = (c, tpos.replace(minute=0, second=0, microsecond=0))
+                    ch[key][a["hex"]] = ch[key].get(a["hex"], False) or degraded(a)
+
+    # spoof check over each aircraft's own track (whole 250 NM area, attributed in AOI cells)
+    spoof = defaultdict(set)
+    flagged_ac = set()
+    for hx, fx in fixes.items():
+        fx = sorted(set(fx))
+        for (t1, la1, lo1), (t2, la2, lo2) in zip(fx, fx[1:]):
+            ds = (t2 - t1).total_seconds()
+            if ds <= 0:
+                continue
+            km = haversine_km(la1, lo1, la2, lo2)
+            fast = km > SPOOF_MIN_KM and km / (ds / 3600) > SPOOF_KMH
+            jump = km > JUMP_KM and ds < JUMP_S
+            if fast or jump:
+                flagged_ac.add(hx)
+                c = h3.latlng_to_cell(la2, lo2, RES)
+                if c in cellset:
+                    spoof[(c, t2.replace(minute=0, second=0, microsecond=0))].add(hx)
+
+    h0 = t_first.replace(minute=0, second=0, microsecond=0)
+    h1 = t_last.replace(minute=0, second=0, microsecond=0)
+    hours = []
+    h = h0
+    while h <= h1:
+        hours.append(h)
+        h += dt.timedelta(hours=1)
+
+    out_cells = {}
+    red_cell_hours = 0
+    for c in cells:
+        pct, ns, sp = [], [], []
+        for h in hours:
+            ac = ch.get((c, h), {})
+            n = len(ac)
+            ns.append(n)
+            if n >= MIN_N:
+                p = round(100.0 * sum(ac.values()) / n, 1)
+                red_cell_hours += p >= RED
+            else:
+                p = None
+            pct.append(p)
+            sp.append(len(spoof.get((c, h), ())) if n > 0 else None)
+        out_cells[c] = {"pct": pct, "n": ns, "spoof": sp}
+
+    DATA.mkdir(exist_ok=True)
+    (DATA / "hex_grid.geojson").write_text(json.dumps(grid, separators=(",", ":")))
+    out = {
+        "hours": [iso(h) for h in hours],
+        "cells": out_cells,
+        "thresholds": {"yellow": YELLOW, "red": RED},
+        "meta": {
+            "source": "adsb.lol live API (ODbL), polled every 60 s by air/collect_live.py",
+            "generated": iso(dt.datetime.now(dt.timezone.utc)),
+            "first_poll": iso(t_first), "last_poll": iso(t_last), "polls": polls,
+            "last_hour_partial": True,
+            "degraded_rule": "NACp < 8 (NIC < 7 only if NACp missing); ADS-B v>=1, airborne, adsb_icao/adsr_icao",
+            "min_n": MIN_N, "res": RES, "region": AOI,
+            "equipment_filter": "non-A2..A5 aircraft never reporting NACp>=8 are excluded",
+            "excluded_aircraft": len(suspects),
+            "spoof_rule": f"> {SPOOF_KMH:.0f} km/h over > {SPOOF_MIN_KM:.0f} km, or > {JUMP_KM:.0f} km in < {JUMP_S:.0f} s",
+            "counts": dict(stats),
+        },
+    }
+    (DATA / "air_timeseries.json").write_text(json.dumps(out, separators=(",", ":")))
+
+    filled = sum(1 for c in cells for p in out_cells[c]["pct"] if p is not None)
+    print(f"polls {polls} ({iso(t_first)} → {iso(t_last)}), {len(hours)} hours, {len(cells)} cells")
+    print("records:", dict(stats))
+    print(f"cell-hours with n>={MIN_N}: {filled} / {len(cells) * len(hours)}; red (>= {RED} %): {red_cell_hours}")
+    print(f"spoof-flagged aircraft (whole area): {len(flagged_ac)}; in AOI cell-hours: {len(spoof)}")
+    if filled == 0:
+        print("!!! No cell-hour has enough aircraft yet — collect longer !!!")
+    print("WROTE data/hex_grid.geojson, data/air_timeseries.json")
+
+
+if __name__ == "__main__":
+    main()

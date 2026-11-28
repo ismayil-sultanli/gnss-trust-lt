@@ -21,6 +21,8 @@ POLL_S = 60
 # AOI lon 20.5-27.0, lat 53.7-56.6 -> centre ~ (55.2, 23.7); 250 NM covers it fully.
 SOURCES = [
     "https://api.adsb.lol/v2/point/55.2/23.7/250",
+    # airplanes.live returns HTTP 403 without prior e-mail registration (checked 28 Nov) —
+    # kept as a fallback only; adsb.lol is the working source.
     "https://api.airplanes.live/v2/point/55.2/23.7/250",
 ]
 # Only the fields we need (keeps files small).
