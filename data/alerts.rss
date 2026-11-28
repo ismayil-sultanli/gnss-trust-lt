@@ -4,13 +4,34 @@
     <title>GNSS Trust LT — interference alerts (last 24 h)</title>
     <link>https://ismayil-sultanli.github.io/gnss-trust-lt/</link>
     <description>Automated GNSS interference and possible-spoofing alerts around Lithuania from open data. Not official warnings.</description>
-    <lastBuildDate>Sat, 28 Nov 2026 21:45:37 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 22:20:49 +0000</lastBuildDate>
+    <item>
+      <title>GNSS interference — medium — 2026-11-28 21:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-83ad7b4ab1b9f582.xml</link>
+      <guid isPermaLink="false">GTL-83ad7b4ab1b9f582</guid>
+      <pubDate>Sat, 28 Nov 2026 21:00:00 +0000</pubDate>
+      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL345; no ground reference station within 150 km</description>
+    </item>
+    <item>
+      <title>GNSS interference — medium — 2026-11-28 21:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-e6764257df5ef243.xml</link>
+      <guid isPermaLink="false">GTL-e6764257df5ef243</guid>
+      <pubDate>Sat, 28 Nov 2026 21:00:00 +0000</pubDate>
+      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL122; ground station Vainode (112 km): all signals usable (no 5-min slot &gt; 3 dB down)</description>
+    </item>
+    <item>
+      <title>Possible GNSS spoofing — medium — 2026-11-28 21:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-cd3638e7847855f8.xml</link>
+      <guid isPermaLink="false">GTL-cd3638e7847855f8</guid>
+      <pubDate>Sat, 28 Nov 2026 21:00:00 +0000</pubDate>
+      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Vilnius (9 km): no data yet for this hour</description>
+    </item>
     <item>
       <title>Possible GNSS spoofing — medium — 2026-11-28 21:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-162f806fe2c18fe3.xml</link>
       <guid isPermaLink="false">GTL-162f806fe2c18fe3</guid>
       <pubDate>Sat, 28 Nov 2026 21:00:00 +0000</pubDate>
-      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Irbene (136 km): no data yet for this hour</description>
+      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Irbene (136 km): all signals usable</description>
     </item>
     <item>
       <title>GNSS interference — medium — 2026-11-28 20:00 UTC</title>
