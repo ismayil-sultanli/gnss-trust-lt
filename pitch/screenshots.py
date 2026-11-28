@@ -12,10 +12,11 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "pitch" / "screens"
 BASE = sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:8000/web/"
 SCENES = {
-    "01_overview_air_10utc": "#h=2026-11-28T10",
-    "02_spoofing_lithuania": "#event=spoofing",
+    "01_overview_air_live": "#h=2026-11-28T12",
+    "02_spoofing": "#event=spoofing",
     "03_ground_redzikowo_signals": "#event=ground",
-    "04_place_klaipeda": "#h=2026-11-28T10&place=Klaipeda",
+    "04_place_klaipeda": "#h=2026-11-28T12&place=Klaipeda",
+    "05_history_23nov": "#h=2026-11-23T11",
 }
 
 
