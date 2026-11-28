@@ -22,10 +22,15 @@ interference. Airliners/business jets (A2-A5) are always kept.
 
 Each aircraft is counted once per cell-hour with its worst value. pct = null if n < 3;
 `bad` (number of degraded aircraft) is always given, so sparse areas still report what was seen.
+Interference floor: `alt_bad_min` = lowest barometric altitude (ft) at which an aircraft was degraded in the
+cell-hour; `ok_below` = number of aircraft that stayed healthy there and flew lower. Jammers act by line of
+sight, so healthy aircraft below the floor indicate that low-altitude users (drones, ground) are less exposed.
 
 Spoof check (RRT rule 1, "positioning can lie"): consecutive position fixes of one aircraft
-implying > 1,200 km/h over > 5 km, or a jump > 20 km in < 60 s. Counted per cell-hour
-(number of aircraft flagged) in the cell of the last plausible fix before the jump.
+implying > 1,200 km/h over > 5 km, or a jump > 20 km in < 60 s, AND at least one end of the jump is
+implausible (ground speed > 700 kt, or < 150 kt above FL150, or NACp < 8). Jumps between two normal-looking
+fixes are counted as `weak_jumps_not_shown` (likely ADS-B position-decoding glitches). The flag is counted
+per cell-hour in the cell of the plausible end of the jump (where the aircraft really was).
 
 Usage:  python3 air/build_timeseries.py
 """
@@ -130,6 +135,7 @@ def main():
     stats = defaultdict(int)
     # (cell, hour) -> {hex: worst_degraded_bool}
     ch = defaultdict(dict)
+    alt = defaultdict(dict)  # (cell, hour) -> {hex: [min alt degraded, min alt]}
     fixes = defaultdict(list)  # hex -> [(t_pos, lat, lon)]
     polls, t_first, t_last = 0, None, None
 
@@ -164,7 +170,7 @@ def main():
                         stats["drop_no_gnss_equipment"] += 1
                         continue
                     tpos = t - dt.timedelta(seconds=a["seen_pos"])
-                    fixes[a["hex"]].append((tpos, a["lat"], a["lon"]))
+                    fixes[a["hex"]].append((tpos, a["lat"], a["lon"], a.get("gs"), a.get("nac_p"), a["alt_baro"]))
                     c = h3.latlng_to_cell(a["lat"], a["lon"], RES)
                     if c not in cellset:
                         stats["outside_aoi"] += 1
@@ -172,26 +178,58 @@ def main():
                     stats["used"] += 1
                     key = (c, tpos.replace(minute=0, second=0, microsecond=0))
                     ch[key][a["hex"]] = ch[key].get(a["hex"], False) or degraded(a)
+                    # altitudes for the interference floor (feet, barometric)
+                    al = alt[key].setdefault(a["hex"], [None, None])  # [min alt while degraded, min alt overall]
+                    if degraded(a):
+                        al[0] = a["alt_baro"] if al[0] is None else min(al[0], a["alt_baro"])
+                    al[1] = a["alt_baro"] if al[1] is None else min(al[1], a["alt_baro"])
 
     # spoof check over each aircraft's own track (whole 250 NM area, attributed in AOI cells)
     spoof = defaultdict(set)
-    flagged_ac = set()
+    flagged_ac, weak_jumps = set(), 0
+
+    def implausible(f):
+        """A fix that cannot be a real airliner state: absurd ground speed for its altitude, or no integrity."""
+        _, _, _, gs, nacp, altf = f
+        bad_gs = gs is not None and (gs > 700 or (altf is not None and altf > 15000 and gs < 150))
+        return bad_gs or (nacp is not None and nacp < 8)
+
     for hx, fx in fixes.items():
-        fx = sorted(set(fx))
-        for (t1, la1, lo1), (t2, la2, lo2) in zip(fx, fx[1:]):
+        fx = sorted(set(fx), key=lambda x: x[0])
+        for f1, f2 in zip(fx, fx[1:]):
+            (t1, la1, lo1), (t2, la2, lo2) = f1[:3], f2[:3]
             ds = (t2 - t1).total_seconds()
             if ds <= 0:
                 continue
             km = haversine_km(la1, lo1, la2, lo2)
             fast = km > SPOOF_MIN_KM and km / (ds / 3600) > SPOOF_KMH
             jump = km > JUMP_KM and ds < JUMP_S
-            if fast or jump:
-                flagged_ac.add(hx)
-                # attribute to the LAST PLAUSIBLE fix: the jumped-to position is the fake one,
-                # the aircraft (and whoever is affected) was where it was last trusted
-                c = h3.latlng_to_cell(la1, lo1, RES)
-                if c in cellset:
-                    spoof[(c, t1.replace(minute=0, second=0, microsecond=0))].add(hx)
+            if not (fast or jump):
+                continue
+            i1, i2 = implausible(f1), implausible(f2)
+            if not (i1 or i2):
+                # both ends look like a normal airliner state -> more likely an ADS-B position-decoding
+                # (CPR) glitch than spoofing: counted, not shown as spoofing
+                weak_jumps += 1
+                continue
+            flagged_ac.add(hx)
+            # attribute to the PLAUSIBLE end (where the aircraft really was); if both ends are implausible,
+            # use the plausible fix of this aircraft nearest in time; if it has none, the true position is
+            # unknown -> not placed on the map (counted as spoof_unlocated)
+            if not i1:
+                real = f1
+            elif not i2:
+                real = f2
+            else:
+                ok = [f for f in fx if not implausible(f)]
+                real = min(ok, key=lambda f: abs((f[0] - t1).total_seconds())) if ok else None
+                if real is None or abs((real[0] - t1).total_seconds()) > 1800:
+                    stats["spoof_unlocated"] += 1
+                    continue
+            c = h3.latlng_to_cell(real[1], real[2], RES)
+            if c in cellset:
+                spoof[(c, real[0].replace(minute=0, second=0, microsecond=0))].add(hx)
+    stats["weak_jumps_not_shown"] = weak_jumps
 
     h0 = t_first.replace(minute=0, second=0, microsecond=0)
     h1 = t_last.replace(minute=0, second=0, microsecond=0)
@@ -204,12 +242,23 @@ def main():
     out_cells = {}
     red_cell_hours = 0
     for c in cells:
-        pct, ns, sp, bad = [], [], [], []
+        pct, ns, sp, bad, floor, okb = [], [], [], [], [], []
         for h in hours:
             ac = ch.get((c, h), {})
             n = len(ac)
             ns.append(n)
             bad.append(sum(ac.values()))
+            # interference floor: lowest altitude at which an aircraft was degraded, and how many aircraft
+            # that stayed healthy in this cell-hour flew lower (line of sight: lower = less exposed)
+            al = alt.get((c, h), {})
+            lows = [v[0] for hx, v in al.items() if ac.get(hx) and v[0] is not None]
+            if lows:
+                f0 = min(lows)
+                floor.append(int(f0))
+                okb.append(sum(1 for hx, v in al.items() if not ac.get(hx) and v[1] is not None and v[1] < f0))
+            else:
+                floor.append(None)
+                okb.append(None)
             if n >= MIN_N:
                 p = round(100.0 * sum(ac.values()) / n, 1)
                 red_cell_hours += p >= RED
@@ -217,7 +266,7 @@ def main():
                 p = None
             pct.append(p)
             sp.append(len(spoof.get((c, h), ())) if n > 0 else None)
-        out_cells[c] = {"pct": pct, "n": ns, "bad": bad, "spoof": sp}
+        out_cells[c] = {"pct": pct, "n": ns, "bad": bad, "spoof": sp, "alt_bad_min": floor, "ok_below": okb}
 
     DATA.mkdir(exist_ok=True)
     (DATA / "hex_grid.geojson").write_text(json.dumps(grid, separators=(",", ":")))

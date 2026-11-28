@@ -104,6 +104,14 @@ function stationStatus(st, h) {
   return { status: worst, bands, drops, verdict: verdictText(bands) };
 }
 
+/** Interference floor (line of sight): lowest degraded altitude and healthy aircraft below it. */
+function floorText(p, sep) {
+  if (p.floor == null) return "";
+  const fl = "FL" + String(Math.round(p.floor / 100)).padStart(3, "0");
+  if (p.okBelow >= 2) return `${sep}Affected only from ${fl} up; ${p.okBelow} aircraft below stayed OK → low-altitude drones and ground users likely less exposed`;
+  return `${sep}Lowest affected aircraft at ${fl}` + (p.okBelow === 1 ? " (1 aircraft below stayed OK — too few to conclude)" : " (no healthy aircraft below to compare)");
+}
+
 // ------------------------------------------------------------------ map
 let map, hexLayer, spoofLayer, stationLayer, siteLayer;
 const stationMarkers = {};
@@ -112,7 +120,8 @@ function airCell(h3) { return S.air ? S.air.cells[h3] : null; }
 function airPct(h3, h) {
   const i = S.airIdx.get(h);
   const c = airCell(h3);
-  if (i != null && c) return { pct: c.pct[i], n: c.n[i], bad: c.bad ? c.bad[i] : null, spoof: c.spoof ? c.spoof[i] : null, has: true, src: "live" };
+  if (i != null && c) return { pct: c.pct[i], n: c.n[i], bad: c.bad ? c.bad[i] : null, spoof: c.spoof ? c.spoof[i] : null,
+    floor: c.alt_bad_min ? c.alt_bad_min[i] : null, okBelow: c.ok_below ? c.ok_below[i] : null, has: true, src: "live" };
   if (h == null || !isFinite(h)) return { pct: null, n: 0, spoof: null, has: false };
   // history: GPSJam daily value for that UTC day (no live data yet)
   const d = S.gj && S.gjIdx.get(new Date(h).toISOString().slice(0, 10));
@@ -155,7 +164,8 @@ function drawHexes() {
         if (p.src === "gpsjam") return p.pct == null ? `GPSJam daily: not enough aircraft (${p.n})` :
           `GPSJam daily (24 h): <b>${p.pct}%</b> of ${p.n} aircraft with low accuracy`;
         if (p.pct == null) return `Not enough aircraft (${p.n} &lt; 3)`;
-        return `<b>${p.pct}%</b> of ${p.n} aircraft with degraded GNSS` + (p.spoof ? `<br>⚠ ${p.spoof} aircraft with impossible position jump` : "");
+        return `<b>${p.pct}%</b> of ${p.n} aircraft with degraded GNSS` + floorText(p, "<br>") +
+          (p.spoof ? `<br>⚠ ${p.spoof} aircraft with impossible position jump` : "");
       }, { sticky: true });
     },
   }).addTo(map);
@@ -480,6 +490,11 @@ function placeVerdict(f, h) {
   if (S.impact) {
     const own = S.impact.cells[p.h3];
     if (own) facts.push(`Under this place's cell: ${n0(own.population)} people, ${n0(own.cropland_ha)} ha cropland (Copernicus)`);
+  }
+  const floors = near.map((id) => airPct(id, h)).filter((a) => a.pct != null && a.pct >= S.air.thresholds.red && a.floor != null);
+  if (floors.length) {
+    const lowest = floors.reduce((a, b) => (b.floor < a.floor ? b : a));
+    facts.push(`Altitude: ${floorText(lowest, "").replace(/^ /, "")}`);
   }
   return { cls, icon, head, facts, best, redHours, dataHours, spoof24 };
 }

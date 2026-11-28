@@ -74,7 +74,8 @@ def air_events(air):
     for c, v in air["cells"].items():
         for i, p in enumerate(v["pct"]):
             if p is not None and p >= red:
-                hot[(c, i)] = (p, v["n"][i], (v.get("spoof") or [0] * len(hours))[i] or 0)
+                hot[(c, i)] = (p, v["n"][i], (v.get("spoof") or [0] * len(hours))[i] or 0,
+                               (v.get("alt_bad_min") or [None] * len(hours))[i], (v.get("ok_below") or [None] * len(hours))[i])
     seen, events = set(), []
     for key in sorted(hot, key=lambda k: (k[1], k[0])):
         if key in seen:
@@ -98,6 +99,8 @@ def air_events(air):
             "peak_pct": max(pcts), "cell_hours": len(comp), "degraded_reports": reports,
             "aircraft_n": sum(hot[k][1] for k in comp), "spoof": sum(hot[k][2] for k in comp),
             "last_hour_partial": idx[-1] == len(hours) - 1,
+            "alt_floor_ft": min((hot[k][3] for k in comp if hot[k][3] is not None), default=None),
+            "ok_below_max": max((hot[k][4] or 0 for k in comp), default=0),
         })
     return events
 
@@ -167,9 +170,13 @@ def main():
                    f"{e['cell_hours']} cell-hour{'s' if e['cell_hours'] > 1 else ''})")
         if e["degraded_reports"] <= 1:
             air_txt += " — single aircraft report, could be on-board equipment"
+        if e["alt_floor_ft"] is not None:
+            fl = f"FL{round(e['alt_floor_ft'] / 100):03d}"
+            air_txt += (f"; affected from {fl} up, {e['ok_below_max']} aircraft below stayed OK" if e["ok_below_max"] >= 2
+                        else f"; lowest affected aircraft {fl}")
         rec = {"start": iso(e["start"]), "end": iso(e["end"]), "h3": e["h3"],
                "air": {k: e[k] for k in ("peak_pct", "cell_hours", "degraded_reports", "aircraft_n", "spoof",
-                                         "last_hour_partial")}}
+                                         "last_hour_partial", "alt_floor_ft", "ok_below_max")}}
         sev = "high" if (e["peak_pct"] >= 50 and e["degraded_reports"] >= 3) or e["cell_hours"] >= 6 else \
               "medium" if e["degraded_reports"] >= 2 else "low"
         if matches:

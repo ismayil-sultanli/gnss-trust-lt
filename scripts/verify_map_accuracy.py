@@ -23,6 +23,7 @@ for r in recs:
         if a.get('category'): cat[a['hex']] = a['category']
         if a.get('nac_p') is not None and a['nac_p'] >= 8: ever_good[a['hex']] = True
 cells = defaultdict(dict)
+alts = defaultdict(dict)
 miss_poly = tot = 0
 for r in recs:
     t = dt.datetime.fromisoformat(r['t'].replace('Z', '+00:00'))
@@ -38,6 +39,9 @@ for r in recs:
         h = (t - dt.timedelta(seconds=a['seen_pos'])).strftime('%Y-%m-%dT%H:00:00Z')
         bad = a['nac_p'] < 8 if a.get('nac_p') is not None else (a.get('nic') is not None and a['nic'] < 7)
         cells[(hit[0], h)][a['hex']] = cells[(hit[0], h)].get(a['hex'], False) or bad
+        al = alts[(hit[0], h)].setdefault(a['hex'], [None, None])
+        if bad: al[0] = a['alt_baro'] if al[0] is None else min(al[0], a['alt_baro'])
+        al[1] = a['alt_baro'] if al[1] is None else min(al[1], a['alt_baro'])
 hi = {h: i for i, h in enumerate(air['hours'])}
 agree = diff = 0; worst = []
 for (c, h), acs in cells.items():
@@ -52,6 +56,19 @@ print(f'1) AIR cell-hours recomputed independently (point-in-polygon on map geom
 for w in worst[:5]: print('   diff', w)
 print('   diff hours:', dict(_C(w[1] for w in worst)))
 print(f'   aircraft fixes inside region but in no drawn polygon (gaps): {miss_poly} of {tot}')
+
+# 1b) interference altitude floor + healthy aircraft below it, recomputed independently
+fa = fd = 0; fdiff = []
+for (c, h), acs in cells.items():
+    if h not in hi: continue
+    al = alts[(c, h)]
+    lows = [v[0] for hx, v in al.items() if acs.get(hx) and v[0] is not None]
+    floor = min(lows) if lows else None
+    okb = sum(1 for hx, v in al.items() if not acs.get(hx) and v[1] is not None and v[1] < floor) if lows else None
+    v = air['cells'][c]
+    if v.get('alt_bad_min', [None])[hi[h]] == floor and v.get('ok_below', [None])[hi[h]] == okb: fa += 1
+    else: fd += 1; fdiff.append((c, h, floor, okb, v.get('alt_bad_min', [None])[hi[h]], v.get('ok_below', [None])[hi[h]]))
+print(f'1b) altitude floor / ok_below recomputed independently: {fa} identical, {fd} different', fdiff[:3])
 
 # 2) station markers vs RINEX header position (map uses header XYZ)
 known = {'VLNS00LTU': (25.2987, 54.6531), 'REDZ00POL': (17.1175, 54.4724)}  # from RINEX headers (APPROX POSITION)
