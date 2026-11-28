@@ -1,0 +1,9 @@
+raw/
+__pycache__/
+.venv/
+*.pyc
+.DS_Store
+*.tif
+*.crx.gz
+*.rnx
+*.crx

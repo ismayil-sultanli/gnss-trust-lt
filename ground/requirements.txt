@@ -1,0 +1,4 @@
+requests
+hatanaka
+numpy
+pandas
