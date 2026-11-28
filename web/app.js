@@ -205,6 +205,8 @@ function drawHexes() {
     },
   }).addTo(map);
   spoofLayer = L.layerGroup().addTo(map);
+  // hexagons are for the mouse; keyboard users use search, station list and events (no 450 tab stops)
+  hexLayer.eachLayer((l) => { const el = l.getElement && l.getElement(); if (el) { el.setAttribute("tabindex", "-1"); el.setAttribute("aria-hidden", "true"); } });
 }
 
 const ST_SYM = { usable: "✓", degraded: "!", unreliable: "✕", none: "–" };
@@ -227,6 +229,13 @@ function drawStations() {
     m.addTo(stationLayer);
     stationMarkers[p.station_id] = m;
   }
+  const sel = $("station-select");
+  if (sel) {
+    sel.innerHTML = `<option value="">Choose a station…</option>` + S.gst.features.slice()
+      .sort((a, b) => a.properties.name.localeCompare(b.properties.name))
+      .map((f) => `<option value="${esc(f.properties.station_id)}">${esc(f.properties.name)} (${esc(f.properties.country)})</option>`).join("");
+    sel.addEventListener("change", () => { if (sel.value) { S.place = null; selectStation(sel.value); map.flyTo(stationMarkers[sel.value].getLatLng(), 7, { duration: 0.6 }); } });
+  }
 }
 
 function drawSites() {
@@ -236,7 +245,7 @@ function drawSites() {
   for (const f of S.sites.features) {
     const p = f.properties, [lon, lat] = f.geometry.coordinates;
     if (p.type === "town") continue;  // searchable only — keeps the map readable
-    const m = L.marker([lat, lon], { icon: L.divIcon({ className: "site-icon " + p.type, html: icon[p.type] || "●", iconSize: [16, 16] }) })
+    const m = L.marker([lat, lon], { keyboard: false, icon: L.divIcon({ className: "site-icon " + p.type, html: icon[p.type] || "●", iconSize: [16, 16] }) })
       .bindTooltip(esc(p.name), { direction: "right", offset: [8, 0], className: p.type === "city" ? "site-label" : "" ,
                                   permanent: p.type === "city" });
     m.on("click", () => checkPlace(f));
@@ -248,6 +257,7 @@ function drawSites() {
 function update() {
   const h = S.hours[S.idx];
   $("timelabel").textContent = `${fmtLT(h)} LT · ${fmt(h).slice(11)} UTC`;
+  $("slider").setAttribute("aria-valuetext", `${fmtLT(h)} Lithuanian time`);
   $("now-time").textContent = `${fmtLT(h)}–${fmtLT(h + HOUR).slice(-5)} LT  (${fmt(h).slice(11)} UTC)`;
   updateStatusStrip(h);
 
@@ -383,6 +393,8 @@ function updateStatusStrip(h) {
 // ------------------------------------------------------------------ station panel + chart
 function selectStation(st) {
   S.station = st;
+  const sel = $("station-select");
+  if (sel) sel.value = st;
   $("chartbox").hidden = false;
   renderStation();
 }
@@ -494,7 +506,7 @@ function renderEvents() {
   const nG = S.events.filter((e) => e.source !== "air").length;
   body.innerHTML = `<div class="note" style="margin:0 0 8px">${S.events.length} event(s): ${nAir} air, ${nSp} spoofing, ${nG} ground · ${esc(S.eventsSource)}</div>` +
     list.map((e, i) =>
-      `<div class="ev" tabindex="0" data-i="${S.events.indexOf(e)}" data-start="${esc(e.start)}" data-end="${esc(e.end)}" data-st="${esc(e.station_id || "")}">
+      `<div class="ev" role="button" tabindex="0" data-i="${S.events.indexOf(e)}" data-start="${esc(e.start)}" data-end="${esc(e.end)}" data-st="${esc(e.station_id || "")}">
         <div class="ev-head"><span>${esc(e.event_id || "")} · ${fmt(Date.parse(e.start))} UTC · ${e.duration_min ?? ""} min</span><span class="sev ${esc(e.severity)}">${esc(e.severity)}</span></div>
         <div class="ev-title">${esc(kind(e))}</div>
         <div class="ev-verdict">${esc(e.verdict)}</div></div>`).join("");
@@ -504,7 +516,7 @@ function renderEvents() {
   body.querySelectorAll(".ev").forEach((el) => {
     const go = () => jumpTo(Date.parse(el.dataset.start), el.dataset.st, S.events[+el.dataset.i]);
     el.addEventListener("click", go);
-    el.addEventListener("keydown", (k) => { if (k.key === "Enter") go(); });
+    el.addEventListener("keydown", (k) => { if (k.key === "Enter" || k.key === " ") { k.preventDefault(); go(); } });
   });
 }
 
