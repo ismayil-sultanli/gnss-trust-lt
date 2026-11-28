@@ -509,6 +509,7 @@ function renderEvents() {
 }
 
 function jumpTo(ms, st, ev) {
+  S.place = null;  // an event/station jump replaces any place check (otherwise update() re-selects its nearest station)
   showTab(st ? "station" : "overview");
   const h = Math.floor(ms / HOUR) * HOUR;
   const i = S.hours.indexOf(h);
@@ -772,6 +773,45 @@ function downloadPack() {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+// ------------------------------------------------------------------ guided demo (90-second jury story)
+function latestRedHour() {
+  // latest completed live hour with the most interference cells
+  if (!S.air) return null;
+  let best = null;
+  for (let i = S.air.hours.length - 2; i >= Math.max(0, S.air.hours.length - 8); i--) {
+    const h = Date.parse(S.air.hours[i]);
+    const red = Object.values(S.air.cells).filter((c) => c.pct[i] != null && c.pct[i] >= 10).length;
+    if (!best || red > best.red) best = { h, red };
+  }
+  return best && best.h;
+}
+const TOUR = [
+  { t: "<b>The problem.</b> Aircraft over the Baltic report degraded satellite positioning. Each hexagon is about 40 km; red means at least 10 % of aircraft (and at least two of them) lost GNSS accuracy in that hour. Live ADS-B data, refreshed every 30 minutes.",
+    go: () => { const h = latestRedHour(); if (h) jumpTo(h); showTab("overview"); map.flyTo([56.0, 21.5], 6, { duration: 0.8 }); } },
+  { t: "<b>Positioning can lie.</b> An airliner at cruise altitude suddenly reports itself parked at a fixed point at near-zero speed, then jumps back to its route: a pattern consistent with spoofing. We flag it where the aircraft really was.",
+    go: () => applyHashString("event=spoofing") },
+  { t: "<b>Which signal still works?</b> Redzikowo reference station, 23 Nov: GPS L1 and Galileo E1 dropped about 10 dB, while Galileo E5a and GPS L5 lost only about 3 dB and stayed usable. The panel translates this for phones, drones, RTK tractors and aircraft.",
+    go: () => applyHashString("event=ground") },
+  { t: "<b>Ground check.</b> At every station we compute GPS-only and Galileo-only positions. They agree within about 3 m, so there is no spoofing on the ground, and Galileo positions scatter about half as much as GPS.",
+    go: () => { applyHashString("event=ground"); setTimeout(() => { const el = [...document.querySelectorAll("#station-verdict .card-label")].find((x) => x.textContent.startsWith("Position")); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 600); } },
+  { t: "<b>A user's question.</b> A port operator checks Klaipėda: recent air interference nearby, the nearest ground station's signals, and what that means for each type of receiver. Exposure figures come from Copernicus land cover and population.",
+    go: () => applyHashString("place=Klaipeda") },
+  { t: "<b>When the network is down.</b> The dashboard keeps working offline from its cache, and crews can download an offline pack. Every layer shows how fresh its data is, and nothing is invented: grey means unknown.",
+    go: () => { showTab("overview"); } },
+];
+let tourIdx = -1;
+function applyHashString(hs) { history.replaceState(null, "", "#" + hs); applyHash(); }
+function tourShow(i) {
+  tourIdx = Math.max(0, Math.min(TOUR.length - 1, i));
+  $("tour").hidden = false;
+  $("tour-step").textContent = `Guided demo · ${tourIdx + 1} / ${TOUR.length}`;
+  $("tour-text").innerHTML = TOUR[tourIdx].t;
+  $("tour-prev").disabled = tourIdx === 0;
+  $("tour-next").textContent = tourIdx === TOUR.length - 1 ? "Finish" : "Next";
+  TOUR[tourIdx].go();
+}
+function tourEnd() { $("tour").hidden = true; tourIdx = -1; }
+
 // ------------------------------------------------------------------ deep links (demo bookmarks)
 // #event=spoofing|ground|air-worst|EV-xxx · #place=Klaipeda · #station=REDZ00POL · #h=2026-11-28T10
 function applyHash() {
@@ -794,6 +834,7 @@ function applyHash() {
     alertMsg(`Deep link: no event matching "${ev}" in the current data.`);
   }
   if (q.get("station") && stationMarkers[q.get("station")]) {
+    S.place = null;
     map.flyTo(stationMarkers[q.get("station")].getLatLng(), 7, { duration: 0.8 }); selectStation(q.get("station"));
   }
   update();
@@ -831,6 +872,11 @@ function applyHash() {
   $("pack").addEventListener("click", downloadPack);
   $("about-btn").addEventListener("click", () => $("about").showModal());
   document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => showTab(t.dataset.tab)));
+  $("tour-btn").addEventListener("click", () => tourShow(0));
+  $("tour-next").addEventListener("click", () => (tourIdx >= TOUR.length - 1 ? tourEnd() : tourShow(tourIdx + 1)));
+  $("tour-prev").addEventListener("click", () => tourShow(tourIdx - 1));
+  $("tour-close").addEventListener("click", tourEnd);
+  document.addEventListener("keydown", (k) => { if (tourIdx < 0) return; if (k.key === "ArrowRight") $("tour-next").click(); if (k.key === "ArrowLeft") $("tour-prev").click(); if (k.key === "Escape") tourEnd(); });
   if (window.innerWidth < 900) { const lg = document.querySelector(".legend"); if (lg) lg.open = false; }
   applyStaticI18n();
   $("lang-btn").textContent = T("lang_btn");

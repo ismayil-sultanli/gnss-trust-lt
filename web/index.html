@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="style.css">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#13203a">
+<meta name="theme-color" content="#ffffff">
 </head>
 <body>
 <header class="top">
@@ -28,6 +28,7 @@
   </form>
   <div class="top-right">
     <div id="freshness" class="freshness" aria-live="polite"></div>
+    <button id="tour-btn" class="btn btn-primary" type="button">Guided demo</button>
     <button id="lang-btn" class="btn btn-ghost" type="button" aria-label="Language / Kalba">LT</button>
     <button id="about-btn" class="btn btn-ghost" type="button" aria-haspopup="dialog" data-i18n="about">Methods</button>
   </div>
@@ -93,6 +94,15 @@
 <main class="layout">
   <section class="mapwrap" aria-label="Map">
     <div id="map"></div>
+    <div id="tour" class="tour" hidden role="dialog" aria-live="polite" aria-label="Guided demo">
+      <div class="tour-step" id="tour-step"></div>
+      <div class="tour-text" id="tour-text"></div>
+      <div class="tour-nav">
+        <button class="btn" id="tour-prev" type="button">Back</button>
+        <button class="btn btn-primary" id="tour-next" type="button">Next</button>
+        <button class="btn btn-ghost-dark" id="tour-close" type="button">Close</button>
+      </div>
+    </div>
     <details class="legend" open>
       <summary data-i18n="legend">Legend</summary>
       <div class="legend-title" data-i18n="leg_air">Aircraft with degraded GNSS, per hour</div>
