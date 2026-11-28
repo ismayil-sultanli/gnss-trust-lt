@@ -7,3 +7,5 @@ __pycache__/
 *.crx.gz
 *.rnx
 *.crx
+~$*
+* 2.*
