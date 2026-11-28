@@ -193,7 +193,8 @@ def main():
                     bad = [b for b, s in chk["status"].items() if s != "usable"]
                     gtxt = (f"ground station {g.name(sid)} ({round(d)} km): "
                             + ("all signals usable" if not bad else verdict_bands(chk["status"])))
-                    rec["ground_check"] = {"status": "clean" if not bad else "affected", **chk}
+                    rec["ground_check"] = {"status": "clean" if not bad else "affected", "bands": chk["status"],
+                                           "drops": chk["drops"], "coverage": chk["coverage"]}
                     rec["drop_db"] = chk["drops"]
             else:
                 gtxt = "no ground reference station within 150 km"
