@@ -60,7 +60,7 @@ Status: Saturday 28 Nov 2026, ~13:30 UTC — after an independent 4-agent audit 
 
 ## 4b. Why these thresholds? (`scripts/threshold_sweep.py` → `data/sweep.json`)
 
-Ground, 208 station-days, any band, detections per station-day:
+Ground, 194 station-days (UTC days with ≥ 12 h of data), any band, detections:
 
 | min. duration | 3 dB | 4 dB | 5 dB | 6 dB | 8 dB |
 |---|---|---|---|---|---|
@@ -70,10 +70,10 @@ Ground, 208 station-days, any band, detections per station-day:
 
 - With the 3-minute rule, every threshold from 4 to 8 dB finds the same single event (Redzikowo), so the result does not hinge on the exact threshold. With only one detection this is weak evidence of a plateau, not proof.
 - The 12 one-minute detections at 6 dB were not inspected one by one: they may be noise or real short bursts, and the 3-minute rule would miss short bursts.
-- No other 3-minute detection in 208 station-days. If Redzikowo is a true event and station-days are independent, the 95 % upper bound on the false-alarm rate (rule of three) is 3/208 ≈ 0.014 per station-day.
+- No other 3-minute detection in 194 station-days. If Redzikowo is a true event and station-days are independent, the 95 % upper bound on the false-alarm rate (rule of three) is 3/194 ≈ 0.015 per station-day.
 - Redzikowo in noise units (robust σ of each band): GPS L1 −47σ, L2 −91σ, Galileo E1 −18σ, GPS L5 −18σ, Galileo E5a −4.6σ, E5b −4.5σ.
 
-Air: red cell-hours if "degraded" meant NACp < 7: 24; **NACp < 8: 38**; NACp < 9: 228. NACp 8 is common on normal aircraft, so < 9 would flag ordinary traffic.
+Air (grid cells only): red cell-hours if "degraded" meant NACp < 7: 25; **NACp < 8: 39**; NACp < 9: 145. NACp 8 is common on normal aircraft, so < 9 would flag ordinary traffic.
 
 ## 5. Audit fixes (28 Nov afternoon)
 

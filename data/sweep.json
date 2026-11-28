@@ -1,66 +1,66 @@
 {
  "ground": {
-  "station_days": 208,
+  "station_days": 194,
   "detections": {
    "3dB_1min": {
     "detections": 74,
-    "per_station_day": 0.3558
+    "per_station_day": 0.3814
    },
    "3dB_3min": {
     "detections": 6,
-    "per_station_day": 0.0288
+    "per_station_day": 0.0309
    },
    "3dB_5min": {
     "detections": 5,
-    "per_station_day": 0.024
+    "per_station_day": 0.0258
    },
    "4dB_1min": {
     "detections": 21,
-    "per_station_day": 0.101
+    "per_station_day": 0.1082
    },
    "4dB_3min": {
     "detections": 1,
-    "per_station_day": 0.0048
+    "per_station_day": 0.0052
    },
    "4dB_5min": {
     "detections": 1,
-    "per_station_day": 0.0048
+    "per_station_day": 0.0052
    },
    "5dB_1min": {
     "detections": 17,
-    "per_station_day": 0.0817
+    "per_station_day": 0.0876
    },
    "5dB_3min": {
     "detections": 1,
-    "per_station_day": 0.0048
+    "per_station_day": 0.0052
    },
    "5dB_5min": {
     "detections": 1,
-    "per_station_day": 0.0048
+    "per_station_day": 0.0052
    },
    "6dB_1min": {
     "detections": 12,
-    "per_station_day": 0.0577
+    "per_station_day": 0.0619
    },
    "6dB_3min": {
     "detections": 1,
-    "per_station_day": 0.0048
+    "per_station_day": 0.0052
    },
    "6dB_5min": {
     "detections": 1,
-    "per_station_day": 0.0048
+    "per_station_day": 0.0052
    },
    "8dB_1min": {
     "detections": 3,
-    "per_station_day": 0.0144
+    "per_station_day": 0.0155
    },
    "8dB_3min": {
     "detections": 1,
-    "per_station_day": 0.0048
+    "per_station_day": 0.0052
    },
    "8dB_5min": {
     "detections": 1,
-    "per_station_day": 0.0048
+    "per_station_day": 0.0052
    }
   },
   "noise_sigma_db": {
@@ -211,10 +211,10 @@
  },
  "air": {
   "red_cell_hours_by_cut": {
-   "NACp<7": 24,
-   "NACp<8": 38,
-   "NACp<9": 228
+   "NACp<7": 25,
+   "NACp<8": 39,
+   "NACp<9": 145
   },
-  "cell_hours_total": 2336
+  "cell_hours_total": 1213
  }
 }
