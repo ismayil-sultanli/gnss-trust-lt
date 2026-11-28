@@ -10,7 +10,7 @@ const CDN = [
   "https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js",
 ];
 const DATA_FILES = ["hex_grid.geojson", "air_timeseries.json", "ground_stations.geojson", "ground_timeseries.json",
-  "ground_events.json", "events.json", "impact.json", "key_sites.geojson", "gpsjam_daily.json", "validation.json", "api/places.json", "footprints.json"];
+  "ground_events.json", "events.json", "impact.json", "key_sites.geojson", "gpsjam_daily.json", "validation.json", "api/places.json", "footprints.json", "position_check.json"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {

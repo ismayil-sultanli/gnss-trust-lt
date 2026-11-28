@@ -106,6 +106,25 @@ function stationStatus(st, h) {
   return { status: worst, bands, drops, verdict: verdictText(bands) };
 }
 
+/** GPS-only vs Galileo-only position check (ground spoofing / integrity test). */
+function positionHtml(st, h) {
+  const p = S.pos && S.pos.stations[st];
+  if (!p) return "";
+  const day = new Date(h).getUTCFullYear() === 2026 ? String(Math.floor((h - Date.UTC(2026, 0, 1)) / 864e5) + 1) : null;
+  const keys = Object.keys(p).filter((k) => !k.includes("_")).sort();
+  const k = keys.includes(day) ? day : keys[keys.length - 1];
+  const r = p[k];
+  if (!r || !r.gps || !r.galileo) return "";
+  const ok = r.gps_vs_galileo_horiz_p95_m != null && r.gps_vs_galileo_horiz_p95_m < 10;
+  const date = new Date(Date.UTC(2026, 0, +k)).toISOString().slice(0, 10);
+  return `<div class="card-label" style="margin-top:10px">Position integrity · GPS-only vs Galileo-only · ${date}</div>` +
+    `<ul class="bands"><li><span>GPS position error (median / 95 %)</span><span>${r.gps.horiz_median_m} / ${r.gps.horiz_p95_m} m</span></li>` +
+    `<li><span>Galileo position error (median / 95 %)</span><span>${r.galileo.horiz_median_m} / ${r.galileo.horiz_p95_m} m</span></li>` +
+    `<li><span>GPS vs Galileo disagreement (95 %)</span><span>${r.gps_vs_galileo_horiz_p95_m} m</span></li></ul>` +
+    `<div class="note">${ok ? "✅ Both constellations agree with the station's known position — no sign of spoofing on the ground." :
+      "⚠️ GPS and Galileo positions disagree — possible spoofing or strong interference."}</div>`;
+}
+
 const DEV_ICON = { usable: "✅", degraded: "⚠️", unreliable: "⛔" };
 function devicesHtml(bands) {
   if (!bands || !Object.keys(bands).length || typeof deviceVerdicts !== "function") return "";
@@ -395,7 +414,7 @@ function renderStation() {
   const rows = BAND_ORDER.filter((b) => res.bands[b]).map((b) =>
     `<li><span>${BAND_LABEL[b]} — ${res.bands[b]}</span><span>${res.drops[b] == null ? "n/a" : (res.drops[b] > 0 ? "+" : "") + res.drops[b] + " dB-Hz"}</span></li>`).join("");
   $("station-verdict").innerHTML = `<div class="verdict ${cls}"><span>${icon}</span><span>${esc(res.verdict)}</span></div>` +
-    (head ? `<div class="note">${esc(head)}</div>` : "") + (rows ? `<ul class="bands">${rows}</ul>` : "") + devicesHtml(res.bands);
+    (head ? `<div class="note">${esc(head)}</div>` : "") + (rows ? `<ul class="bands">${rows}</ul>` : "") + devicesHtml(res.bands) + positionHtml(st, h);
 }
 
 // ------------------------------------------------------------------ events list
@@ -711,6 +730,7 @@ function applyHash() {
     load("impact.json"), load("key_sites.geojson"), load("gpsjam_daily.json"), load("footprints.json"),
   ]);
   S.fp = fpr.data ? fpr.data.hours : null;
+  load("position_check.json").then((r) => { S.pos = r.data || null; if (S.station) renderStation(); });
   S.gj = gj.data || null;
   S.gjIdx = new Map(S.gj ? S.gj.days.map((d, i) => [d, i]) : []);
   const need = { "hex_grid.geojson": grid, "air_timeseries.json": air, "ground_stations.geojson": gst, "ground_timeseries.json": gts };
