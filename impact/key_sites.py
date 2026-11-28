@@ -1,7 +1,7 @@
 """Key sites in Lithuania from OpenStreetMap (Overpass API) -> data/key_sites.geojson.
 
 Airports with an IATA code, the Klaipeda seaport (OSM way 183315136, port authority), and all
-places tagged place=city.
+places tagged place=city or place=town (towns are searchable, not drawn on the map).
 Each site gets the H3 res-4 cell it lies in (property `h3`), so the dashboard can look up
 air interference and the nearest ground station for a search like "Klaipeda".
 
@@ -26,6 +26,7 @@ area["ISO3166-1"="LT"][admin_level=2]->.lt;
                    // itself has no port/harbour polygon in OSM (checked 28 Nov), so its authority
                    // building marks "Klaipeda seaport"
   node["place"="city"](area.lt);
+  node["place"="town"](area.lt);
 );
 out center tags;
 """
@@ -55,8 +56,8 @@ def main():
             continue
         if t.get("aeroway") == "aerodrome":
             typ, name = "airport", f"{t.get('name:en') or t.get('name')} ({t['iata']})"
-        elif t.get("place") == "city":
-            typ, name = "city", t.get("name")
+        elif t.get("place") in ("city", "town"):
+            typ, name = t["place"], t.get("name")
         else:
             typ, name = "port", "Klaipėda seaport"
         key = (typ, name if typ != "port" else "port")

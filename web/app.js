@@ -171,6 +171,7 @@ function drawSites() {
   const icon = { airport: "✈", port: "⚓", hospital: "✚", city: "●" };
   for (const f of S.sites.features) {
     const p = f.properties, [lon, lat] = f.geometry.coordinates;
+    if (p.type === "town") continue;  // searchable only — keeps the map readable
     const m = L.marker([lat, lon], { icon: L.divIcon({ className: "site-icon " + p.type, html: icon[p.type] || "●", iconSize: [16, 16] }) })
       .bindTooltip(esc(p.name), { direction: "right", offset: [8, 0], className: p.type === "city" ? "site-label" : "" ,
                                   permanent: p.type === "city" || p.type === "port" });
@@ -275,7 +276,7 @@ const markerPlugin = {
       ctx.fillStyle = "#52514e"; ctx.font = "11px system-ui"; ctx.fillText(lab, a.left + 4, py - 3);
     }
     ctx.setLineDash([]);
-    const x0 = x.getPixelForValue(opts.h), x1 = x.getPixelForValue(opts.h + HOUR);
+    const x0 = x.getPixelForValue(opts.h), x1 = x.getPixelForValue(opts.h + (opts.w || HOUR));
     ctx.fillStyle = "rgba(42,120,214,0.10)";
     ctx.fillRect(Math.max(x0, a.left), a.top, Math.min(x1, a.right) - Math.max(x0, a.left), a.bottom - a.top);
     ctx.restore();
@@ -290,7 +291,10 @@ function renderStation() {
   const s = groundIndex(st);
   const res = stationStatus(st, h);
 
-  const lo = h - 24 * HOUR, hi = h + 24 * HOUR;
+  // zoom in on a detected event (±3 h) so a few-minute drop is visible; otherwise ±24 h context
+  const zoomed = !!res.event;
+  const lo = zoomed ? Math.floor((Date.parse(res.event.start) - 3 * HOUR) / HOUR) * HOUR : h - 24 * HOUR;
+  const hi = zoomed ? Math.ceil((Date.parse(res.event.end) + 3 * HOUR) / HOUR) * HOUR : h + 24 * HOUR;
   const datasets = [];
   if (s) {
     const i0 = Math.max(0, Math.floor((lo - s._t0) / 300e3)), i1 = Math.min(s.t.length - 1, Math.ceil((hi - s._t0) / 300e3));
@@ -305,7 +309,8 @@ function renderStation() {
         borderWidth: 2, pointRadius: 0, pointHoverRadius: 4, spanGaps: false, hidden: !BAND_STYLE[b].show, tension: 0 });
     }
   }
-  $("station-body").innerHTML = `<div class="hint">Change in signal strength vs. this station's normal (dB-Hz), 5-min means, ±24 h around the selected hour (shaded). ` +
+  $("station-body").innerHTML = `<div class="hint">Change in signal strength vs. this station's normal (dB-Hz), 5-min means, ` +
+    (zoomed ? `zoomed to the event ${fmt(Date.parse(res.event.start)).slice(5)}–${fmt(Date.parse(res.event.end)).slice(11)} UTC ±3 h. ` : "±24 h around the selected hour (shaded). ") +
     `Receiver: ${esc(p.receiver || "?")}. ${p.signals.length < 4 ? "This receiver tracks GPS only — no Galileo comparison here." : ""}</div>`;
 
   const cfg = {
@@ -316,7 +321,8 @@ function renderStation() {
       interaction: { mode: "index", intersect: false },
       scales: {
         x: { type: "linear", min: lo, max: hi, grid: { color: "#eeede9" },
-          ticks: { stepSize: 12 * HOUR, callback: (v) => fmtDay(v), color: "#52514e", font: { size: 11 } } },
+          ticks: { stepSize: zoomed ? HOUR : 12 * HOUR, callback: (v) => (zoomed ? fmt(v).slice(11) : fmtDay(v)),
+            color: "#52514e", font: { size: 11 } } },
         y: { suggestedMin: -8, suggestedMax: 3, grid: { color: "#eeede9" },
           title: { display: true, text: "Δ C/N0 (dB-Hz)", color: "#52514e" }, ticks: { color: "#52514e" } },
       },
@@ -324,7 +330,7 @@ function renderStation() {
         legend: { position: "bottom", labels: { boxWidth: 12, boxHeight: 2, color: "#0b0b0b", font: { size: 11 } } },
         tooltip: { callbacks: { title: (it) => (it.length ? fmt(it[0].parsed.x) + " UTC" : ""),
           label: (it) => `${it.dataset.label}: ${it.parsed.y == null ? "no data" : (it.parsed.y > 0 ? "+" : "") + it.parsed.y + " dB-Hz"}` } },
-        markers: { h },
+        markers: { h: zoomed ? Date.parse(res.event.start) : h, w: zoomed ? Date.parse(res.event.end) - Date.parse(res.event.start) : HOUR },
       },
     },
     plugins: [markerPlugin],
@@ -484,7 +490,7 @@ function initSearch() {
       feats.find((x) => norm(x.properties.name).includes(q) || norm(x.properties.name_en || "").includes(q));
     if (!f) {
       $("search-card").hidden = false; $("search-title").textContent = "Place check";
-      $("search-body").innerHTML = `<div class="hint">“${esc($("q").value)}” is not in the key-site list (${feats.length} sites: cities, airports, Klaipėda seaport).</div>`;
+      $("search-body").innerHTML = `<div class="hint">“${esc($("q").value)}” is not in the place list (${feats.length} Lithuanian cities, towns, airports and the Klaipėda seaport).</div>`;
       return;
     }
     checkPlace(f);
