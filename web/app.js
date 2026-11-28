@@ -71,7 +71,10 @@ function verdictText(status) {
 }
 
 function eventsAt(st, h) {
-  return S.events.filter((e) => e.station_id === st && Date.parse(e.start) < h + HOUR && Date.parse(e.end) > h);
+  // only events measured AT this station (ground / both), not air events that merely name it as nearest
+  return S.events.filter((e) => e.station_id === st && e.source !== "air" &&
+    Date.parse(e.start) < h + HOUR && Date.parse(e.end) > h)
+    .map((e) => e.status ? e : { ...e, status: Object.fromEntries(Object.entries(e.drop_db || {}).map(([b, d]) => [b, bandStatus(d)])) });
 }
 
 /** Status of a station for hour h: a detected event wins (1-min detection); otherwise hourly mean drop. */
@@ -81,7 +84,7 @@ function stationStatus(st, h) {
     const e = ev.reduce((a, b) => (Object.values(b.status || {}).filter((x) => x === "unreliable").length >
       Object.values(a.status || {}).filter((x) => x === "unreliable").length ? b : a));
     const worst = Object.values(e.status || {}).reduce((a, b) => (STATUS_RANK[b] > STATUS_RANK[a] ? b : a), "usable");
-    return { status: worst, bands: e.status, drops: e.drop_db, verdict: e.verdict, event: e };
+    return { status: worst, bands: e.status, drops: e.drop_db, verdict: verdictText(e.status), event: e };
   }
   const s = groundIndex(st);
   if (!s || h < s._t0 || h > s._tN) return { status: "none", bands: {}, drops: {}, verdict: "No ground data for this hour" };
@@ -110,7 +113,7 @@ function airPct(h3, h) {
   const i = S.airIdx.get(h);
   const c = airCell(h3);
   return i == null || !c ? { pct: null, n: 0, spoof: null, has: false } :
-    { pct: c.pct[i], n: c.n[i], spoof: c.spoof ? c.spoof[i] : null, has: true };
+    { pct: c.pct[i], n: c.n[i], bad: c.bad ? c.bad[i] : null, spoof: c.spoof ? c.spoof[i] : null, has: true };
 }
 function hexStyle(p) {
   if (p.pct == null) return { color: "#a8a7a1", weight: 0.3, fillColor: "#b9b8b2", fillOpacity: p.has ? 0.10 : 0.02 };
@@ -402,7 +405,7 @@ function placeVerdict(f, h) {
   const [lon, lat] = f.geometry.coordinates, p = f.properties;
   const near = cellCenters().filter(([, c]) => kmBetween(lat, lon, c[1], c[0]) <= PLACE_KM).map(([id]) => id);
   // air: last 24 h up to and including the selected hour
-  let redHours = 0, dataHours = 0, redNow = false, spoof24 = 0;
+  let redHours = 0, dataHours = 0, redNow = false, spoof24 = 0, seen = 0, badSeen = 0;
   for (let k = 0; k < 24; k++) {
     const hh = h - k * HOUR;
     if (!S.airIdx.has(hh)) continue;
@@ -411,6 +414,7 @@ function placeVerdict(f, h) {
       const a = airPct(id, hh);
       if (a.pct != null) { anyData = true; if (a.pct >= S.air.thresholds.red) anyRed = true; }
       if (a.spoof) spoof24 += a.spoof;
+      seen += a.n || 0; badSeen += a.bad || 0;  // aircraft-hours, also in sparse cells
     }
     if (anyData) dataHours++;
     if (anyRed) { redHours++; if (k === 0) redNow = true; }
@@ -421,25 +425,34 @@ function placeVerdict(f, h) {
     const [glon, glat] = g.geometry.coordinates, d = kmBetween(lat, lon, glat, glon);
     if (!best || d < best.d) best = { id: g.properties.station_id, name: g.properties.name, d };
   }
-  const gs = best ? stationStatus(best.id, h) : null;
+  // latest hour with ground data (EUREF hourly files arrive with ~1-2 h latency)
+  let gs = null, gsHour = h;
+  if (best) for (let k = 0; k < 4; k++) {
+    gs = stationStatus(best.id, h - k * HOUR); gsHour = h - k * HOUR;
+    if (gs.status !== "none") break;
+  }
+  const gsAsOf = gs && gs.status !== "none" && gsHour !== h ? ` (as of ${fmt(gsHour).slice(11)} UTC — newer data not published yet)` : "";
 
   let cls, icon, head;
   if (spoof24) { cls = "crit"; icon = "⛔"; head = "Possible GNSS spoofing nearby in the last 24 h — don't trust satellite position alone"; }
   else if (redNow) { cls = "crit"; icon = "⚠️"; head = "GNSS interference nearby now — don't rely on GPS L1 alone"; }
   else if (redHours) { cls = "warn"; icon = "⚠️"; head = `Interference nearby in ${redHours} of the last 24 h`; }
+  else if (!dataHours && badSeen) { cls = "warn"; icon = "⚠️"; head = `${badSeen} of ${seen} aircraft passing nearby reported degraded GNSS (sparse traffic)`; }
   else if (dataHours) { cls = "good"; icon = "✅"; head = "No interference seen by aircraft nearby in the last 24 h"; }
   else if (gs && gs.status === "usable") {
     cls = "good"; icon = "✅";
-    head = `Ground reference ${best.name} (${Math.round(best.d)} km): all signals usable — no aircraft data within ${PLACE_KM} km`;
+    head = `Ground reference ${best.name} (${Math.round(best.d)} km): all signals usable` +
+      (seen ? ` · ${seen} aircraft passing nearby, none degraded` : ` — no aircraft data within ${PLACE_KM} km`);
   }
   else { cls = "none"; icon = "…"; head = `No aircraft data within ${PLACE_KM} km for the last 24 h — status unknown`; }
   if (gs && (gs.status === "unreliable" || gs.status === "degraded") && cls !== "crit") { cls = "crit"; icon = "⚠️"; }
 
   const facts = [
     `Air (aircraft within ${PLACE_KM} km, last 24 h to ${fmt(h + HOUR).slice(11)} UTC): ` +
-      (dataHours ? `${redHours} hour(s) with interference out of ${dataHours} with data` : "no data") +
+      (dataHours ? `${redHours} hour(s) with interference out of ${dataHours} with data` : "no hour with ≥ 3 aircraft") +
+      (seen ? `; ${badSeen} of ${seen} aircraft-hours with degraded GNSS` : "") +
       (spoof24 ? `; ${spoof24} impossible position jump(s)` : ""),
-    best ? `Ground: ${best.name} station (${Math.round(best.d)} km) — ${gs.verdict}` : "Ground: no station",
+    best ? `Ground: ${best.name} station (${Math.round(best.d)} km) — ${gs.verdict}${gsAsOf}` : "Ground: no station",
   ];
   if (S.impact) {
     const own = S.impact.cells[p.h3];
@@ -595,6 +608,39 @@ function downloadPack() {
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
+// ------------------------------------------------------------------ deep links (demo bookmarks)
+// #event=spoofing|ground|air-worst|EV-xxx · #place=Klaipeda · #station=REDZ00POL · #h=2026-11-28T10
+function applyHash() {
+  const q = new URLSearchParams(location.hash.slice(1));
+  if (q.get("h")) {
+    const ms = Date.parse(q.get("h").length <= 13 ? q.get("h") + ":00:00Z" : q.get("h"));
+    const i = S.hours.indexOf(Math.floor(ms / HOUR) * HOUR);
+    if (i >= 0) { S.idx = i; $("slider").value = i; }
+  }
+  const ev = q.get("event");
+  if (ev) {
+    const byTime = (a, b) => Date.parse(b.start) - Date.parse(a.start);
+    let e = null;
+    if (ev === "spoofing") e = S.events.filter((x) => x.type === "spoofing").sort(byTime)[0];
+    else if (ev === "ground") e = S.events.filter((x) => x.source !== "air").sort(byTime)[0];
+    else if (ev === "air-worst") e = S.events.filter((x) => x.source === "air" && x.type !== "spoofing")
+      .sort((a, b) => (b.air?.cell_hours || 0) - (a.air?.cell_hours || 0) || byTime(a, b))[0];
+    else e = S.events.find((x) => x.event_id === ev);
+    if (e) { jumpTo(Date.parse(e.start), e.station_id, e); return; }
+    alertMsg(`Deep link: no event matching "${ev}" in the current data.`);
+  }
+  if (q.get("station") && stationMarkers[q.get("station")]) {
+    map.flyTo(stationMarkers[q.get("station")].getLatLng(), 7, { duration: 0.8 }); selectStation(q.get("station"));
+  }
+  update();
+  if (q.get("place") && S.sites) {
+    const n = norm(q.get("place"));
+    const f = S.sites.features.find((x) => norm(x.properties.name).includes(n));
+    if (f) checkPlace(f);
+    else alertMsg(`Deep link: no key site matching "${q.get("place")}".`);
+  }
+}
+
 // ------------------------------------------------------------------ boot
 (async function main() {
   if (typeof L === "undefined") { alertMsg("Map library could not load (offline?). Data panels still work."); }
@@ -627,4 +673,6 @@ function downloadPack() {
   // show the Vilnius station by default (fallback: first station)
   const first = S.gst && (S.gst.features.find((f) => f.properties.station_id === "VLNS00LTU") || S.gst.features[0]);
   if (first) selectStation(first.properties.station_id);
+  applyHash();
+  window.addEventListener("hashchange", applyHash);
 })();

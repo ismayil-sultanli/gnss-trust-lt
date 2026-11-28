@@ -20,7 +20,8 @@ A2-A5) that NEVER report NACp >= 8 during the whole collection are excluded — 
 these are low-flying GA transponders with no certified GNSS source (constant NACp 0), not
 interference. Airliners/business jets (A2-A5) are always kept.
 
-Each aircraft is counted once per cell-hour with its worst value. pct = null if n < 3.
+Each aircraft is counted once per cell-hour with its worst value. pct = null if n < 3;
+`bad` (number of degraded aircraft) is always given, so sparse areas still report what was seen.
 
 Spoof check (RRT rule 1, "positioning can lie"): consecutive position fixes of one aircraft
 implying > 1,200 km/h over > 5 km, or a jump > 20 km in < 60 s. Counted per cell-hour
@@ -203,11 +204,12 @@ def main():
     out_cells = {}
     red_cell_hours = 0
     for c in cells:
-        pct, ns, sp = [], [], []
+        pct, ns, sp, bad = [], [], [], []
         for h in hours:
             ac = ch.get((c, h), {})
             n = len(ac)
             ns.append(n)
+            bad.append(sum(ac.values()))
             if n >= MIN_N:
                 p = round(100.0 * sum(ac.values()) / n, 1)
                 red_cell_hours += p >= RED
@@ -215,7 +217,7 @@ def main():
                 p = None
             pct.append(p)
             sp.append(len(spoof.get((c, h), ())) if n > 0 else None)
-        out_cells[c] = {"pct": pct, "n": ns, "spoof": sp}
+        out_cells[c] = {"pct": pct, "n": ns, "bad": bad, "spoof": sp}
 
     DATA.mkdir(exist_ok=True)
     (DATA / "hex_grid.geojson").write_text(json.dumps(grid, separators=(",", ":")))

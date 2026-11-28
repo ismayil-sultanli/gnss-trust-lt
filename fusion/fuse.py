@@ -177,7 +177,7 @@ def main():
             ge = gev[k]
             used_ground.add(k)
             rec.update(source="both", station_id=ge["station_id"], severity=ge["severity"],
-                       drop_db=ge["drop_db"], distance_km=round(d),
+                       drop_db=ge["drop_db"], status=ge.get("status"), distance_km=round(d),
                        verdict=f"{ge['verdict']} — confirmed on the ground at {g.name(ge['station_id'])} "
                                f"({round(d)} km) and by aircraft")
         else:
@@ -228,7 +228,8 @@ def main():
         la, lo = g.pos(ge["station_id"])
         out.append({"start": ge["start"], "end": ge["end"], "source": "ground", "station_id": ge["station_id"],
                     "h3": [h3.latlng_to_cell(la, lo, 4)], "severity": ge["severity"], "drop_db": ge["drop_db"],
-                    "duration_min": ge.get("duration_min"),
+                    "peak_drop_db": ge.get("peak_drop_db"), "status": ge.get("status"),
+                    "lost_lock": ge.get("lost_lock", []), "duration_min": ge.get("duration_min"),
                     "verdict": f"{ge['verdict']} — ground station {g.name(ge['station_id'])}"
                                + ("" if t(ge["start"]) >= t(air["hours"][0]) else " (before live air collection started)")})
 
