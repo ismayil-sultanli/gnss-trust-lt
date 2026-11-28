@@ -298,7 +298,7 @@ def load_station(sdir: Path):
         for b in r["cn0"]:
             cn0[b].append(r["cn0"][b])
             nsat[b].append(r["nsat"][b])
-    print(f"  parsed {ok}/{len(files)} daily files, receiver {info['receiver']}")
+    print(f"  parsed {ok}/{len(files)} RINEX files (daily + hourly), receiver {info['receiver']}")
     if not cn0:
         return None
     cat = lambda parts: pd.DataFrame(  # noqa: E731
