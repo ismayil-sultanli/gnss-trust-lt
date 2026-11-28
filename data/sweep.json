@@ -1,0 +1,220 @@
+{
+ "ground": {
+  "station_days": 208,
+  "detections": {
+   "3dB_1min": {
+    "detections": 74,
+    "per_station_day": 0.3558
+   },
+   "3dB_3min": {
+    "detections": 6,
+    "per_station_day": 0.0288
+   },
+   "3dB_5min": {
+    "detections": 5,
+    "per_station_day": 0.024
+   },
+   "4dB_1min": {
+    "detections": 21,
+    "per_station_day": 0.101
+   },
+   "4dB_3min": {
+    "detections": 1,
+    "per_station_day": 0.0048
+   },
+   "4dB_5min": {
+    "detections": 1,
+    "per_station_day": 0.0048
+   },
+   "5dB_1min": {
+    "detections": 17,
+    "per_station_day": 0.0817
+   },
+   "5dB_3min": {
+    "detections": 1,
+    "per_station_day": 0.0048
+   },
+   "5dB_5min": {
+    "detections": 1,
+    "per_station_day": 0.0048
+   },
+   "6dB_1min": {
+    "detections": 12,
+    "per_station_day": 0.0577
+   },
+   "6dB_3min": {
+    "detections": 1,
+    "per_station_day": 0.0048
+   },
+   "6dB_5min": {
+    "detections": 1,
+    "per_station_day": 0.0048
+   },
+   "8dB_1min": {
+    "detections": 3,
+    "per_station_day": 0.0144
+   },
+   "8dB_3min": {
+    "detections": 1,
+    "per_station_day": 0.0048
+   },
+   "8dB_5min": {
+    "detections": 1,
+    "per_station_day": 0.0048
+   }
+  },
+  "noise_sigma_db": {
+   "ALKS00LVA": {
+    "GPS_L1": 0.16,
+    "GPS_L2": 0.14,
+    "GPS_L5": 0.2,
+    "GAL_E1": 0.79,
+    "GAL_E5a": 0.69,
+    "GAL_E5b": 0.7,
+    "GAL_E6": 0.73
+   },
+   "BPDL00POL": {
+    "GPS_L1": 0.22,
+    "GPS_L2": 0.19,
+    "GPS_L5": 0.23,
+    "GAL_E1": 0.64,
+    "GAL_E5a": 0.76,
+    "GAL_E5b": 0.76
+   },
+   "DLKS00LVA": {
+    "GPS_L1": 0.22,
+    "GPS_L2": 0.19,
+    "GPS_L5": 0.23,
+    "GAL_E1": 0.8,
+    "GAL_E5a": 0.7,
+    "GAL_E5b": 0.74,
+    "GAL_E6": 0.77
+   },
+   "IRBE00LVA": {
+    "GPS_L1": 0.19,
+    "GPS_L2": 0.15,
+    "GPS_L5": 0.17,
+    "GAL_E1": 0.43,
+    "GAL_E5a": 0.65,
+    "GAL_E5b": 0.61,
+    "GAL_E6": 0.59
+   },
+   "KURE00EST": {
+    "GPS_L1": 0.16,
+    "GPS_L2": 0.15,
+    "GPS_L5": 0.15,
+    "GAL_E1": 0.41,
+    "GAL_E5a": 0.54,
+    "GAL_E5b": 0.54,
+    "GAL_E6": 0.54
+   },
+   "REDZ00POL": {
+    "GPS_L1": 0.2,
+    "GPS_L2": 0.15,
+    "GPS_L5": 0.16,
+    "GAL_E1": 0.64,
+    "GAL_E5a": 0.72,
+    "GAL_E5b": 0.7
+   },
+   "SUR400EST": {
+    "GPS_L1": 0.16,
+    "GPS_L2": 0.14,
+    "GPS_L5": 0.15,
+    "GAL_E1": 0.42,
+    "GAL_E5a": 0.54,
+    "GAL_E5b": 0.55,
+    "GAL_E6": 0.53
+   },
+   "SWKI00POL": {
+    "GPS_L1": 0.2,
+    "GPS_L2": 0.17,
+    "GPS_L5": 0.17,
+    "GAL_E1": 0.65,
+    "GAL_E5a": 0.7,
+    "GAL_E5b": 0.7
+   },
+   "TOR300EST": {
+    "GPS_L1": 0.15,
+    "GPS_L2": 0.14,
+    "GPS_L5": 0.16,
+    "GAL_E1": 0.4,
+    "GAL_E5a": 0.54,
+    "GAL_E5b": 0.54,
+    "GAL_E6": 0.53
+   },
+   "VAIN00LVA": {
+    "GPS_L1": 0.17,
+    "GPS_L2": 0.16,
+    "GPS_L5": 0.21,
+    "GAL_E1": 0.82,
+    "GAL_E5a": 0.72,
+    "GAL_E5b": 0.73,
+    "GAL_E6": 0.77
+   },
+   "VIR200FIN": {
+    "GPS_L1": 0.22,
+    "GPS_L2": 0.15,
+    "GPS_L5": 0.19,
+    "GAL_E1": 0.68,
+    "GAL_E5a": 0.8,
+    "GAL_E5b": 0.82,
+    "GAL_E6": 0.68,
+    "EGNOS_L1": 0.28
+   },
+   "VIS600SWE": {
+    "GPS_L1": 0.2,
+    "GPS_L2": 0.17,
+    "GPS_L5": 0.19,
+    "GAL_E1": 0.52,
+    "GAL_E5a": 0.58,
+    "GAL_E5b": 0.57,
+    "GAL_E6": 0.61,
+    "EGNOS_L1": 0.26
+   },
+   "VLNS00LTU": {
+    "GPS_L1": 0.12,
+    "GPS_L2": 0.15
+   }
+  },
+  "redzikowo_z": {
+   "GPS_L1": {
+    "median_drop_db": -9.6,
+    "sigma_db": 0.2,
+    "z": -47.1
+   },
+   "GPS_L2": {
+    "median_drop_db": -13.5,
+    "sigma_db": 0.15,
+    "z": -91.1
+   },
+   "GPS_L5": {
+    "median_drop_db": -2.9,
+    "sigma_db": 0.16,
+    "z": -18.2
+   },
+   "GAL_E1": {
+    "median_drop_db": -11.3,
+    "sigma_db": 0.64,
+    "z": -17.8
+   },
+   "GAL_E5a": {
+    "median_drop_db": -3.3,
+    "sigma_db": 0.72,
+    "z": -4.6
+   },
+   "GAL_E5b": {
+    "median_drop_db": -3.2,
+    "sigma_db": 0.7,
+    "z": -4.5
+   }
+  }
+ },
+ "air": {
+  "red_cell_hours_by_cut": {
+   "NACp<7": 24,
+   "NACp<8": 38,
+   "NACp<9": 228
+  },
+  "cell_hours_total": 2336
+ }
+}

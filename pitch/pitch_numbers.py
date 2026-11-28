@@ -132,6 +132,13 @@ def main():
         w(f"- GPS-only vs Galileo-only positions at {len(sd)} station-days (95 % horizontal scatter, frame-independent): "
           f"GPS {min(g95)}–{max(g95)} m, **Galileo {min(e95)}–{max(e95)} m** — Galileo tighter in **{better} of {len(sd)}**; "
           f"GPS–Galileo disagreement 95 % ≤ {max(dis)} m (no spoofing sign at any station)")
+    sw = DATA / "sweep.json"
+    if sw.exists():
+        SW = json.loads(sw.read_text())
+        g = SW["ground"]
+        w(f"- Threshold robustness: with the 3-min rule every threshold 4–8 dB finds exactly "
+          f"{g['detections']['6dB_3min']['detections']} event in {g['station_days']} station-days; false-alarm 95 % upper bound "
+          f"{3 / g['station_days']:.3f} per station-day. Redzikowo GPS L1 drop = {g['redzikowo_z'].get('GPS_L1', {}).get('z')} σ")
     gjf = DATA / "gpsjam_daily.json"
     if gjf.exists():
         gj = json.loads(gjf.read_text())

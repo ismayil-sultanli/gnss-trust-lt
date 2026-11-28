@@ -1,4 +1,4 @@
-# GNSS Trust LT — pitch numbers (generated 2026-11-28 13:29 UTC)
+# GNSS Trust LT — pitch numbers (generated 2026-11-28 13:45 UTC)
 
 All numbers come from the files in `data/` (and the raw live ADS-B log). Re-run `python3 pitch/pitch_numbers.py`.
 
@@ -12,7 +12,7 @@ All numbers come from the files in `data/` (and the raw live ADS-B log). Re-run 
 
 ## Air (live ADS-B, Baltic region, H3 res-4 cells, hourly)
 - Live collection 2026-11-28T09:28 → 2026-11-28T13:29 UTC (225 polls, every 60 s)
-- 795 aircraft with own-GNSS ADS-B seen; **126 (16 %)** reported degraded GNSS (NACp < 8) at least once
+- 863 aircraft with own-GNSS ADS-B seen; **134 (16 %)** reported degraded GNSS (NACp < 8) at least once
 - Cells that were red at least once (GPSJam formula 100·(bad−1)/n ≥ 10 %, so ≥ 2 degraded aircraft): **27** of 450
 - Worst complete hour: **2026-11-28T12:00 UTC** — 16 of 157 cells with data red (10 %); under them **1,110,566 people** and **360,737 ha cropland** (Copernicus); 0 of these cells in the Lithuania focus area
 - Possible spoofing (impossible position jump > 1,200 km/h): **5** event(s)
@@ -30,6 +30,7 @@ All numbers come from the files in `data/` (and the raw live ADS-B log). Re-run 
 ## Altitude floor, position integrity, external history
 - Red cell-hours where **≥ 2 healthy aircraft flew below the lowest affected aircraft**: **12 of 31** (median lowest affected altitude 33,000 ft) — line of sight: low altitude/ground less exposed
 - GPS-only vs Galileo-only positions at 13 station-days (95 % horizontal scatter, frame-independent): GPS 1.99–2.88 m, **Galileo 0.84–1.42 m** — Galileo tighter in **13 of 13**; GPS–Galileo disagreement 95 % ≤ 3.13 m (no spoofing sign at any station)
+- Threshold robustness: with the 3-min rule every threshold 4–8 dB finds exactly 1 event in 208 station-days; false-alarm 95 % upper bound 0.014 per station-day. Redzikowo GPS L1 drop = -47.1 σ
 - GPSJam history: 15 days (2026-11-13 → 2026-11-27); on 23 Nov 2026-11-23: 14 red cells within 150 km (other days 6–16; interference in the area is recurring)
 - External validation vs GPSJam: pending (GPSJam publishes 28 Nov after 00:00 UTC)
 

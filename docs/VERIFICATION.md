@@ -58,6 +58,23 @@ Status: Saturday 28 Nov 2026, ~13:30 UTC — after an independent 4-agent audit 
 - Watchdog restarts the ADS-B collector if it stops. Every step logs what worked and what failed.
 - Example of the safety net working: a code change crashed the ground processing for a short time. The loop published nothing, so the live site kept the last good data.
 
+## 4b. Why these thresholds? (`scripts/threshold_sweep.py` → `data/sweep.json`)
+
+Ground, 208 station-days, any band, detections per station-day:
+
+| min. duration | 3 dB | 4 dB | 5 dB | 6 dB | 8 dB |
+|---|---|---|---|---|---|
+| 1 min | 74 | 21 | 17 | 12 | 3 |
+| **3 min** | 6 | **1** | **1** | **1** | **1** |
+| 5 min | 5 | 1 | 1 | 1 | 1 |
+
+- With the 3-minute rule, every threshold from 4 to 8 dB finds the same single event (Redzikowo). The 6 dB choice sits in the middle of a stable plateau and is not tuned to the data.
+- 1-minute bursts produce noise detections, so the 3-minute rule is what controls false alarms.
+- No other detection in 208 station-days. 95 % upper bound on the false-alarm rate (rule of three): 3/208 ≈ 0.014 per station-day.
+- Redzikowo in noise units (robust σ of each band): GPS L1 −47σ, L2 −91σ, Galileo E1 −18σ, GPS L5 −18σ, Galileo E5a −4.6σ, E5b −4.5σ.
+
+Air: red cell-hours if "degraded" meant NACp < 7: 24; **NACp < 8: 38**; NACp < 9: 228. NACp 8 is common on normal aircraft, so < 9 would flag ordinary traffic.
+
 ## 5. Audit fixes (28 Nov afternoon)
 
 | Finding | Fix |
