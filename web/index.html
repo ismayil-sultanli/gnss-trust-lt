@@ -14,6 +14,11 @@
     <h1>GNSS Trust LT</h1>
     <p class="tag">Where GNSS can't be trusted — in the air and on the ground — and which signal still works</p>
   </div>
+  <form id="search" class="search" role="search" autocomplete="off">
+    <input id="q" type="search" list="sites" placeholder="Search a place, e.g. Klaipėda" aria-label="Search a place">
+    <datalist id="sites"></datalist>
+    <button class="btn" type="submit">Check</button>
+  </form>
   <div id="freshness" class="freshness" aria-live="polite"></div>
 </header>
 
@@ -38,6 +43,10 @@
   </section>
 
   <aside class="panel" aria-label="Details">
+    <div class="card" id="search-card" hidden>
+      <div class="card-label" id="search-title">Place check</div>
+      <div id="search-body"></div>
+    </div>
     <div class="card" id="now-card">
       <div class="card-label">Selected hour (UTC)</div>
       <div class="now-time" id="now-time">—</div>

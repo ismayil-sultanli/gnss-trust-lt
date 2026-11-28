@@ -166,8 +166,11 @@ function drawSites() {
   const icon = { airport: "✈", port: "⚓", hospital: "✚", city: "●" };
   for (const f of S.sites.features) {
     const p = f.properties, [lon, lat] = f.geometry.coordinates;
-    L.marker([lat, lon], { icon: L.divIcon({ className: "site-icon", html: icon[p.type] || "●", iconSize: [16, 16] }) })
-      .bindTooltip(esc(p.name)).addTo(siteLayer);
+    const m = L.marker([lat, lon], { icon: L.divIcon({ className: "site-icon " + p.type, html: icon[p.type] || "●", iconSize: [16, 16] }) })
+      .bindTooltip(esc(p.name), { direction: "right", offset: [8, 0], className: p.type === "city" ? "site-label" : "" ,
+                                  permanent: p.type === "city" || p.type === "port" });
+    m.on("click", () => checkPlace(f));
+    m.addTo(siteLayer);
   }
 }
 
@@ -189,7 +192,7 @@ function update() {
       if (p.pct != null) { withData++; if (p.pct >= S.air.thresholds.red) red++; }
       if (p.spoof > 0) {
         const [lon, lat] = layer.feature.properties.center;
-        L.marker([lat, lon], { icon: L.divIcon({ className: "spoof-marker", html: "⚠", iconSize: [16, 16] }), interactive: false }).addTo(spoofLayer);
+        L.marker([lat, lon], { icon: L.divIcon({ className: "spoof-marker", html: "⚠", iconSize: [28, 28] }), interactive: false }).addTo(spoofLayer);
       }
     });
   }
@@ -216,7 +219,8 @@ function update() {
   $("kpi-st").textContent = known ? `${degraded} / ${known}` : "—";
 
   updateImpact(h, hasAir);
-  if (S.station) renderStation();
+  if (S.place) checkPlace(S.place, false);
+  else if (S.station) renderStation();
   document.querySelectorAll(".ev").forEach((el) => {
     const on = Date.parse(el.dataset.start) < h + HOUR && Date.parse(el.dataset.end) > h;
     el.style.borderColor = on ? "var(--crit)" : "";
@@ -227,20 +231,23 @@ function updateImpact(h, hasAir) {
   const body = $("impact-body");
   if (!S.impact) return;
   if (!hasAir) { body.className = "waiting"; body.textContent = "No air data for this hour."; return; }
-  let crop = 0, built = 0, pop = 0, cells = 0;
+  let crop = 0, built = 0, pop = 0, cells = 0, ltCells = 0, ltPop = 0;
   for (const [id, v] of Object.entries(S.impact.cells || {})) {
     const p = airPct(id, h);
     if (p.pct != null && p.pct >= S.air.thresholds.red) {
       cells++; crop += v.cropland_ha || 0; built += v.built_up_ha || 0; pop += v.population || 0;
+      if (v.lt_focus) { ltCells++; ltPop += v.population || 0; }
     }
   }
   body.className = "";
   body.innerHTML = cells
-    ? `<div class="kpis"><div class="kpi"><div class="kpi-val">${n0(crop)}</div><div class="kpi-lab">ha cropland</div></div>` +
-      `<div class="kpi"><div class="kpi-val">${n0(built)}</div><div class="kpi-lab">ha built-up</div></div>` +
-      `<div class="kpi"><div class="kpi-val">${n0(pop)}</div><div class="kpi-lab">people</div></div></div>` +
-      `<div class="note">Under ${cells} interference cell(s) inside the Lithuania focus area.</div>`
-    : `<div class="hint">No interference cell inside the Lithuania focus area this hour.</div>`;
+    ? `<div class="kpis"><div class="kpi"><div class="kpi-val">${n0(pop)}</div><div class="kpi-lab">people</div></div>` +
+      `<div class="kpi"><div class="kpi-val">${n0(crop)}</div><div class="kpi-lab">ha cropland</div></div>` +
+      `<div class="kpi"><div class="kpi-val">${n0(built)}</div><div class="kpi-lab">ha built-up</div></div></div>` +
+      `<div class="note">Living / farming under the ${cells} interference cell(s) this hour` +
+      (ltCells ? ` — ${ltCells} in the Lithuania focus area (${n0(ltPop)} people).` : " — none in the Lithuania focus area.") +
+      `<br>Sources: ESA WorldCover 2021 (Sentinel-1/2), GHSL population 2025.</div>`
+    : `<div class="hint">No interference cell this hour.</div>`;
 }
 
 // ------------------------------------------------------------------ station panel + chart
@@ -341,25 +348,125 @@ function renderEvents() {
   }
   body.className = "";
   const name = (id) => (S.gst.features.find((f) => f.properties.station_id === id) || { properties: { name: id } }).properties.name;
-  body.innerHTML = `<div class="note" style="margin:0 0 8px">${S.events.length} event(s) · source: ${esc(S.eventsSource)}</div>` +
-    S.events.slice().sort((a, b) => Date.parse(b.start) - Date.parse(a.start)).map((e, i) =>
-      `<div class="ev" tabindex="0" data-i="${i}" data-start="${esc(e.start)}" data-end="${esc(e.end)}" data-st="${esc(e.station_id || "")}">
-        <div class="ev-head"><span>${fmt(Date.parse(e.start))} UTC · ${e.duration_min ?? ""} min</span><span class="sev ${esc(e.severity)}">${esc(e.severity)}</span></div>
-        <div class="ev-title">${e.station_id ? "Ground · " + esc(name(e.station_id)) : "Air"}${e.source ? " · " + esc(e.source) : ""}</div>
+  const kind = (e) => e.type === "spoofing" ? "⚠ Possible spoofing" : e.source === "both" ? "Air + ground" :
+    e.source === "ground" ? "Ground · " + name(e.station_id) : "Air";
+  const order = { high: 0, medium: 1, low: 2 };
+  const list = S.events.slice().sort((a, b) => Date.parse(b.start) - Date.parse(a.start) || order[a.severity] - order[b.severity]);
+  const nAir = S.events.filter((e) => e.source === "air" && e.type !== "spoofing").length;
+  const nSp = S.events.filter((e) => e.type === "spoofing").length;
+  const nG = S.events.filter((e) => e.source !== "air").length;
+  body.innerHTML = `<div class="note" style="margin:0 0 8px">${S.events.length} event(s): ${nAir} air, ${nSp} spoofing, ${nG} ground · ${esc(S.eventsSource)}</div>` +
+    list.map((e, i) =>
+      `<div class="ev" tabindex="0" data-i="${S.events.indexOf(e)}" data-start="${esc(e.start)}" data-end="${esc(e.end)}" data-st="${esc(e.station_id || "")}">
+        <div class="ev-head"><span>${esc(e.event_id || "")} · ${fmt(Date.parse(e.start))} UTC · ${e.duration_min ?? ""} min</span><span class="sev ${esc(e.severity)}">${esc(e.severity)}</span></div>
+        <div class="ev-title">${esc(kind(e))}</div>
         <div class="ev-verdict">${esc(e.verdict)}</div></div>`).join("");
   body.querySelectorAll(".ev").forEach((el) => {
-    const go = () => jumpTo(Date.parse(el.dataset.start), el.dataset.st);
+    const go = () => jumpTo(Date.parse(el.dataset.start), el.dataset.st, S.events[+el.dataset.i]);
     el.addEventListener("click", go);
     el.addEventListener("keydown", (k) => { if (k.key === "Enter") go(); });
   });
 }
 
-function jumpTo(ms, st) {
+function jumpTo(ms, st, ev) {
   const h = Math.floor(ms / HOUR) * HOUR;
   const i = S.hours.indexOf(h);
   if (i >= 0) { S.idx = i; $("slider").value = i; }
-  if (st && stationMarkers[st]) { map.flyTo(stationMarkers[st].getLatLng(), 7, { duration: 0.8 }); selectStation(st); }
+  if (ev && ev.source !== "ground" && ev.h3 && ev.h3.length && hexLayer) {
+    const ids = new Set(ev.h3), b = L.latLngBounds([]);
+    hexLayer.eachLayer((l) => { if (ids.has(l.feature.properties.h3)) b.extend(l.getBounds()); });
+    if (st && stationMarkers[st]) b.extend(stationMarkers[st].getLatLng());
+    if (b.isValid()) map.flyToBounds(b.pad(0.4), { duration: 0.8, maxZoom: 8 });
+    if (st && stationMarkers[st]) selectStation(st);
+  } else if (st && stationMarkers[st]) { map.flyTo(stationMarkers[st].getLatLng(), 7, { duration: 0.8 }); selectStation(st); }
   update();
+}
+
+// ------------------------------------------------------------------ place check (search)
+const norm = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+function cellCenters() {
+  if (!S._centers) S._centers = S.grid ? S.grid.features.map((f) => [f.properties.h3, f.properties.center]) : [];
+  return S._centers;
+}
+function kmBetween(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 +
+    Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lon2 - lon1) * r / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(a));
+}
+const PLACE_KM = 40;
+
+function checkPlace(f, fly = true) {
+  const [lon, lat] = f.geometry.coordinates, p = f.properties, h = S.hours[S.idx];
+  const near = cellCenters().filter(([, c]) => kmBetween(lat, lon, c[1], c[0]) <= PLACE_KM).map(([id]) => id);
+  // air: last 24 h up to and including the selected hour
+  let redHours = 0, dataHours = 0, redNow = false, spoof24 = 0;
+  for (let k = 0; k < 24; k++) {
+    const hh = h - k * HOUR;
+    if (!S.airIdx.has(hh)) continue;
+    let anyData = false, anyRed = false;
+    for (const id of near) {
+      const a = airPct(id, hh);
+      if (a.pct != null) { anyData = true; if (a.pct >= S.air.thresholds.red) anyRed = true; }
+      if (a.spoof) spoof24 += a.spoof;
+    }
+    if (anyData) dataHours++;
+    if (anyRed) { redHours++; if (k === 0) redNow = true; }
+  }
+  // ground: nearest station
+  let best = null;
+  for (const g of S.gst ? S.gst.features : []) {
+    const [glon, glat] = g.geometry.coordinates, d = kmBetween(lat, lon, glat, glon);
+    if (!best || d < best.d) best = { id: g.properties.station_id, name: g.properties.name, d };
+  }
+  const gs = best ? stationStatus(best.id, h) : null;
+
+  let cls, icon, head;
+  if (spoof24) { cls = "crit"; icon = "⛔"; head = "Possible GNSS spoofing nearby in the last 24 h — don't trust satellite position alone"; }
+  else if (redNow) { cls = "crit"; icon = "⚠️"; head = "GNSS interference nearby now — don't rely on GPS L1 alone"; }
+  else if (redHours) { cls = "warn"; icon = "⚠️"; head = `Interference nearby in ${redHours} of the last 24 h`; }
+  else if (dataHours) { cls = "good"; icon = "✅"; head = "No interference seen by aircraft nearby in the last 24 h"; }
+  else if (gs && gs.status === "usable") {
+    cls = "good"; icon = "✅";
+    head = `Ground reference ${best.name} (${Math.round(best.d)} km): all signals usable — no aircraft data within ${PLACE_KM} km`;
+  }
+  else { cls = "none"; icon = "…"; head = `No aircraft data within ${PLACE_KM} km for the last 24 h — status unknown`; }
+  if (gs && (gs.status === "unreliable" || gs.status === "degraded") && cls !== "crit") { cls = "crit"; icon = "⚠️"; }
+
+  const facts = [
+    `Air (aircraft within ${PLACE_KM} km, last 24 h to ${fmt(h + HOUR).slice(11)} UTC): ` +
+      (dataHours ? `${redHours} hour(s) with interference out of ${dataHours} with data` : "no data") +
+      (spoof24 ? `; ${spoof24} impossible position jump(s)` : ""),
+    best ? `Ground: ${best.name} station (${Math.round(best.d)} km) — ${gs.verdict}` : "Ground: no station",
+  ];
+  if (S.impact) {
+    const own = S.impact.cells[p.h3];
+    if (own) facts.push(`Under this place's cell: ${n0(own.population)} people, ${n0(own.cropland_ha)} ha cropland (Copernicus)`);
+  }
+  $("search-card").hidden = false;
+  $("search-title").textContent = `Place check · ${p.name}`;
+  $("search-body").innerHTML = `<div class="big-verdict ${cls}"><span>${icon}</span><span>${esc(head)}</span></div>` +
+    `<ul class="facts">${facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  S.place = f;
+  if (map && fly) map.flyTo([lat, lon], 8, { duration: 0.8 });
+  if (best) selectStation(best.id);
+}
+
+function initSearch() {
+  const feats = S.sites ? S.sites.features : [];
+  $("sites").innerHTML = feats.map((f) => `<option value="${esc(f.properties.name)}">`).join("");
+  $("search").addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const q = norm($("q").value.trim());
+    if (!q) return;
+    const f = feats.find((x) => norm(x.properties.name) === q) ||
+      feats.find((x) => norm(x.properties.name).includes(q) || norm(x.properties.name_en || "").includes(q));
+    if (!f) {
+      $("search-card").hidden = false; $("search-title").textContent = "Place check";
+      $("search-body").innerHTML = `<div class="hint">“${esc($("q").value)}” is not in the key-site list (${feats.length} sites: cities, airports, Klaipėda seaport).</div>`;
+      return;
+    }
+    checkPlace(f);
+  });
 }
 
 // ------------------------------------------------------------------ timeline
@@ -441,6 +548,8 @@ function freshness() {
   }
   if (!buildTimeline()) { alertMsg("No time series data at all — nothing to show."); return; }
   renderEvents();
+  initSearch();
+  if (!S.sites) { $("q").placeholder = "Search unavailable — key sites missing"; $("q").disabled = true; }
   update();
   // show the Vilnius station by default (fallback: first station)
   const first = S.gst && (S.gst.features.find((f) => f.properties.station_id === "VLNS00LTU") || S.gst.features[0]);

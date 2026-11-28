@@ -101,7 +101,7 @@ code { font-size: 0.9em; }
 .dot-good { background: var(--good); } .dot-warn { background: var(--warn); }
 .dot-crit { background: var(--crit); } .dot-none { background: var(--none); }
 .spoof-icon { font-size: 14px; color: #7a1c1c; width: 14px; text-align: center; }
-.spoof-marker { font-size: 16px; color: #7a1c1c; text-shadow: 0 0 2px #fff, 0 0 2px #fff; }
+.spoof-marker { font-size: 15px; line-height: 24px; text-align: center; color: #fff; background: #d03b3b; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #7a1c1c, 0 1px 4px rgba(0,0,0,.35); }
 
 .timebar {
   display: flex; align-items: center; gap: 12px; padding: 8px 16px;
@@ -134,3 +134,20 @@ code { font-size: 0.9em; }
   .timelabel { min-width: 0; font-size: 13px; }
 }
 .leaflet-tile-pane { filter: grayscale(0.85) brightness(1.04) contrast(0.92); }
+
+.search { display: flex; gap: 6px; flex: 0 1 360px; }
+.search input { flex: 1; min-width: 0; height: 36px; border: 1px solid var(--border); border-radius: 6px; padding: 0 10px; font: inherit; background: var(--surface-1); }
+.search input:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+.site-icon { font-size: 15px; line-height: 16px; text-align: center; color: #0b0b0b; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
+.site-icon.city { font-size: 10px; color: #52514e; }
+.site-label { background: transparent; border: none; box-shadow: none; font-size: 11px; font-weight: 600; color: #0b0b0b; text-shadow: 0 0 3px #fff, 0 0 3px #fff; padding: 0; }
+.site-label::before { display: none; }
+.big-verdict { font-size: 17px; font-weight: 650; padding: 10px 12px; border-radius: 8px; display: flex; gap: 8px; align-items: flex-start; }
+.big-verdict.good { background: #e6f6e6; color: #0b5a0b; }
+.big-verdict.warn { background: var(--warn-bg); color: #5a4100; }
+.big-verdict.crit { background: var(--crit-bg); color: #7a1c1c; }
+.big-verdict.none { background: #eeede9; color: var(--text-secondary); }
+.facts { margin: 8px 0 0; padding-left: 18px; font-size: 13px; color: var(--text-secondary); }
+.facts li { margin: 3px 0; }
+.ev-type { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+@media (max-width: 900px) { .search { flex: 1 1 auto; width: 100%; } }
