@@ -74,6 +74,330 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
+     21.46057,
+     55.34137
+    ]
+   },
+   "properties": {
+    "name": "Šilutė",
+    "type": "town",
+    "h3": "841f715ffffffff",
+    "osm": "node/28783322",
+    "population_osm": "17775"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.0504,
+     54.64287
+    ]
+   },
+   "properties": {
+    "name": "Lentvaris",
+    "type": "town",
+    "h3": "841f403ffffffff",
+    "osm": "node/32331421",
+    "population_osm": "11105"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.09124,
+     54.67122
+    ]
+   },
+   "properties": {
+    "name": "Grigiškės",
+    "type": "town",
+    "h3": "841f403ffffffff",
+    "osm": "node/32331423",
+    "population_osm": "10867"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.56737,
+     54.21218
+    ]
+   },
+   "properties": {
+    "name": "Varėna",
+    "type": "town",
+    "h3": "841f407ffffffff",
+    "osm": "node/32441683",
+    "population_osm": "9240",
+    "name_en": "Varena"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.18306,
+     54.16133
+    ]
+   },
+   "properties": {
+    "name": "Merkinė",
+    "type": "town",
+    "h3": "841f42bffffffff",
+    "osm": "node/32441781",
+    "population_osm": "1228"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.94284,
+     54.63385
+    ]
+   },
+   "properties": {
+    "name": "Prienai",
+    "type": "town",
+    "h3": "841f405ffffffff",
+    "osm": "node/32441783",
+    "population_osm": "9867"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.03351,
+     54.60435
+    ]
+   },
+   "properties": {
+    "name": "Birštonas",
+    "type": "town",
+    "h3": "841f405ffffffff",
+    "osm": "node/32441784",
+    "population_osm": "2646"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.87468,
+     54.82793
+    ]
+   },
+   "properties": {
+    "name": "Garliava",
+    "type": "town",
+    "h3": "841f40dffffffff",
+    "osm": "node/32441785",
+    "population_osm": "11264"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.35037,
+     54.55625
+    ]
+   },
+   "properties": {
+    "name": "Marijampolė",
+    "type": "town",
+    "h3": "841f463ffffffff",
+    "osm": "node/32441977",
+    "population_osm": "41051"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.85339,
+     55.91393
+    ]
+   },
+   "properties": {
+    "name": "Plungė",
+    "type": "town",
+    "h3": "841f719ffffffff",
+    "osm": "node/32444802",
+    "population_osm": "20041"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.31796,
+     55.55461
+    ]
+   },
+   "properties": {
+    "name": "Priekulė",
+    "type": "town",
+    "h3": "841f71dffffffff",
+    "osm": "node/32445758",
+    "population_osm": "1413"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.39502,
+     55.71757
+    ]
+   },
+   "properties": {
+    "name": "Gargždai",
+    "type": "town",
+    "h3": "841f71dffffffff",
+    "osm": "node/32445950",
+    "population_osm": "15021"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.65906,
+     54.66447
+    ]
+   },
+   "properties": {
+    "name": "Semeliškės",
+    "type": "town",
+    "h3": "841f401ffffffff",
+    "osm": "node/32448780",
+    "population_osm": "580"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.67084,
+     54.78666
+    ]
+   },
+   "properties": {
+    "name": "Elektrėnai",
+    "type": "town",
+    "h3": "841f401ffffffff",
+    "osm": "node/32448782",
+    "population_osm": "12012"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.81582,
+     54.76938
+    ]
+   },
+   "properties": {
+    "name": "Vievis",
+    "type": "town",
+    "h3": "841f401ffffffff",
+    "osm": "node/32448784",
+    "population_osm": "4915"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.41932,
+     55.23193
+    ]
+   },
+   "properties": {
+    "name": "Molėtai",
+    "type": "town",
+    "h3": "841f455ffffffff",
+    "osm": "node/32592592",
+    "population_osm": "6434"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.9354,
+     54.64499
+    ]
+   },
+   "properties": {
+    "name": "Trakai",
+    "type": "town",
+    "h3": "841f401ffffffff",
+    "osm": "node/32821844",
+    "population_osm": "4933"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.04593,
+     54.39613
+    ]
+   },
+   "properties": {
+    "name": "Alytus",
+    "type": "town",
+    "h3": "841f405ffffffff",
+    "osm": "node/32821920",
+    "population_osm": "59964"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.60258,
+     55.49844
+    ]
+   },
+   "properties": {
+    "name": "Utena",
+    "type": "town",
+    "h3": "841f451ffffffff",
+    "osm": "node/32832910",
+    "population_osm": "28997"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
      24.35781,
      55.7345
     ]
@@ -84,6 +408,5668 @@
     "h3": "841f44bffffffff",
     "osm": "node/33187331",
     "population_osm": "99690"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.06432,
+     54.87136
+    ]
+   },
+   "properties": {
+    "name": "Maišiagala",
+    "type": "town",
+    "h3": "841f40bffffffff",
+    "osm": "node/33692800",
+    "population_osm": "1636"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.24715,
+     55.7304
+    ]
+   },
+   "properties": {
+    "name": "Zarasai",
+    "type": "town",
+    "h3": "841f45bffffffff",
+    "osm": "node/33698685",
+    "population_osm": "7165"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.75997,
+     55.24773
+    ]
+   },
+   "properties": {
+    "name": "Ukmergė",
+    "type": "town",
+    "h3": "841f455ffffffff",
+    "osm": "node/33698686",
+    "population_osm": "23878"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.55058,
+     55.81574
+    ]
+   },
+   "properties": {
+    "name": "Radviliškis",
+    "type": "town",
+    "h3": "841f449ffffffff",
+    "osm": "node/33700283",
+    "population_osm": "17254"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.24241,
+     55.89006
+    ]
+   },
+   "properties": {
+    "name": "Kretinga",
+    "type": "town",
+    "h3": "841f757ffffffff",
+    "osm": "node/33700304",
+    "population_osm": "19010"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.06827,
+     55.92298
+    ]
+   },
+   "properties": {
+    "name": "Palanga",
+    "type": "town",
+    "h3": "841f757ffffffff",
+    "osm": "node/33775541",
+    "population_osm": "15732"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.58739,
+     54.483
+    ]
+   },
+   "properties": {
+    "name": "Onuškis",
+    "type": "town",
+    "h3": "841f407ffffffff",
+    "osm": "node/39054412",
+    "population_osm": "519"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.83175,
+     54.52097
+    ]
+   },
+   "properties": {
+    "name": "Rūdiškės",
+    "type": "town",
+    "h3": "841f407ffffffff",
+    "osm": "node/39055971",
+    "population_osm": "2300"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.25512,
+     56.35836
+    ]
+   },
+   "properties": {
+    "name": "Žagarė",
+    "type": "town",
+    "h3": "841f621ffffffff",
+    "osm": "node/59834591",
+    "population_osm": "1712"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.3878,
+     56.3085
+    ]
+   },
+   "properties": {
+    "name": "Skaistgirys",
+    "type": "town",
+    "h3": "841f623ffffffff",
+    "osm": "node/59834620",
+    "population_osm": "862"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.61513,
+     56.24121
+    ]
+   },
+   "properties": {
+    "name": "Joniškis",
+    "type": "town",
+    "h3": "841f623ffffffff",
+    "osm": "node/59834639",
+    "population_osm": "9899"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.46896,
+     54.84763
+    ]
+   },
+   "properties": {
+    "name": "Nemenčinė",
+    "type": "town",
+    "h3": "841f40bffffffff",
+    "osm": "node/60023133",
+    "population_osm": "5054"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.85397,
+     54.88632
+    ]
+   },
+   "properties": {
+    "name": "Kernavė",
+    "type": "town",
+    "h3": "841f401ffffffff",
+    "osm": "node/60460997",
+    "population_osm": "272"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.95161,
+     55.05143
+    ]
+   },
+   "properties": {
+    "name": "Širvintos",
+    "type": "town",
+    "h3": "841f40bffffffff",
+    "osm": "node/60461226",
+    "population_osm": "6415"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.81577,
+     56.04364
+    ]
+   },
+   "properties": {
+    "name": "Plateliai",
+    "type": "town",
+    "h3": "841f719ffffffff",
+    "osm": "node/66838626",
+    "population_osm": "857"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.03954,
+     54.95596
+    ]
+   },
+   "properties": {
+    "name": "Šakiai",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/72605711",
+    "population_osm": "6051"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.52792,
+     54.58042
+    ]
+   },
+   "properties": {
+    "name": "Aukštadvaris",
+    "type": "town",
+    "h3": "841f401ffffffff",
+    "osm": "node/80031267",
+    "population_osm": "977"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.17499,
+     54.60071
+    ]
+   },
+   "properties": {
+    "name": "Jieznas",
+    "type": "town",
+    "h3": "841f405ffffffff",
+    "osm": "node/80033735",
+    "population_osm": "1230"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.59175,
+     55.95403
+    ]
+   },
+   "properties": {
+    "name": "Rokiškis",
+    "type": "town",
+    "h3": "841f459ffffffff",
+    "osm": "node/80113379",
+    "population_osm": "14351"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.45448,
+     54.86023
+    ]
+   },
+   "properties": {
+    "name": "Kaišiadorys",
+    "type": "town",
+    "h3": "841f401ffffffff",
+    "osm": "node/104550533",
+    "population_osm": "8664"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.21902,
+     54.86702
+    ]
+   },
+   "properties": {
+    "name": "Rumšiškės",
+    "type": "town",
+    "h3": "841f40dffffffff",
+    "osm": "node/130143651",
+    "population_osm": "1651"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.2386,
+     54.75767
+    ]
+   },
+   "properties": {
+    "name": "Kruonis",
+    "type": "town",
+    "h3": "841f40dffffffff",
+    "osm": "node/130144274",
+    "population_osm": "661"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.58971,
+     54.86525
+    ]
+   },
+   "properties": {
+    "name": "Žasliai",
+    "type": "town",
+    "h3": "841f401ffffffff",
+    "osm": "node/130147827",
+    "population_osm": "644"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.93131,
+     55.62947
+    ]
+   },
+   "properties": {
+    "name": "Kelmė",
+    "type": "town",
+    "h3": "841f44dffffffff",
+    "osm": "node/130189064",
+    "population_osm": "9150"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.95815,
+     55.11758
+    ]
+   },
+   "properties": {
+    "name": "Vandžiogala",
+    "type": "town",
+    "h3": "841f447ffffffff",
+    "osm": "node/150543772",
+    "population_osm": "861"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.51263,
+     54.70585
+    ]
+   },
+   "properties": {
+    "name": "Mickūnai",
+    "type": "town",
+    "h3": "841f403ffffffff",
+    "osm": "node/158716178",
+    "population_osm": "1389"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.11714,
+     55.37797
+    ]
+   },
+   "properties": {
+    "name": "Raseiniai",
+    "type": "town",
+    "h3": "841f445ffffffff",
+    "osm": "node/175655725",
+    "population_osm": "11203"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.38421,
+     55.07285
+    ]
+   },
+   "properties": {
+    "name": "Viešvilė",
+    "type": "town",
+    "h3": "841f469ffffffff",
+    "osm": "node/175661554",
+    "population_osm": "843"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.76469,
+     55.07771
+    ]
+   },
+   "properties": {
+    "name": "Jurbarkas",
+    "type": "town",
+    "h3": "841f469ffffffff",
+    "osm": "node/175661956",
+    "population_osm": "11232"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.91044,
+     55.13325
+    ]
+   },
+   "properties": {
+    "name": "Pagėgiai",
+    "type": "town",
+    "h3": "841f717ffffffff",
+    "osm": "node/175662438",
+    "population_osm": "1941"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1614,
+     55.3399
+    ]
+   },
+   "properties": {
+    "name": "Ignalina",
+    "type": "town",
+    "h3": "841f453ffffffff",
+    "osm": "node/182122005",
+    "population_osm": "6007"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.346,
+     54.35986
+    ]
+   },
+   "properties": {
+    "name": "Daugai",
+    "type": "town",
+    "h3": "841f405ffffffff",
+    "osm": "node/194829926",
+    "population_osm": "1170"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.75711,
+     56.19991
+    ]
+   },
+   "properties": {
+    "name": "Biržai",
+    "type": "town",
+    "h3": "841f631ffffffff",
+    "osm": "node/195151555",
+    "population_osm": "12465"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.7663,
+     54.98311
+    ]
+   },
+   "properties": {
+    "name": "Pabradė",
+    "type": "town",
+    "h3": "841f457ffffffff",
+    "osm": "node/196374894",
+    "population_osm": "5994"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.16301,
+     55.13369
+    ]
+   },
+   "properties": {
+    "name": "Švenčionys",
+    "type": "town",
+    "h3": "841f419ffffffff",
+    "osm": "node/196377583",
+    "population_osm": "4963"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.99852,
+     55.16526
+    ]
+   },
+   "properties": {
+    "name": "Švenčionėliai",
+    "type": "town",
+    "h3": "841f457ffffffff",
+    "osm": "node/196378748",
+    "population_osm": "5771"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.99309,
+     55.25319
+    ]
+   },
+   "properties": {
+    "name": "Kaltanėnai",
+    "type": "town",
+    "h3": "841f457ffffffff",
+    "osm": "node/196380792",
+    "population_osm": "204"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.22662,
+     54.71782
+    ]
+   },
+   "properties": {
+    "name": "Pilviškiai",
+    "type": "town",
+    "h3": "841f463ffffffff",
+    "osm": "node/247595955",
+    "population_osm": "2305"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.81302,
+     54.23354
+    ]
+   },
+   "properties": {
+    "name": "Seirijai",
+    "type": "town",
+    "h3": "841f429ffffffff",
+    "osm": "node/249265819",
+    "population_osm": "788"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.64607,
+     54.38341
+    ]
+   },
+   "properties": {
+    "name": "Simnas",
+    "type": "town",
+    "h3": "841f429ffffffff",
+    "osm": "node/249265887",
+    "population_osm": "1514"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.10612,
+     55.52579
+    ]
+   },
+   "properties": {
+    "name": "Anykščiai",
+    "type": "town",
+    "h3": "841f45dffffffff",
+    "osm": "node/251280020",
+    "population_osm": "10575"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.97584,
+     55.28873
+    ]
+   },
+   "properties": {
+    "name": "Kėdainiai",
+    "type": "town",
+    "h3": "841f447ffffffff",
+    "osm": "node/251902517",
+    "population_osm": "26648"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.0662,
+     54.96884
+    ]
+   },
+   "properties": {
+    "name": "Karmėlava",
+    "type": "town",
+    "h3": "841f40dffffffff",
+    "osm": "node/257919987",
+    "population_osm": "1395"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.92842,
+     55.43365
+    ]
+   },
+   "properties": {
+    "name": "Kavarskas",
+    "type": "town",
+    "h3": "841f455ffffffff",
+    "osm": "node/257920179",
+    "population_osm": "666"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.5113,
+     54.23484
+    ]
+   },
+   "properties": {
+    "name": "Lazdijai",
+    "type": "town",
+    "h3": "841f429ffffffff",
+    "osm": "node/261750678",
+    "population_osm": "4531"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.72199,
+     54.60743
+    ]
+   },
+   "properties": {
+    "name": "Šumskas",
+    "type": "town",
+    "h3": "841f41dffffffff",
+    "osm": "node/261764226",
+    "population_osm": "765"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.7999,
+     55.08922
+    ]
+   },
+   "properties": {
+    "name": "Babtai",
+    "type": "town",
+    "h3": "841f447ffffffff",
+    "osm": "node/262948763",
+    "population_osm": "1563"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.51258,
+     56.2357
+    ]
+   },
+   "properties": {
+    "name": "Viekšniai",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/270416396",
+    "population_osm": "2082"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.57861,
+     56.05894
+    ]
+   },
+   "properties": {
+    "name": "Tryškiai",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/270416588",
+    "population_osm": "1352"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.6563,
+     55.78245
+    ]
+   },
+   "properties": {
+    "name": "Užventis",
+    "type": "town",
+    "h3": "841f71bffffffff",
+    "osm": "node/270417084",
+    "population_osm": "833"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.99691,
+     56.27482
+    ]
+   },
+   "properties": {
+    "name": "Žeimelis",
+    "type": "town",
+    "h3": "841f623ffffffff",
+    "osm": "node/272227633",
+    "population_osm": "953"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.22254,
+     55.53042
+    ]
+   },
+   "properties": {
+    "name": "Šiluva",
+    "type": "town",
+    "h3": "841f44dffffffff",
+    "osm": "node/272239566",
+    "population_osm": "635"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.44681,
+     54.35826
+    ]
+   },
+   "properties": {
+    "name": "Šeštokai",
+    "type": "town",
+    "h3": "841f429ffffffff",
+    "osm": "node/273460902",
+    "population_osm": "686"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.49851,
+     54.75207
+    ]
+   },
+   "properties": {
+    "name": "Kazlų Rūda",
+    "type": "town",
+    "h3": "841f463ffffffff",
+    "osm": "node/273461580",
+    "population_osm": "6635"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.25451,
+     55.27894
+    ]
+   },
+   "properties": {
+    "name": "Šėta",
+    "type": "town",
+    "h3": "841f447ffffffff",
+    "osm": "node/274296590",
+    "population_osm": "935"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.0243,
+     54.30091
+    ]
+   },
+   "properties": {
+    "name": "Nemunaitis",
+    "type": "town",
+    "h3": "841f42bffffffff",
+    "osm": "node/276265711",
+    "population_osm": "153"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.00012,
+     54.16865
+    ]
+   },
+   "properties": {
+    "name": "Eišiškės",
+    "type": "town",
+    "h3": "841f43dffffffff",
+    "osm": "node/277151877",
+    "population_osm": "3416"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.49416,
+     55.58225
+    ]
+   },
+   "properties": {
+    "name": "Vyžuonos",
+    "type": "town",
+    "h3": "841f451ffffffff",
+    "osm": "node/277888087",
+    "population_osm": "512"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.19745,
+     55.597
+    ]
+   },
+   "properties": {
+    "name": "Tytuvėnai",
+    "type": "town",
+    "h3": "841f44dffffffff",
+    "osm": "node/280784273",
+    "population_osm": "2302"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.26429,
+     55.41876
+    ]
+   },
+   "properties": {
+    "name": "Kintai",
+    "type": "town",
+    "h3": "841f715ffffffff",
+    "osm": "node/280805879",
+    "population_osm": "616"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.52444,
+     56.26843
+    ]
+   },
+   "properties": {
+    "name": "Skuodas",
+    "type": "town",
+    "h3": "841f753ffffffff",
+    "osm": "node/281098650",
+    "population_osm": "6513"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.31424,
+     56.1918
+    ]
+   },
+   "properties": {
+    "name": "Lenkimai",
+    "type": "town",
+    "h3": "841f757ffffffff",
+    "osm": "node/281098725",
+    "population_osm": "647"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.84212,
+     54.94805
+    ]
+   },
+   "properties": {
+    "name": "Musninkai",
+    "type": "town",
+    "h3": "841f409ffffffff",
+    "osm": "node/287439810",
+    "population_osm": "415"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.38215,
+     54.309
+    ]
+   },
+   "properties": {
+    "name": "Šalčininkai",
+    "type": "town",
+    "h3": "841f439ffffffff",
+    "osm": "node/289972744",
+    "population_osm": "6358"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.44986,
+     55.05851
+    ]
+   },
+   "properties": {
+    "name": "Dubingiai",
+    "type": "town",
+    "h3": "841f40bffffffff",
+    "osm": "node/290359383",
+    "population_osm": "208"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.72967,
+     55.41039
+    ]
+   },
+   "properties": {
+    "name": "Krakės",
+    "type": "town",
+    "h3": "841f441ffffffff",
+    "osm": "node/291209862",
+    "population_osm": "841"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.76277,
+     54.43627
+    ]
+   },
+   "properties": {
+    "name": "Krokialaukis",
+    "type": "town",
+    "h3": "841f429ffffffff",
+    "osm": "node/291342409",
+    "population_osm": "218"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.32119,
+     54.43756
+    ]
+   },
+   "properties": {
+    "name": "Jašiūnai",
+    "type": "town",
+    "h3": "841f403ffffffff",
+    "osm": "node/296898289",
+    "population_osm": "642"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.46221,
+     54.64961
+    ]
+   },
+   "properties": {
+    "name": "Sasnava",
+    "type": "town",
+    "h3": "841f463ffffffff",
+    "osm": "node/298332589",
+    "population_osm": "546"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.57769,
+     55.40844
+    ]
+   },
+   "properties": {
+    "name": "Skaudvilė",
+    "type": "town",
+    "h3": "841f713ffffffff",
+    "osm": "node/299690501",
+    "population_osm": "1720"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.27377,
+     55.07807
+    ]
+   },
+   "properties": {
+    "name": "Veliuona",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/303719292",
+    "population_osm": "726"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.58299,
+     55.03973
+    ]
+   },
+   "properties": {
+    "name": "Vilkija",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/307434132",
+    "population_osm": "2131"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.26125,
+     55.07342
+    ]
+   },
+   "properties": {
+    "name": "Giedraičiai",
+    "type": "town",
+    "h3": "841f40bffffffff",
+    "osm": "node/307745519",
+    "population_osm": "684"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.75715,
+     55.757
+    ]
+   },
+   "properties": {
+    "name": "Šeduva",
+    "type": "town",
+    "h3": "841f449ffffffff",
+    "osm": "node/310059332",
+    "population_osm": "2895"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.84166,
+     54.35894
+    ]
+   },
+   "properties": {
+    "name": "Valkininkai",
+    "type": "town",
+    "h3": "841f407ffffffff",
+    "osm": "node/317360830",
+    "population_osm": "229"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.99299,
+     54.87864
+    ]
+   },
+   "properties": {
+    "name": "Sintautai",
+    "type": "town",
+    "h3": "841f461ffffffff",
+    "osm": "node/332081986",
+    "population_osm": "520"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.17047,
+     54.85109
+    ]
+   },
+   "properties": {
+    "name": "Griškabūdis",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/332082018",
+    "population_osm": "857"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.49664,
+     54.98311
+    ]
+   },
+   "properties": {
+    "name": "Lekėčiai",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/332085715",
+    "population_osm": "848"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.59948,
+     54.88304
+    ]
+   },
+   "properties": {
+    "name": "Ežerėlis",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/338749216",
+    "population_osm": "1820"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.66047,
+     54.92645
+    ]
+   },
+   "properties": {
+    "name": "Zapyškis",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/338749953",
+    "population_osm": "264"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.87979,
+     56.32535
+    ]
+   },
+   "properties": {
+    "name": "Naujoji Akmenė",
+    "type": "town",
+    "h3": "841f621ffffffff",
+    "osm": "node/348527548",
+    "population_osm": "7985"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.30444,
+     56.26297
+    ]
+   },
+   "properties": {
+    "name": "Tirkšliai",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/348535779",
+    "population_osm": "1507"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.51512,
+     54.80132
+    ]
+   },
+   "properties": {
+    "name": "Bezdonys",
+    "type": "town",
+    "h3": "841f41dffffffff",
+    "osm": "node/356751586",
+    "population_osm": "743"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.08287,
+     55.50739
+    ]
+   },
+   "properties": {
+    "name": "Lyduvėnai",
+    "type": "town",
+    "h3": "841f44dffffffff",
+    "osm": "node/365168915",
+    "population_osm": "99"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.84518,
+     55.97771
+    ]
+   },
+   "properties": {
+    "name": "Pakruojis",
+    "type": "town",
+    "h3": "841f449ffffffff",
+    "osm": "node/366632451",
+    "population_osm": "5139"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.0543,
+     54.723
+    ]
+   },
+   "properties": {
+    "name": "Pakuonis",
+    "type": "town",
+    "h3": "841f40dffffffff",
+    "osm": "node/409772039",
+    "population_osm": "608"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.7546,
+     56.24605
+    ]
+   },
+   "properties": {
+    "name": "Akmenė",
+    "type": "town",
+    "h3": "841f621ffffffff",
+    "osm": "node/410058562",
+    "population_osm": "2593"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.8633,
+     54.77408
+    ]
+   },
+   "properties": {
+    "name": "Kudirkos Naumiestis",
+    "type": "town",
+    "h3": "841f461ffffffff",
+    "osm": "node/410606103",
+    "population_osm": "1732"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.12116,
+     55.29441
+    ]
+   },
+   "properties": {
+    "name": "Balninkai",
+    "type": "town",
+    "h3": "841f455ffffffff",
+    "osm": "node/418339772",
+    "population_osm": "319"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.86339,
+     55.30673
+    ]
+   },
+   "properties": {
+    "name": "Vidiškiai",
+    "type": "town",
+    "h3": "841f455ffffffff",
+    "osm": "node/418350421",
+    "population_osm": "427"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.58675,
+     55.15734
+    ]
+   },
+   "properties": {
+    "name": "Adutiškis",
+    "type": "town",
+    "h3": "841f419ffffffff",
+    "osm": "node/418391017",
+    "population_osm": "689"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.34847,
+     56.31105
+    ]
+   },
+   "properties": {
+    "name": "Mažeikiai",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/420579738",
+    "population_osm": "37020"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.96996,
+     55.17927
+    ]
+   },
+   "properties": {
+    "name": "Šešuoliai",
+    "type": "town",
+    "h3": "841f455ffffffff",
+    "osm": "node/421338869",
+    "population_osm": "138"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.00048,
+     54.97371
+    ]
+   },
+   "properties": {
+    "name": "Lapės",
+    "type": "town",
+    "h3": "841f40dffffffff",
+    "osm": "node/427552043",
+    "population_osm": "1218"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.11984,
+     54.45376
+    ]
+   },
+   "properties": {
+    "name": "Baltoji Vokė",
+    "type": "town",
+    "h3": "841f403ffffffff",
+    "osm": "node/427552228",
+    "population_osm": "1101"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.06148,
+     55.4141
+    ]
+   },
+   "properties": {
+    "name": "Kurkliai",
+    "type": "town",
+    "h3": "841f455ffffffff",
+    "osm": "node/429331314",
+    "population_osm": "374"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.04506,
+     55.5989
+    ]
+   },
+   "properties": {
+    "name": "Andrioniškis",
+    "type": "town",
+    "h3": "841f45dffffffff",
+    "osm": "node/429566462",
+    "population_osm": "229"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.99008,
+     55.68934
+    ]
+   },
+   "properties": {
+    "name": "Viešintos",
+    "type": "town",
+    "h3": "841f45dffffffff",
+    "osm": "node/429566466",
+    "population_osm": "281"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.41516,
+     55.08266
+    ]
+   },
+   "properties": {
+    "name": "Seredžius",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/430706048",
+    "population_osm": "590"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.12382,
+     55.10011
+    ]
+   },
+   "properties": {
+    "name": "Raudonė",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/430709000",
+    "population_osm": "510"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.81277,
+     55.35018
+    ]
+   },
+   "properties": {
+    "name": "Saldutiškis",
+    "type": "town",
+    "h3": "841f451ffffffff",
+    "osm": "node/431619396",
+    "population_osm": "343"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.9758,
+     55.0768
+    ]
+   },
+   "properties": {
+    "name": "Gelgaudiškis",
+    "type": "town",
+    "h3": "841f469ffffffff",
+    "osm": "node/436948807",
+    "population_osm": "1761"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.29303,
+     55.35124
+    ]
+   },
+   "properties": {
+    "name": "Alanta",
+    "type": "town",
+    "h3": "841f455ffffffff",
+    "osm": "node/436965091",
+    "population_osm": "348"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.67385,
+     55.39345
+    ]
+   },
+   "properties": {
+    "name": "Kuktiškės",
+    "type": "town",
+    "h3": "841f451ffffffff",
+    "osm": "node/436965101",
+    "population_osm": "435"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.81502,
+     55.44211
+    ]
+   },
+   "properties": {
+    "name": "Tauragnai",
+    "type": "town",
+    "h3": "841f451ffffffff",
+    "osm": "node/437564609",
+    "population_osm": "473"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.83045,
+     55.58828
+    ]
+   },
+   "properties": {
+    "name": "Daugailiai",
+    "type": "town",
+    "h3": "841f451ffffffff",
+    "osm": "node/437564634",
+    "population_osm": "325"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.87104,
+     55.58654
+    ]
+   },
+   "properties": {
+    "name": "Troškūnai",
+    "type": "town",
+    "h3": "841f45dffffffff",
+    "osm": "node/441128779",
+    "population_osm": "451"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.23611,
+     55.62039
+    ]
+   },
+   "properties": {
+    "name": "Laukuva",
+    "type": "town",
+    "h3": "841f711ffffffff",
+    "osm": "node/441917992",
+    "population_osm": "832"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.71854,
+     54.93279
+    ]
+   },
+   "properties": {
+    "name": "Kačerginė",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/442005236",
+    "population_osm": "772"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.24908,
+     55.98461
+    ]
+   },
+   "properties": {
+    "name": "Telšiai",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/442012721",
+    "population_osm": "25540"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.32177,
+     55.51996
+    ]
+   },
+   "properties": {
+    "name": "Dūkštas",
+    "type": "town",
+    "h3": "841f453ffffffff",
+    "osm": "node/442534913",
+    "population_osm": "888"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.1334,
+     55.57998
+    ]
+   },
+   "properties": {
+    "name": "Salakas",
+    "type": "town",
+    "h3": "841f45bffffffff",
+    "osm": "node/442535253",
+    "population_osm": "519"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.62591,
+     54.19405
+    ]
+   },
+   "properties": {
+    "name": "Dieveniškės",
+    "type": "town",
+    "h3": "841f439ffffffff",
+    "osm": "node/443310907",
+    "population_osm": "720",
+    "name_en": "Dieveniskes"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.22571,
+     55.18142
+    ]
+   },
+   "properties": {
+    "name": "Žeimiai",
+    "type": "town",
+    "h3": "841f447ffffffff",
+    "osm": "node/444340619",
+    "population_osm": "860"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.83569,
+     55.24569
+    ]
+   },
+   "properties": {
+    "name": "Josvainiai",
+    "type": "town",
+    "h3": "841f447ffffffff",
+    "osm": "node/444351793",
+    "population_osm": "1057"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.79629,
+     55.94062
+    ]
+   },
+   "properties": {
+    "name": "Obeliai",
+    "type": "town",
+    "h3": "841f459ffffffff",
+    "osm": "node/444358095",
+    "population_osm": "1074"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.74676,
+     55.98001
+    ]
+   },
+   "properties": {
+    "name": "Vabalninkas",
+    "type": "town",
+    "h3": "841f637ffffffff",
+    "osm": "node/444364850",
+    "population_osm": "1057"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.36688,
+     55.36208
+    ]
+   },
+   "properties": {
+    "name": "Betygala",
+    "type": "town",
+    "h3": "841f445ffffffff",
+    "osm": "node/444372788",
+    "population_osm": "488"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.3336,
+     55.49243
+    ]
+   },
+   "properties": {
+    "name": "Žaiginys",
+    "type": "town",
+    "h3": "841f445ffffffff",
+    "osm": "node/444372789",
+    "population_osm": "335"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.33754,
+     55.93583
+    ]
+   },
+   "properties": {
+    "name": "Pumpėnai",
+    "type": "town",
+    "h3": "841f44bffffffff",
+    "osm": "node/444388286",
+    "population_osm": "855"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.85978,
+     54.09204
+    ]
+   },
+   "properties": {
+    "name": "Leipalingis",
+    "type": "town",
+    "h3": "841f421ffffffff",
+    "osm": "node/444690506",
+    "population_osm": "1552"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.03587,
+     54.65018
+    ]
+   },
+   "properties": {
+    "name": "Vilkaviškis",
+    "type": "town",
+    "h3": "841f461ffffffff",
+    "osm": "node/445338311",
+    "population_osm": "11547"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.77403,
+     55.42945
+    ]
+   },
+   "properties": {
+    "name": "Nemakščiai",
+    "type": "town",
+    "h3": "841f713ffffffff",
+    "osm": "node/447032005",
+    "population_osm": "748"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.4512,
+     55.56247
+    ]
+   },
+   "properties": {
+    "name": "Kaltinėnai",
+    "type": "town",
+    "h3": "841f713ffffffff",
+    "osm": "node/447032006",
+    "population_osm": "728"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.64519,
+     54.94124
+    ]
+   },
+   "properties": {
+    "name": "Kulautuva",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/448444333",
+    "population_osm": "1425"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.86799,
+     55.3663
+    ]
+   },
+   "properties": {
+    "name": "Vainutas",
+    "type": "town",
+    "h3": "841f717ffffffff",
+    "osm": "node/448593632",
+    "population_osm": "746"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.70537,
+     55.35851
+    ]
+   },
+   "properties": {
+    "name": "Žemaičių Naumiestis",
+    "type": "town",
+    "h3": "841f715ffffffff",
+    "osm": "node/448593638",
+    "population_osm": "1373"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.02805,
+     55.45037
+    ]
+   },
+   "properties": {
+    "name": "Pajūris",
+    "type": "town",
+    "h3": "841f711ffffffff",
+    "osm": "node/449060948",
+    "population_osm": "784"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.12836,
+     55.1187
+    ]
+   },
+   "properties": {
+    "name": "Vilkyškiai",
+    "type": "town",
+    "h3": "841f717ffffffff",
+    "osm": "node/451869149",
+    "population_osm": "666"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.62351,
+     55.56553
+    ]
+   },
+   "properties": {
+    "name": "Raguva",
+    "type": "town",
+    "h3": "841f443ffffffff",
+    "osm": "node/454487136",
+    "population_osm": "533"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.46237,
+     55.69171
+    ]
+   },
+   "properties": {
+    "name": "Turmantas",
+    "type": "town",
+    "h3": "841f45bffffffff",
+    "osm": "node/456159780",
+    "population_osm": "286"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.79232,
+     56.15126
+    ]
+   },
+   "properties": {
+    "name": "Papilė",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/457010135",
+    "population_osm": "1007"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.68876,
+     56.18981
+    ]
+   },
+   "properties": {
+    "name": "Venta",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/457010136",
+    "population_osm": "2392"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.43921,
+     55.52225
+    ]
+   },
+   "properties": {
+    "name": "Rimšė",
+    "type": "town",
+    "h3": "841f453ffffffff",
+    "osm": "node/458349949",
+    "population_osm": "208"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.47839,
+     55.71899
+    ]
+   },
+   "properties": {
+    "name": "Vėžaičiai",
+    "type": "town",
+    "h3": "841f71dffffffff",
+    "osm": "node/469086404",
+    "population_osm": "1646"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.84552,
+     55.74868
+    ]
+   },
+   "properties": {
+    "name": "Dusetos",
+    "type": "town",
+    "h3": "841f459ffffffff",
+    "osm": "node/469109237",
+    "population_osm": "717"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.57426,
+     55.15065
+    ]
+   },
+   "properties": {
+    "name": "Vepriai",
+    "type": "town",
+    "h3": "841f409ffffffff",
+    "osm": "node/473074984",
+    "population_osm": "549"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.55959,
+     56.38195
+    ]
+   },
+   "properties": {
+    "name": "Laižuva",
+    "type": "town",
+    "h3": "841f62dffffffff",
+    "osm": "node/473092300",
+    "population_osm": "485"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.43701,
+     55.59966
+    ]
+   },
+   "properties": {
+    "name": "Visaginas",
+    "type": "town",
+    "h3": "841f45bffffffff",
+    "osm": "node/473652955",
+    "population_osm": "22361"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.3975,
+     55.36073
+    ]
+   },
+   "properties": {
+    "name": "Pagiriai",
+    "type": "town",
+    "h3": "841f443ffffffff",
+    "osm": "node/474650554",
+    "population_osm": "358"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.75117,
+     54.64254
+    ]
+   },
+   "properties": {
+    "name": "Kybartai",
+    "type": "town",
+    "h3": "841f461ffffffff",
+    "osm": "node/484212963",
+    "population_osm": "5631"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.97604,
+     55.83889
+    ]
+   },
+   "properties": {
+    "name": "Kupiškis",
+    "type": "town",
+    "h3": "841f637ffffffff",
+    "osm": "node/484230431",
+    "population_osm": "7206"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.09745,
+     55.54261
+    ]
+   },
+   "properties": {
+    "name": "Krekenava",
+    "type": "town",
+    "h3": "841f441ffffffff",
+    "osm": "node/493609554",
+    "population_osm": "1636"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.66915,
+     55.23852
+    ]
+   },
+   "properties": {
+    "name": "Deltuva",
+    "type": "town",
+    "h3": "841f409ffffffff",
+    "osm": "node/500244619",
+    "population_osm": "513"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.0933,
+     56.16722
+    ]
+   },
+   "properties": {
+    "name": "Seda",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/501570740",
+    "population_osm": "1138"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.8238,
+     54.89538
+    ]
+   },
+   "properties": {
+    "name": "Akademija",
+    "type": "town",
+    "h3": "841f40dffffffff",
+    "osm": "node/504268995",
+    "population_osm": "2807"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.59412,
+     54.75822
+    ]
+   },
+   "properties": {
+    "name": "Jūrė",
+    "type": "town",
+    "h3": "841f463ffffffff",
+    "osm": "node/505062445",
+    "population_osm": "401"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.416,
+     56.10057
+    ]
+   },
+   "properties": {
+    "name": "Čedasai",
+    "type": "town",
+    "h3": "841f633ffffffff",
+    "osm": "node/509235998",
+    "population_osm": "196"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.6221,
+     55.51649
+    ]
+   },
+   "properties": {
+    "name": "Švėkšna",
+    "type": "town",
+    "h3": "841f715ffffffff",
+    "osm": "node/512534124",
+    "population_osm": "1649"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.68114,
+     55.58443
+    ]
+   },
+   "properties": {
+    "name": "Sudeikiai",
+    "type": "town",
+    "h3": "841f451ffffffff",
+    "osm": "node/599788543",
+    "population_osm": "349"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.32519,
+     55.58114
+    ]
+   },
+   "properties": {
+    "name": "Debeikiai",
+    "type": "town",
+    "h3": "841f45dffffffff",
+    "osm": "node/600831970",
+    "population_osm": "404"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.20134,
+     55.89401
+    ]
+   },
+   "properties": {
+    "name": "Skapiškis",
+    "type": "town",
+    "h3": "841f637ffffffff",
+    "osm": "node/613348822",
+    "population_osm": "403"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.81238,
+     55.66644
+    ]
+   },
+   "properties": {
+    "name": "Surdegis",
+    "type": "town",
+    "h3": "841f45dffffffff",
+    "osm": "node/616685744",
+    "population_osm": "158"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.77932,
+     55.73363
+    ]
+   },
+   "properties": {
+    "name": "Subačius",
+    "type": "town",
+    "h3": "841f45dffffffff",
+    "osm": "node/616685868",
+    "population_osm": "149"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.17178,
+     54.94969
+    ]
+   },
+   "properties": {
+    "name": "Lukšiai",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/649153508",
+    "population_osm": "1485"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.13759,
+     55.98288
+    ]
+   },
+   "properties": {
+    "name": "Kužiai",
+    "type": "town",
+    "h3": "841f627ffffffff",
+    "osm": "node/677310490",
+    "population_osm": "1168"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.47498,
+     56.07008
+    ]
+   },
+   "properties": {
+    "name": "Meškuičiai",
+    "type": "town",
+    "h3": "841f623ffffffff",
+    "osm": "node/677320121",
+    "population_osm": "1056"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.36377,
+     55.68368
+    ]
+   },
+   "properties": {
+    "name": "Svėdasai",
+    "type": "town",
+    "h3": "841f45dffffffff",
+    "osm": "node/687061903",
+    "population_osm": "884"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.03421,
+     55.44828
+    ]
+   },
+   "properties": {
+    "name": "Surviliškis",
+    "type": "town",
+    "h3": "841f441ffffffff",
+    "osm": "node/692907255",
+    "population_osm": "351"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.14146,
+     55.79546
+    ]
+   },
+   "properties": {
+    "name": "Bazilionai",
+    "type": "town",
+    "h3": "841f44dffffffff",
+    "osm": "node/712628343",
+    "population_osm": "390"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.92708,
+     55.72294
+    ]
+   },
+   "properties": {
+    "name": "Rietavas",
+    "type": "town",
+    "h3": "841f711ffffffff",
+    "osm": "node/720995302",
+    "population_osm": "3251"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.71989,
+     55.69708
+    ]
+   },
+   "properties": {
+    "name": "Endriejavas",
+    "type": "town",
+    "h3": "841f711ffffffff",
+    "osm": "node/721036409",
+    "population_osm": "640"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.25492,
+     56.10079
+    ]
+   },
+   "properties": {
+    "name": "Gruzdžiai",
+    "type": "town",
+    "h3": "841f627ffffffff",
+    "osm": "node/727579564",
+    "population_osm": "1467"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.35931,
+     55.67783
+    ]
+   },
+   "properties": {
+    "name": "Dovilai",
+    "type": "town",
+    "h3": "841f71dffffffff",
+    "osm": "node/732448397",
+    "population_osm": "1246"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.59683,
+     55.59721
+    ]
+   },
+   "properties": {
+    "name": "Veiviržėnai",
+    "type": "town",
+    "h3": "841f71dffffffff",
+    "osm": "node/734518533",
+    "population_osm": "840"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.47388,
+     55.92036
+    ]
+   },
+   "properties": {
+    "name": "Kartena",
+    "type": "town",
+    "h3": "841f757ffffffff",
+    "osm": "node/751707555",
+    "population_osm": "931"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.56863,
+     56.05948
+    ]
+   },
+   "properties": {
+    "name": "Salantai",
+    "type": "town",
+    "h3": "841f757ffffffff",
+    "osm": "node/751723413",
+    "population_osm": "1615"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.873,
+     56.16084
+    ]
+   },
+   "properties": {
+    "name": "Barstyčiai",
+    "type": "town",
+    "h3": "841f753ffffffff",
+    "osm": "node/751829269",
+    "population_osm": "528"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.76124,
+     55.3898
+    ]
+   },
+   "properties": {
+    "name": "Taujėnai",
+    "type": "town",
+    "h3": "841f443ffffffff",
+    "osm": "node/760594564",
+    "population_osm": "365"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.75027,
+     55.51227
+    ]
+   },
+   "properties": {
+    "name": "Traupis",
+    "type": "town",
+    "h3": "841f443ffffffff",
+    "osm": "node/760594582",
+    "population_osm": "179"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.02855,
+     54.79412
+    ]
+   },
+   "properties": {
+    "name": "Žvirgždaičiai",
+    "type": "town",
+    "h3": "841f461ffffffff",
+    "osm": "node/763280554",
+    "population_osm": "242"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.51472,
+     55.35118
+    ]
+   },
+   "properties": {
+    "name": "Batakiai",
+    "type": "town",
+    "h3": "841f713ffffffff",
+    "osm": "node/766719259",
+    "population_osm": "246"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.23317,
+     55.36587
+    ]
+   },
+   "properties": {
+    "name": "Pagramantis",
+    "type": "town",
+    "h3": "841f717ffffffff",
+    "osm": "node/766897990",
+    "population_osm": "434"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.7721,
+     56.39629
+    ]
+   },
+   "properties": {
+    "name": "Nemunėlio Radviliškis",
+    "type": "town",
+    "h3": "841f631ffffffff",
+    "osm": "node/769224973",
+    "population_osm": "566"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.52451,
+     56.08239
+    ]
+   },
+   "properties": {
+    "name": "Krinčinas",
+    "type": "town",
+    "h3": "841f635ffffffff",
+    "osm": "node/769241609",
+    "population_osm": "461"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.01322,
+     55.80317
+    ]
+   },
+   "properties": {
+    "name": "Smilgiai",
+    "type": "town",
+    "h3": "841f449ffffffff",
+    "osm": "node/769290687",
+    "population_osm": "544"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.88147,
+     55.89333
+    ]
+   },
+   "properties": {
+    "name": "Rozalimas",
+    "type": "town",
+    "h3": "841f449ffffffff",
+    "osm": "node/769297758",
+    "population_osm": "746"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.97368,
+     56.08628
+    ]
+   },
+   "properties": {
+    "name": "Linkuva",
+    "type": "town",
+    "h3": "841f635ffffffff",
+    "osm": "node/769311064",
+    "population_osm": "1550"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.21152,
+     56.16959
+    ]
+   },
+   "properties": {
+    "name": "Vaškai",
+    "type": "town",
+    "h3": "841f635ffffffff",
+    "osm": "node/770159792",
+    "population_osm": "568"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.43718,
+     55.25869
+    ]
+   },
+   "properties": {
+    "name": "Mielagėnai",
+    "type": "town",
+    "h3": "841f453ffffffff",
+    "osm": "node/771505218",
+    "population_osm": "236"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.68829,
+     55.60289
+    ]
+   },
+   "properties": {
+    "name": "Kražiai",
+    "type": "town",
+    "h3": "841f713ffffffff",
+    "osm": "node/773684669",
+    "population_osm": "603"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.10702,
+     56.41772
+    ]
+   },
+   "properties": {
+    "name": "Pikeliai",
+    "type": "town",
+    "h3": "841f62dffffffff",
+    "osm": "node/774439847",
+    "population_osm": "378"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.59986,
+     55.31199
+    ]
+   },
+   "properties": {
+    "name": "Tverečius",
+    "type": "town",
+    "h3": "841f453ffffffff",
+    "osm": "node/775675567",
+    "population_osm": "231"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.20203,
+     55.31137
+    ]
+   },
+   "properties": {
+    "name": "Girkalnis",
+    "type": "town",
+    "h3": "841f445ffffffff",
+    "osm": "node/779327116",
+    "population_osm": "877"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.86763,
+     55.66012
+    ]
+   },
+   "properties": {
+    "name": "Antalieptė",
+    "type": "town",
+    "h3": "841f451ffffffff",
+    "osm": "node/793259786",
+    "population_osm": "278"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.1428,
+     55.73832
+    ]
+   },
+   "properties": {
+    "name": "Šimonys",
+    "type": "town",
+    "h3": "841f45dffffffff",
+    "osm": "node/794149127",
+    "population_osm": "441"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.50726,
+     54.45538
+    ]
+   },
+   "properties": {
+    "name": "Turgeliai",
+    "type": "town",
+    "h3": "841f403ffffffff",
+    "osm": "node/801705025",
+    "population_osm": "588"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.39276,
+     55.47427
+    ]
+   },
+   "properties": {
+    "name": "Leliūnai",
+    "type": "town",
+    "h3": "841f451ffffffff",
+    "osm": "node/802902094",
+    "population_osm": "412"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.97593,
+     55.30626
+    ]
+   },
+   "properties": {
+    "name": "Žemaitkiemis",
+    "type": "town",
+    "h3": "841f455ffffffff",
+    "osm": "node/803264795",
+    "population_osm": "261"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.22736,
+     54.41439
+    ]
+   },
+   "properties": {
+    "name": "Kalvarija",
+    "type": "town",
+    "h3": "841f467ffffffff",
+    "osm": "node/810457439",
+    "population_osm": "4457"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.01289,
+     56.11032
+    ]
+   },
+   "properties": {
+    "name": "Žemaičių Kalvarija",
+    "type": "town",
+    "h3": "841f719ffffffff",
+    "osm": "node/812892449",
+    "population_osm": "696"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.305,
+     55.51009
+    ]
+   },
+   "properties": {
+    "name": "Ramygala",
+    "type": "town",
+    "h3": "841f443ffffffff",
+    "osm": "node/816436554",
+    "population_osm": "1581"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.71207,
+     54.45508
+    ]
+   },
+   "properties": {
+    "name": "Vištytis",
+    "type": "town",
+    "h3": "841f467ffffffff",
+    "osm": "node/821091354",
+    "population_osm": "436"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.36972,
+     55.81454
+    ]
+   },
+   "properties": {
+    "name": "Salos",
+    "type": "town",
+    "h3": "841f459ffffffff",
+    "osm": "node/822158416",
+    "population_osm": "152"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.39187,
+     55.90612
+    ]
+   },
+   "properties": {
+    "name": "Panemunėlis",
+    "type": "town",
+    "h3": "841f459ffffffff",
+    "osm": "node/822158725",
+    "population_osm": "562"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.27755,
+     56.15741
+    ]
+   },
+   "properties": {
+    "name": "Suvainiškis",
+    "type": "town",
+    "h3": "841f633ffffffff",
+    "osm": "node/822167498",
+    "population_osm": "175"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.28871,
+     56.06294
+    ]
+   },
+   "properties": {
+    "name": "Panemunis",
+    "type": "town",
+    "h3": "841f633ffffffff",
+    "osm": "node/822169470",
+    "population_osm": "231"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.22652,
+     56.02275
+    ]
+   },
+   "properties": {
+    "name": "Pandėlys",
+    "type": "town",
+    "h3": "841f637ffffffff",
+    "osm": "node/822171870",
+    "population_osm": "809"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.82414,
+     54.62592
+    ]
+   },
+   "properties": {
+    "name": "Virbalis",
+    "type": "town",
+    "h3": "841f461ffffffff",
+    "osm": "node/823301379",
+    "population_osm": "1095"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.02718,
+     54.50309
+    ]
+   },
+   "properties": {
+    "name": "Bartninkai",
+    "type": "town",
+    "h3": "841f467ffffffff",
+    "osm": "node/823452210",
+    "population_osm": "390"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.92219,
+     54.46739
+    ]
+   },
+   "properties": {
+    "name": "Gražiškiai",
+    "type": "town",
+    "h3": "841f467ffffffff",
+    "osm": "node/823547061",
+    "population_osm": "349"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.09836,
+     55.21954
+    ]
+   },
+   "properties": {
+    "name": "Želva",
+    "type": "town",
+    "h3": "841f455ffffffff",
+    "osm": "node/850791713",
+    "population_osm": "457"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.67591,
+     55.77375
+    ]
+   },
+   "properties": {
+    "name": "Jūžintai",
+    "type": "town",
+    "h3": "841f459ffffffff",
+    "osm": "node/853085823",
+    "population_osm": "412"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.5039,
+     55.8202
+    ]
+   },
+   "properties": {
+    "name": "Kamajai",
+    "type": "town",
+    "h3": "841f459ffffffff",
+    "osm": "node/853170249",
+    "population_osm": "577"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.52595,
+     55.74414
+    ]
+   },
+   "properties": {
+    "name": "Duokiškis",
+    "type": "town",
+    "h3": "841f459ffffffff",
+    "osm": "node/853170353",
+    "population_osm": "180"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.72319,
+     55.63894
+    ]
+   },
+   "properties": {
+    "name": "Baisogala",
+    "type": "town",
+    "h3": "841f441ffffffff",
+    "osm": "node/863077307",
+    "population_osm": "2034"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.62704,
+     55.55464
+    ]
+   },
+   "properties": {
+    "name": "Grinkiškis",
+    "type": "town",
+    "h3": "841f441ffffffff",
+    "osm": "node/863090905",
+    "population_osm": "678"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.86836,
+     55.57244
+    ]
+   },
+   "properties": {
+    "name": "Pociūnėliai",
+    "type": "town",
+    "h3": "841f441ffffffff",
+    "osm": "node/863154136",
+    "population_osm": "475"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.42496,
+     55.92262
+    ]
+   },
+   "properties": {
+    "name": "Kairiai",
+    "type": "town",
+    "h3": "841f449ffffffff",
+    "osm": "node/864441931",
+    "population_osm": "1822"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.37664,
+     55.05287
+    ]
+   },
+   "properties": {
+    "name": "Rukla",
+    "type": "town",
+    "h3": "841f409ffffffff",
+    "osm": "node/874073258",
+    "population_osm": "2098"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.14785,
+     55.73308
+    ]
+   },
+   "properties": {
+    "name": "Tverai",
+    "type": "town",
+    "h3": "841f711ffffffff",
+    "osm": "node/888395698",
+    "population_osm": "558"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.2735,
+     55.41813
+    ]
+   },
+   "properties": {
+    "name": "Skiemonys",
+    "type": "town",
+    "h3": "841f455ffffffff",
+    "osm": "node/889242953",
+    "population_osm": "38"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.7062,
+     55.26257
+    ]
+   },
+   "properties": {
+    "name": "Eržvilkas",
+    "type": "town",
+    "h3": "841f469ffffffff",
+    "osm": "node/889244642",
+    "population_osm": "429"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.05003,
+     55.82932
+    ]
+   },
+   "properties": {
+    "name": "Kurtuvėnai",
+    "type": "town",
+    "h3": "841f44dffffffff",
+    "osm": "node/896175278",
+    "population_osm": "256"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.9115,
+     55.08715
+    ]
+   },
+   "properties": {
+    "name": "Panemunė",
+    "type": "town",
+    "h3": "841f717ffffffff",
+    "osm": "node/899411831",
+    "population_osm": "217"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.88291,
+     55.81188
+    ]
+   },
+   "properties": {
+    "name": "Šaukėnai",
+    "type": "town",
+    "h3": "841f71bffffffff",
+    "osm": "node/902415509",
+    "population_osm": "596"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.86347,
+     55.47834
+    ]
+   },
+   "properties": {
+    "name": "Žalpiai",
+    "type": "town",
+    "h3": "841f713ffffffff",
+    "osm": "node/902437605",
+    "population_osm": "106"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.94965,
+     55.55887
+    ]
+   },
+   "properties": {
+    "name": "Lioliai",
+    "type": "town",
+    "h3": "841f44dffffffff",
+    "osm": "node/902437699",
+    "population_osm": "485"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.52484,
+     55.89323
+    ]
+   },
+   "properties": {
+    "name": "Luokė",
+    "type": "town",
+    "h3": "841f71bffffffff",
+    "osm": "node/903290622",
+    "population_osm": "629"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.18965,
+     55.83549
+    ]
+   },
+   "properties": {
+    "name": "Kretingalė",
+    "type": "town",
+    "h3": "841f71dffffffff",
+    "osm": "node/906716494",
+    "population_osm": "936"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.2818,
+     55.79048
+    ]
+   },
+   "properties": {
+    "name": "Plikiai",
+    "type": "town",
+    "h3": "841f71dffffffff",
+    "osm": "node/906775000",
+    "population_osm": "607"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.92084,
+     55.25446
+    ]
+   },
+   "properties": {
+    "name": "Vadžgirys",
+    "type": "town",
+    "h3": "841f469ffffffff",
+    "osm": "node/918911263",
+    "population_osm": "440"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.09502,
+     55.32814
+    ]
+   },
+   "properties": {
+    "name": "Kalnujai",
+    "type": "town",
+    "h3": "841f445ffffffff",
+    "osm": "node/918926283",
+    "population_osm": "402"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.9967,
+     55.23058
+    ]
+   },
+   "properties": {
+    "name": "Šimkaičiai",
+    "type": "town",
+    "h3": "841f469ffffffff",
+    "osm": "node/918931399",
+    "population_osm": "204"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.0886,
+     55.18001
+    ]
+   },
+   "properties": {
+    "name": "Stakiai",
+    "type": "town",
+    "h3": "841f469ffffffff",
+    "osm": "node/918958688",
+    "population_osm": "170"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.44343,
+     55.44814
+    ]
+   },
+   "properties": {
+    "name": "Upyna",
+    "type": "town",
+    "h3": "841f713ffffffff",
+    "osm": "node/921218354",
+    "population_osm": "375"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.89554,
+     55.40354
+    ]
+   },
+   "properties": {
+    "name": "Viduklė",
+    "type": "town",
+    "h3": "841f713ffffffff",
+    "osm": "node/929226577",
+    "population_osm": "1678"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.92938,
+     55.69675
+    ]
+   },
+   "properties": {
+    "name": "Sidabravas",
+    "type": "town",
+    "h3": "841f441ffffffff",
+    "osm": "node/956228723",
+    "population_osm": "532"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.15232,
+     55.6869
+    ]
+   },
+   "properties": {
+    "name": "Naujamiestis",
+    "type": "town",
+    "h3": "841f44bffffffff",
+    "osm": "node/956228867",
+    "population_osm": "725"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.52083,
+     55.15728
+    ]
+   },
+   "properties": {
+    "name": "Čekiškė",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/973881842",
+    "population_osm": "682"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.41527,
+     55.5793
+    ]
+   },
+   "properties": {
+    "name": "Šaukotas",
+    "type": "town",
+    "h3": "841f44dffffffff",
+    "osm": "node/981428128",
+    "population_osm": "445"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.40072,
+     55.67721
+    ]
+   },
+   "properties": {
+    "name": "Šiaulėnai",
+    "type": "town",
+    "h3": "841f44dffffffff",
+    "osm": "node/981428177",
+    "population_osm": "751"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.59777,
+     55.58165
+    ]
+   },
+   "properties": {
+    "name": "Pašušvys",
+    "type": "town",
+    "h3": "841f441ffffffff",
+    "osm": "node/981428225",
+    "population_osm": "331"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.80417,
+     55.58474
+    ]
+   },
+   "properties": {
+    "name": "Judrėnai",
+    "type": "town",
+    "h3": "841f711ffffffff",
+    "osm": "node/987431318",
+    "population_osm": "468"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.82055,
+     56.2991
+    ]
+   },
+   "properties": {
+    "name": "Kriukai",
+    "type": "town",
+    "h3": "841f623ffffffff",
+    "osm": "node/1014291206",
+    "population_osm": "533"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.81787,
+     55.64371
+    ]
+   },
+   "properties": {
+    "name": "Palonai",
+    "type": "town",
+    "h3": "841f441ffffffff",
+    "osm": "node/1014462743",
+    "population_osm": "345"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.65613,
+     56.00597
+    ]
+   },
+   "properties": {
+    "name": "Lygumai",
+    "type": "town",
+    "h3": "841f449ffffffff",
+    "osm": "node/1020712950",
+    "population_osm": "601"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.84939,
+     56.27939
+    ]
+   },
+   "properties": {
+    "name": "Ylakiai",
+    "type": "town",
+    "h3": "841f753ffffffff",
+    "osm": "node/1029257011",
+    "population_osm": "950"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.17034,
+     56.02266
+    ]
+   },
+   "properties": {
+    "name": "Joniškėlis",
+    "type": "town",
+    "h3": "841f635ffffffff",
+    "osm": "node/1033964861",
+    "population_osm": "1201"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.23904,
+     55.93282
+    ]
+   },
+   "properties": {
+    "name": "Pušalotas",
+    "type": "town",
+    "h3": "841f44bffffffff",
+    "osm": "node/1037622772",
+    "population_osm": "692"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.45171,
+     55.91361
+    ]
+   },
+   "properties": {
+    "name": "Krikliniai",
+    "type": "town",
+    "h3": "841f44bffffffff",
+    "osm": "node/1051594210",
+    "population_osm": "228"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.51666,
+     55.97758
+    ]
+   },
+   "properties": {
+    "name": "Daujėnai",
+    "type": "town",
+    "h3": "841f635ffffffff",
+    "osm": "node/1051595656",
+    "population_osm": "423"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.8165,
+     56.15904
+    ]
+   },
+   "properties": {
+    "name": "Pašvitinys",
+    "type": "town",
+    "h3": "841f623ffffffff",
+    "osm": "node/1057842564",
+    "population_osm": "350"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.35639,
+     54.48164
+    ]
+   },
+   "properties": {
+    "name": "Liudvinavas",
+    "type": "town",
+    "h3": "841f463ffffffff",
+    "osm": "node/1066077507",
+    "population_osm": "966"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.37073,
+     55.7429
+    ]
+   },
+   "properties": {
+    "name": "Varniai",
+    "type": "town",
+    "h3": "841f71bffffffff",
+    "osm": "node/1067350202",
+    "population_osm": "1140"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.20415,
+     55.83919
+    ]
+   },
+   "properties": {
+    "name": "Žarėnai",
+    "type": "town",
+    "h3": "841f71bffffffff",
+    "osm": "node/1067350383",
+    "population_osm": "499"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.99984,
+     55.55762
+    ]
+   },
+   "properties": {
+    "name": "Kvėdarna",
+    "type": "town",
+    "h3": "841f711ffffffff",
+    "osm": "node/1067350929",
+    "population_osm": "1597"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.3855,
+     55.81527
+    ]
+   },
+   "properties": {
+    "name": "Janapolė",
+    "type": "town",
+    "h3": "841f71bffffffff",
+    "osm": "node/1067351003",
+    "population_osm": "341"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.25793,
+     55.89261
+    ]
+   },
+   "properties": {
+    "name": "Lauko Soda",
+    "type": "town",
+    "h3": "841f71bffffffff",
+    "osm": "node/1067351187",
+    "population_osm": "134"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.6539,
+     55.80597
+    ]
+   },
+   "properties": {
+    "name": "Kuliai",
+    "type": "town",
+    "h3": "841f719ffffffff",
+    "osm": "node/1067351564",
+    "population_osm": "625"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.32626,
+     54.6413
+    ]
+   },
+   "properties": {
+    "name": "Šunskai",
+    "type": "town",
+    "h3": "841f463ffffffff",
+    "osm": "node/1071178110",
+    "population_osm": "468"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.79271,
+     55.52599
+    ]
+   },
+   "properties": {
+    "name": "Gudžiūnai",
+    "type": "town",
+    "h3": "841f441ffffffff",
+    "osm": "node/1105577261",
+    "population_osm": "34"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.12364,
+     56.17811
+    ]
+   },
+   "properties": {
+    "name": "Šakyna",
+    "type": "town",
+    "h3": "841f627ffffffff",
+    "osm": "node/1119737199",
+    "population_osm": "382"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.01341,
+     56.2417
+    ]
+   },
+   "properties": {
+    "name": "Kruopiai",
+    "type": "town",
+    "h3": "841f621ffffffff",
+    "osm": "node/1130934525",
+    "population_osm": "508"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.66042,
+     55.40903
+    ]
+   },
+   "properties": {
+    "name": "Gardamas",
+    "type": "town",
+    "h3": "841f715ffffffff",
+    "osm": "node/1153785696",
+    "population_osm": "398"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.68814,
+     54.52603
+    ]
+   },
+   "properties": {
+    "name": "Gudeliai",
+    "type": "town",
+    "h3": "841f463ffffffff",
+    "osm": "node/1154579894",
+    "population_osm": "340"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.89086,
+     54.51491
+    ]
+   },
+   "properties": {
+    "name": "Balbieriškis",
+    "type": "town",
+    "h3": "841f405ffffffff",
+    "osm": "node/1154579904",
+    "population_osm": "966"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.28709,
+     56.10738
+    ]
+   },
+   "properties": {
+    "name": "Nevarėnai",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/1209327736",
+    "population_osm": "552"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.21422,
+     56.06532
+    ]
+   },
+   "properties": {
+    "name": "Gadūnavas",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/1209327755",
+    "population_osm": "98"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.44319,
+     54.8061
+    ]
+   },
+   "properties": {
+    "name": "Žiežmariai",
+    "type": "town",
+    "h3": "841f401ffffffff",
+    "osm": "node/1237277752",
+    "population_osm": "3607"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.02175,
+     55.40205
+    ]
+   },
+   "properties": {
+    "name": "Žvingiai",
+    "type": "town",
+    "h3": "841f717ffffffff",
+    "osm": "node/1260589461",
+    "population_osm": "195"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.99293,
+     55.08778
+    ]
+   },
+   "properties": {
+    "name": "Zibalai",
+    "type": "town",
+    "h3": "841f40bffffffff",
+    "osm": "node/1270571779",
+    "population_osm": "129"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.69223,
+     55.06669
+    ]
+   },
+   "properties": {
+    "name": "Gelvonai",
+    "type": "town",
+    "h3": "841f409ffffffff",
+    "osm": "node/1271387198",
+    "population_osm": "284"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.25233,
+     54.50216
+    ]
+   },
+   "properties": {
+    "name": "Butrimonys",
+    "type": "town",
+    "h3": "841f405ffffffff",
+    "osm": "node/1296337949",
+    "population_osm": "941"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.4293,
+     55.19726
+    ]
+   },
+   "properties": {
+    "name": "Panoteriai",
+    "type": "town",
+    "h3": "841f409ffffffff",
+    "osm": "node/1323182148",
+    "population_osm": "360"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.45019,
+     54.28907
+    ]
+   },
+   "properties": {
+    "name": "Rudamina",
+    "type": "town",
+    "h3": "841f429ffffffff",
+    "osm": "node/1367612803",
+    "population_osm": "256"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.64102,
+     54.24105
+    ]
+   },
+   "properties": {
+    "name": "Šventežeris",
+    "type": "town",
+    "h3": "841f429ffffffff",
+    "osm": "node/1367635704",
+    "population_osm": "295"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.56883,
+     55.66096
+    ]
+   },
+   "properties": {
+    "name": "Karklėnai",
+    "type": "town",
+    "h3": "841f71bffffffff",
+    "osm": "node/1406174727",
+    "population_osm": "285"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.52985,
+     54.37915
+    ]
+   },
+   "properties": {
+    "name": "Krosna",
+    "type": "town",
+    "h3": "841f429ffffffff",
+    "osm": "node/1423076602",
+    "population_osm": "330"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.76535,
+     55.16753
+    ]
+   },
+   "properties": {
+    "name": "Pabaiskas",
+    "type": "town",
+    "h3": "841f409ffffffff",
+    "osm": "node/1428006957",
+    "population_osm": "234"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.94372,
+     55.95046
+    ]
+   },
+   "properties": {
+    "name": "Klovainiai",
+    "type": "town",
+    "h3": "841f449ffffffff",
+    "osm": "node/1452924178",
+    "population_osm": "673"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.91213,
+     55.46233
+    ]
+   },
+   "properties": {
+    "name": "Teneniai",
+    "type": "town",
+    "h3": "841f711ffffffff",
+    "osm": "node/1456184664",
+    "population_osm": "330"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.82648,
+     55.28714
+    ]
+   },
+   "properties": {
+    "name": "Katyčiai",
+    "type": "town",
+    "h3": "841f717ffffffff",
+    "osm": "node/1458208930",
+    "population_osm": "526"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.0482,
+     56.02887
+    ]
+   },
+   "properties": {
+    "name": "Alsėdžiai",
+    "type": "town",
+    "h3": "841f719ffffffff",
+    "osm": "node/1550846401",
+    "population_osm": "896"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.37579,
+     56.00893
+    ]
+   },
+   "properties": {
+    "name": "Eigirdžiai",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/1550951952",
+    "population_osm": "630"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.48534,
+     55.77116
+    ]
+   },
+   "properties": {
+    "name": "Pavandenė",
+    "type": "town",
+    "h3": "841f71bffffffff",
+    "osm": "node/1572539814",
+    "population_osm": "317"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.49816,
+     55.98763
+    ]
+   },
+   "properties": {
+    "name": "Ubiškė",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/1606864416",
+    "population_osm": "187"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.4075,
+     56.0845
+    ]
+   },
+   "properties": {
+    "name": "Nerimdaičiai",
+    "type": "town",
+    "h3": "841f625ffffffff",
+    "osm": "node/1609002392",
+    "population_osm": "281"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.65607,
+     54.00375
+    ]
+   },
+   "properties": {
+    "name": "Kapčiamiestis",
+    "type": "town",
+    "h3": "841f421ffffffff",
+    "osm": "node/1612151138",
+    "population_osm": "589"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.72591,
+     54.76544
+    ]
+   },
+   "properties": {
+    "name": "Veiveriai",
+    "type": "town",
+    "h3": "841f463ffffffff",
+    "osm": "node/1652186382",
+    "population_osm": "1167"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.77368,
+     55.2691
+    ]
+   },
+   "properties": {
+    "name": "Labanoras",
+    "type": "town",
+    "h3": "841f457ffffffff",
+    "osm": "node/1656426337",
+    "population_osm": "59"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.97723,
+     54.01719
+    ]
+   },
+   "properties": {
+    "name": "Druskininkai",
+    "type": "town",
+    "h3": "841f421ffffffff",
+    "osm": "node/1657212330",
+    "population_osm": "14764"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.53831,
+     54.56538
+    ]
+   },
+   "properties": {
+    "name": "Igliškėliai",
+    "type": "town",
+    "h3": "841f463ffffffff",
+    "osm": "node/1666528367",
+    "population_osm": "231"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.05141,
+     54.06069
+    ]
+   },
+   "properties": {
+    "name": "Viečiūnai",
+    "type": "town",
+    "h3": "841f42bffffffff",
+    "osm": "node/1682432065",
+    "population_osm": "1708"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.37611,
+     55.29664
+    ]
+   },
+   "properties": {
+    "name": "Rusnė",
+    "type": "town",
+    "h3": "841f715ffffffff",
+    "osm": "node/1744042651",
+    "population_osm": "1274"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.2757,
+     55.07371
+    ]
+   },
+   "properties": {
+    "name": "Jonava",
+    "type": "town",
+    "h3": "841f409ffffffff",
+    "osm": "node/1757670320",
+    "population_osm": "30650"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.46762,
+     55.04575
+    ]
+   },
+   "properties": {
+    "name": "Žemoji Panemunė",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/1758161725",
+    "population_osm": "64"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.50139,
+     55.29341
+    ]
+   },
+   "properties": {
+    "name": "Siesikai",
+    "type": "town",
+    "h3": "841f443ffffffff",
+    "osm": "node/1765971221",
+    "population_osm": "508"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.69515,
+     54.10018
+    ]
+   },
+   "properties": {
+    "name": "Veisiejai",
+    "type": "town",
+    "h3": "841f421ffffffff",
+    "osm": "node/1766106844",
+    "population_osm": "1430"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.94364,
+     55.26572
+    ]
+   },
+   "properties": {
+    "name": "Lyduokiai",
+    "type": "town",
+    "h3": "841f455ffffffff",
+    "osm": "node/1767425929",
+    "population_osm": "142"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.93256,
+     56.00396
+    ]
+   },
+   "properties": {
+    "name": "Kuršėnai",
+    "type": "town",
+    "h3": "841f627ffffffff",
+    "osm": "node/1780390879",
+    "population_osm": "11963"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.39657,
+     56.06227
+    ]
+   },
+   "properties": {
+    "name": "Pasvalys",
+    "type": "town",
+    "h3": "841f635ffffffff",
+    "osm": "node/1786294150",
+    "population_osm": "7523"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.00109,
+     55.9723
+    ]
+   },
+   "properties": {
+    "name": "Alizava",
+    "type": "town",
+    "h3": "841f637ffffffff",
+    "osm": "node/1794205610",
+    "population_osm": "344"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.88019,
+     55.80458
+    ]
+   },
+   "properties": {
+    "name": "Palėvenė",
+    "type": "town",
+    "h3": "841f637ffffffff",
+    "osm": "node/1805236301",
+    "population_osm": "74"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.00768,
+     56.11758
+    ]
+   },
+   "properties": {
+    "name": "Papilys",
+    "type": "town",
+    "h3": "841f637ffffffff",
+    "osm": "node/1813485927",
+    "population_osm": "236"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.03241,
+     55.31225
+    ]
+   },
+   "properties": {
+    "name": "Žygaičiai",
+    "type": "town",
+    "h3": "841f717ffffffff",
+    "osm": "node/1814906558",
+    "population_osm": "542"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.46861,
+     55.24331
+    ]
+   },
+   "properties": {
+    "name": "Gaurė",
+    "type": "town",
+    "h3": "841f717ffffffff",
+    "osm": "node/1814908902",
+    "population_osm": "418"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.22544,
+     55.43118
+    ]
+   },
+   "properties": {
+    "name": "Truskava",
+    "type": "town",
+    "h3": "841f443ffffffff",
+    "osm": "node/1826837234",
+    "population_osm": "129"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.88796,
+     55.36584
+    ]
+   },
+   "properties": {
+    "name": "Dotnuva",
+    "type": "town",
+    "h3": "841f447ffffffff",
+    "osm": "node/1827991148",
+    "population_osm": "687"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.01311,
+     56.32021
+    ]
+   },
+   "properties": {
+    "name": "Židikai",
+    "type": "town",
+    "h3": "841f753ffffffff",
+    "osm": "node/1832823139",
+    "population_osm": "440"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.41027,
+     56.2278
+    ]
+   },
+   "properties": {
+    "name": "Saločiai",
+    "type": "town",
+    "h3": "841f635ffffffff",
+    "osm": "node/1833147367",
+    "population_osm": "720"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.58521,
+     54.50053
+    ]
+   },
+   "properties": {
+    "name": "Daukšiai",
+    "type": "town",
+    "h3": "841f463ffffffff",
+    "osm": "node/1839223792",
+    "population_osm": "275"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.48281,
+     55.26265
+    ]
+   },
+   "properties": {
+    "name": "Ariogala",
+    "type": "town",
+    "h3": "841f445ffffffff",
+    "osm": "node/1874890686",
+    "population_osm": "3208"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.17221,
+     54.5575
+    ]
+   },
+   "properties": {
+    "name": "Keturvalakiai",
+    "type": "town",
+    "h3": "841f467ffffffff",
+    "osm": "node/1881057289",
+    "population_osm": "113"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.5823,
+     55.63617
+    ]
+   },
+   "properties": {
+    "name": "Užpaliai",
+    "type": "town",
+    "h3": "841f451ffffffff",
+    "osm": "node/1887809473",
+    "population_osm": "758"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.57535,
+     56.16607
+    ]
+   },
+   "properties": {
+    "name": "Mosėdis",
+    "type": "town",
+    "h3": "841f753ffffffff",
+    "osm": "node/1901867964",
+    "population_osm": "1141"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.53705,
+     55.60942
+    ]
+   },
+   "properties": {
+    "name": "Pašilė",
+    "type": "town",
+    "h3": "841f713ffffffff",
+    "osm": "node/1946133632",
+    "population_osm": "160"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.23718,
+     56.39345
+    ]
+   },
+   "properties": {
+    "name": "Leckava",
+    "type": "town",
+    "h3": "841f62dffffffff",
+    "osm": "node/2034595445",
+    "population_osm": "195"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.57928,
+     55.07351
+    ]
+   },
+   "properties": {
+    "name": "Smalininkai",
+    "type": "town",
+    "h3": "841f469ffffffff",
+    "osm": "node/2083020320",
+    "population_osm": "515"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.19694,
+     54.78134
+    ]
+   },
+   "properties": {
+    "name": "Barzdai",
+    "type": "town",
+    "h3": "841f461ffffffff",
+    "osm": "node/2137828662",
+    "population_osm": "385"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.60485,
+     56.08491
+    ]
+   },
+   "properties": {
+    "name": "Juodupė",
+    "type": "town",
+    "h3": "841f633ffffffff",
+    "osm": "node/2148691284",
+    "population_osm": "1769"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.18627,
+     55.49043
+    ]
+   },
+   "properties": {
+    "name": "Šilalė",
+    "type": "town",
+    "h3": "841f711ffffffff",
+    "osm": "node/2148691293",
+    "population_osm": "5492"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     21.25403,
+     56.02319
+    ]
+   },
+   "properties": {
+    "name": "Darbėnai",
+    "type": "town",
+    "h3": "841f757ffffffff",
+    "osm": "node/2150647942",
+    "population_osm": "1461"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.53511,
+     55.67617
+    ]
+   },
+   "properties": {
+    "name": "Miežiškiai",
+    "type": "town",
+    "h3": "841f44bffffffff",
+    "osm": "node/2171647796",
+    "population_osm": "651"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.46431,
+     55.49726
+    ]
+   },
+   "properties": {
+    "name": "Vadokliai",
+    "type": "town",
+    "h3": "841f443ffffffff",
+    "osm": "node/2178676733",
+    "population_osm": "519"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.60799,
+     55.49402
+    ]
+   },
+   "properties": {
+    "name": "Šilai",
+    "type": "town",
+    "h3": "841f443ffffffff",
+    "osm": "node/2195265652",
+    "population_osm": "252"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.64232,
+     55.26846
+    ]
+   },
+   "properties": {
+    "name": "Pernarava",
+    "type": "town",
+    "h3": "841f447ffffffff",
+    "osm": "node/2205572507",
+    "population_osm": "232"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.41234,
+     55.06937
+    ]
+   },
+   "properties": {
+    "name": "Kriūkai",
+    "type": "town",
+    "h3": "841f46bffffffff",
+    "osm": "node/2213473303",
+    "population_osm": "291"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.69852,
+     55.84251
+    ]
+   },
+   "properties": {
+    "name": "Geležiai",
+    "type": "town",
+    "h3": "841f44bffffffff",
+    "osm": "node/2234355148",
+    "population_osm": "317"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.6323,
+     56.18967
+    ]
+   },
+   "properties": {
+    "name": "Pabiržė",
+    "type": "town",
+    "h3": "841f631ffffffff",
+    "osm": "node/2241206389",
+    "population_osm": "300"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.34507,
+     55.77274
+    ]
+   },
+   "properties": {
+    "name": "Tyruliai",
+    "type": "town",
+    "h3": "841f44dffffffff",
+    "osm": "node/2248043459",
+    "population_osm": "275"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.87736,
+     55.94303
+    ]
+   },
+   "properties": {
+    "name": "Salamiestis",
+    "type": "town",
+    "h3": "841f637ffffffff",
+    "osm": "node/2272469146",
+    "population_osm": "252"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.80443,
+     55.90636
+    ]
+   },
+   "properties": {
+    "name": "Antašava",
+    "type": "town",
+    "h3": "841f637ffffffff",
+    "osm": "node/2307752999",
+    "population_osm": "227"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.70945,
+     55.68132
+    ]
+   },
+   "properties": {
+    "name": "Raguvėlė",
+    "type": "town",
+    "h3": "841f45dffffffff",
+    "osm": "node/2329425038",
+    "population_osm": "38"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     23.9909,
+     55.63604
+    ]
+   },
+   "properties": {
+    "name": "Vadaktai",
+    "type": "town",
+    "h3": "841f441ffffffff",
+    "osm": "node/2334390073",
+    "population_osm": "178"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.96539,
+     56.04108
+    ]
+   },
+   "properties": {
+    "name": "Kupreliškis",
+    "type": "town",
+    "h3": "841f637ffffffff",
+    "osm": "node/2334433499",
+    "population_osm": "188"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     24.7679,
+     55.07251
+    ]
+   },
+   "properties": {
+    "name": "Bagaslaviškis",
+    "type": "town",
+    "h3": "841f409ffffffff",
+    "osm": "node/2364172915",
+    "population_osm": "110"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.56903,
+     54.86047
+    ]
+   },
+   "properties": {
+    "name": "Skersabaliai",
+    "type": "town",
+    "h3": "841f41dffffffff",
+    "osm": "node/2641877909",
+    "population_osm": "67"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.50663,
+     54.6756
+    ]
+   },
+   "properties": {
+    "name": "Kyviškės",
+    "type": "town",
+    "h3": "841f403ffffffff",
+    "osm": "node/2858077207",
+    "population_osm": "1"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.6903,
+     54.63865
+    ]
+   },
+   "properties": {
+    "name": "Kena",
+    "type": "town",
+    "h3": "841f41dffffffff",
+    "osm": "node/2929608691",
+    "population_osm": "14"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     22.29034,
+     55.25336
+    ]
+   },
+   "properties": {
+    "name": "Tauragė",
+    "type": "town",
+    "h3": "841f717ffffffff",
+    "osm": "node/3241745464",
+    "population_osm": "24389"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     20.99637,
+     55.30645
+    ]
+   },
+   "properties": {
+    "name": "Neringa",
+    "type": "town",
+    "h3": "841f739ffffffff",
+    "osm": "node/3498579842",
+    "population_osm": "2570"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     25.31861,
+     55.8843
+    ]
+   },
+   "properties": {
+    "name": "Kepuriškis",
+    "type": "town",
+    "h3": "841f459ffffffff",
+    "osm": "node/3923713994",
+    "population_osm": "0"
    }
   },
   {
