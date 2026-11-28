@@ -107,8 +107,38 @@ def main():
       f"both {sum(e['source'] == 'both' for e in ev)}")
     w(f"- Air events where the nearest ground station (≤ 150 km) stayed **clean**: **{gc['clean']}** · "
       f"ground also affected: {gc['affected']} · ground data not yet published: {gc['no_data']} · no station nearby: {gc['no_station']}")
-    w("- Ground events invisible in air data: the only ground event (23 Nov) predates live air collection (28 Nov) — "
-      "cannot be compared; say so if asked.\n")
+    w("- The only ground event (23 Nov) predates our live air collection; GPSJam's daily air map for that day "
+      "shows red cells around the station (see below), so air and ground were affected on the same day.\n")
+
+    # ---------------- new evidence (altitude floor, positions, GPSJam)
+    w("## Altitude floor, position integrity, external history")
+    floors = [(v["alt_bad_min"][i], v["ok_below"][i]) for v in air["cells"].values() for i in range(len(hours))
+              if v["pct"][i] is not None and v["pct"][i] >= red_thr and v.get("alt_bad_min", [None])[i] is not None]
+    if floors:
+        k = sum(1 for f, o in floors if (o or 0) >= 2)
+        w(f"- Red cell-hours where **≥ 2 healthy aircraft flew below the lowest affected aircraft**: **{k} of {len(floors)}**"
+          f" (median lowest affected altitude {statistics.median(f for f, _ in floors):,.0f} ft) — line of sight: low altitude/ground less exposed")
+    pc = DATA / "position_check.json"
+    if pc.exists():
+        P = json.loads(pc.read_text())["stations"]
+        g95 = [d["gps"]["horiz_p95_m"] for s in P.values() for k2, d in s.items() if "_" not in k2 and d.get("gps")]
+        e95 = [d["galileo"]["horiz_p95_m"] for s in P.values() for k2, d in s.items() if "_" not in k2 and d.get("galileo")]
+        better = sum(1 for s in P.values() for k2, d in s.items() if "_" not in k2 and d.get("gps") and d.get("galileo")
+                     and d["galileo"]["horiz_p95_m"] < d["gps"]["horiz_p95_m"])
+        both = sum(1 for s in P.values() for k2, d in s.items() if "_" not in k2 and d.get("gps") and d.get("galileo"))
+        w(f"- Single-point position error at the stations (95 %, horizontal): GPS {min(g95)}–{max(g95)} m, "
+          f"**Galileo {min(e95)}–{max(e95)} m**; Galileo more accurate in **{better} of {both}** station-days")
+    gjf = DATA / "gpsjam_daily.json"
+    if gjf.exists():
+        gj = json.loads(gjf.read_text())
+        w(f"- GPSJam history: {len(gj['days'])} days ({gj['days'][0]} → {gj['days'][-1]}); on 23 Nov "
+          + next((e["verdict"].split("; GPSJam")[1] for e in ev if "GPSJam daily" in e.get("verdict", "")), "n/a").strip())
+    val = DATA / "validation.json"
+    if val.exists():
+        vd = json.loads(val.read_text())["days"]
+        w("- External validation vs GPSJam: " + ("; ".join(f"{d['day']}: {d['class_agreement_pct']} % class agreement over "
+          f"{d['cells_compared']} cells" for d in vd) if vd else "pending (GPSJam publishes 28 Nov after 00:00 UTC)"))
+    w("")
 
     # ---------------- impact
     lt = [v for v in imp["cells"].values() if v.get("lt_focus")]

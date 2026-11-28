@@ -22,6 +22,7 @@ Status: Saturday 28 Nov 2026, ~13:00 UTC.
 | False positives found and removed | Manual inspection | (a) light aircraft without a certified GNSS source (constant NACp 0); (b) constant low NIC with NACp 10 (installation setting). Rule changed to NACp < 8, and GA aircraft that never report good accuracy are excluded |
 | Speeds used by the spoofing check | Distribution of implied speeds from consecutive fixes | Maximum 928 km/h, which matches the aircraft's own reported ground speed (495 kt ≈ 917 km/h) |
 | Spoofing flags | Manual inspection of every flagged jump (11) | 10 show an impossible state (stationary at FL340–370, or > 1,000 kt) and are kept. 1 has a normal state on both sides (likely a decoding glitch) and is **not shown**. 3 are not placed on the map because the aircraft's true position is unknown |
+| Spoofing flags, 12:00–13:00 UTC re-check | Every flagged jump inspected (9) | All show aircraft "parked" at FL270–FL370 at 8 kt or 64–68 kt on **two recurring fixed false positions**, then jumping back to their real route. One aircraft repeated this 5 times in 20 min. This is the known fixed-point spoofing pattern. Flags are placed on the real route |
 | External comparison | GPSJam daily maps (same H3 grid, independent receiver network) vs our live layer, same UTC day, same formula | Runs automatically once GPSJam publishes 28 Nov (after 00:00 UTC) → `data/validation.json` |
 
 ## 2. Ground layer (EUREF RINEX → C/N0 per band)
@@ -34,6 +35,8 @@ Status: Saturday 28 Nov 2026, ~13:00 UTC.
 | Same-day air context | GPSJam 23 Nov, cells within 150 km of Redzikowo | 14 of 30 cells red. Air and ground affected on the same day |
 | Station positions | Map marker vs RINEX header position | 3–5 m |
 | Stations with too little data | Guard | Not published with < 7 days (weak baseline → false events) |
+| **GPS-only vs Galileo-only positions** (ground spoofing/integrity check) | Our iono-free single-point positions vs each station's known coordinate, 27 Nov, 13 stations, every 5 min | GPS horizontal 95 %: 2.4–3.1 m. **Galileo 95 %: 1.4–2.0 m, better than GPS at all 12 Galileo stations.** Target was < 10 m |
+| Position during the Redzikowo event | 30-s positions 10:51–11:57 UTC on 23 Nov | Usable satellites GPS 11→8, Galileo 7→6. Error stayed < 2.2 m and GPS and Galileo agreed, so there was **no spoofing sign on the ground**, only lost signal |
 | EGNOS channel | Only operational EGNOS PRN 123/136. C/N0 range and noise | 38–42 dB-Hz, SD 0.3 dB, no drop > 1.7 dB in 14 days (Virolahti, Visby) |
 
 ## 3. Verdicts, impact, places
