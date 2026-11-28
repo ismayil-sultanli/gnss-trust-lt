@@ -21,13 +21,13 @@ open the five demo links below in tabs, and set the screen zoom so the side pane
 > "In just over two months this year, pilots filed **302 reports** of GNSS interference over Lithuania
 > (RRT / Oro navigacija, LRT, 9 March 2026). Interference doesn't stop at the aircraft. Farmers' auto-steer,
 > drones, the Klaipėda port and surveyors all depend on the same satellites.
-> Today's maps (gpsjam, Flightradar24) show only the sky, a day late, and tell nobody **what to do**."
+> Popular public maps (gpsjam, Flightradar24) show only the sky and don't tell ground users **what to do**."
 
 ## 0:30–2:00 · Live demo (90 s)
 1. **Tab 1, air layer (15 s).** "Each hexagon is about 45 km across. Colour = share of aircraft that report
    degraded GNSS, from live ADS-B we have collected every minute since this morning. This is 10:00 UTC today:
    **[numbers.md: red cells / cells with data]** cells red across the Baltic. We filter out MLAT, light aircraft without
-   certified GNSS and stale positions, so red means real airliners losing accuracy."
+   certified GNSS and stale positions, so a red cell means at least two aircraft lost accuracy in that hour."
 2. **Tab 2, spoofing (20 s). RRT rule 1: positioning can lie.** "This airliner at 27,000 ft is on its normal route.
    Within one minute its reported position jumps over 100 km to a fixed point, where it shows **8 knots at
    27,000 ft**, which is physically impossible. Then it jumps back, five times in twenty minutes. That pattern is
@@ -37,8 +37,8 @@ open the five demo links below in tabs, and set the screen zoom so the side pane
 3. **Tab 3, which signal still works (25 s). RRT rule 3.** "Air data can't tell you which signal to use.
    Ground reference stations can. We process RINEX from **13 EUREF stations** around Lithuania. On 23 November
    the Redzikowo station on the Baltic coast saw **GPS L1 drop 9.6 dB and Galileo E1 11.3 dB**, while
-   **Galileo E5a lost only about 3 dB** and stayed tracked. So the verdict is: L1/E1 unreliable, E5 band degraded but usable.
-   That is the per-signal answer nobody else publishes."
+   **Galileo E5a lost only about 3 dB** and stayed tracked. So the verdict is: L1/E1 unreliable; the E5/L5 band lost only about 3 dB and stayed tracked.
+   Public per-signal monitoring exists elsewhere (e.g. GNSS-Finland); we combine it with air data and a verdict for Lithuania."
 4. **Tab 4, a user's question (15 s).** "A port operator types 'Klaipėda' and gets one card: aircraft
    interference nearby in the last 24 hours, the nearest ground station's signal status, and how many people
    and how much cropland sit under that cell, from **Copernicus** (ESA WorldCover, Sentinel-1/2) and GHSL population."
