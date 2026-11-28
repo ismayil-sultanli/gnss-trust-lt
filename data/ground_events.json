@@ -1,35 +1,35 @@
 [
  {
   "station_id": "REDZ00POL",
-  "start": "2026-11-23T11:21:00Z",
-  "end": "2026-11-23T11:27:00Z",
+  "start": "2026-11-23T11:20:00Z",
+  "end": "2026-11-23T11:26:00Z",
   "duration_min": 6,
   "severity": "medium",
   "drop_db": {
-   "GPS_L1": -9.4,
+   "GPS_L1": -9.6,
    "GPS_L2": -13.5,
-   "GPS_L5": -3.0,
+   "GPS_L5": -2.9,
    "GAL_E1": -11.3,
-   "GAL_E5a": -3.5,
-   "GAL_E5b": -3.1
+   "GAL_E5a": -3.3,
+   "GAL_E5b": -3.2
   },
   "peak_drop_db": {
-   "GPS_L1": -11.7,
-   "GPS_L2": -14.2,
-   "GPS_L5": -3.7,
-   "GAL_E1": -12.9,
-   "GAL_E5a": -4.3,
-   "GAL_E5b": -4.4
+   "GPS_L1": -10.6,
+   "GPS_L2": -13.7,
+   "GPS_L5": -3.1,
+   "GAL_E1": -12.4,
+   "GAL_E5a": -4.0,
+   "GAL_E5b": -4.0
   },
   "lost_lock": [],
   "status": {
    "GPS_L1": "unreliable",
    "GPS_L2": "unreliable",
-   "GPS_L5": "degraded",
+   "GPS_L5": "usable",
    "GAL_E1": "unreliable",
    "GAL_E5a": "degraded",
    "GAL_E5b": "degraded"
   },
-  "verdict": "GPS L1, GPS L2, Galileo E1 unreliable; GPS L5, Galileo E5a, Galileo E5b degraded"
+  "verdict": "GPS L1, GPS L2, Galileo E1 unreliable; Galileo E5a, Galileo E5b degraded; GPS L5 usable"
  }
 ]
