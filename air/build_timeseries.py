@@ -24,7 +24,7 @@ Each aircraft is counted once per cell-hour with its worst value. pct = null if 
 
 Spoof check (RRT rule 1, "positioning can lie"): consecutive position fixes of one aircraft
 implying > 1,200 km/h over > 5 km, or a jump > 20 km in < 60 s. Counted per cell-hour
-(number of aircraft flagged) in the cell of the later fix.
+(number of aircraft flagged) in the cell of the last plausible fix before the jump.
 
 Usage:  python3 air/build_timeseries.py
 """
@@ -186,9 +186,11 @@ def main():
             jump = km > JUMP_KM and ds < JUMP_S
             if fast or jump:
                 flagged_ac.add(hx)
-                c = h3.latlng_to_cell(la2, lo2, RES)
+                # attribute to the LAST PLAUSIBLE fix: the jumped-to position is the fake one,
+                # the aircraft (and whoever is affected) was where it was last trusted
+                c = h3.latlng_to_cell(la1, lo1, RES)
                 if c in cellset:
-                    spoof[(c, t2.replace(minute=0, second=0, microsecond=0))].add(hx)
+                    spoof[(c, t1.replace(minute=0, second=0, microsecond=0))].add(hx)
 
     h0 = t_first.replace(minute=0, second=0, microsecond=0)
     h1 = t_last.replace(minute=0, second=0, microsecond=0)

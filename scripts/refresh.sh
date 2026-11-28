@@ -32,7 +32,9 @@ run_once() {
   fi
   grep -E "polls|red|WROTE" "$LOG_DIR/refresh_air.log"
   # optional later stages (P4); a failure there must not block ground/air publishing
-  for step in impact/build_impact.py fusion/fuse.py; do
+  # impact is static (land cover + population): build only when missing
+  [ -f data/impact.json ] || steps_impact=impact/build_impact.py
+  for step in ${steps_impact:-} fusion/fuse.py; do
     if [ -f "$step" ]; then
       if $PY "$step" > "$LOG_DIR/refresh_$(basename "$step" .py).log" 2>&1; then
         log "ok $step"
