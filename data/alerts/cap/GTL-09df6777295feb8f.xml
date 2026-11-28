@@ -2,7 +2,7 @@
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
   <identifier>GTL-09df6777295feb8f</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-11-28T13:29:41+00:00</sent>
+  <sent>2026-11-28T20:37:02-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -15,8 +15,8 @@
     <urgency>Past</urgency>
     <severity>Moderate</severity>
     <certainty>Observed</certainty>
-    <effective>2026-11-28T10:00:00+00:00</effective>
-    <expires>2026-11-28T12:00:00+00:00</expires>
+    <effective>2026-11-28T10:00:00-00:00</effective>
+    <expires>2026-11-28T12:00:00-00:00</expires>
     <senderName>GNSS Trust LT</senderName>
     <headline>GNSS interference 2026-11-28 10:00 UTC</headline>
     <description>Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); affected from FL028 up, 3 aircraft below stayed OK; ground station Redzikowo (114 km): all signals usable (no 5-min slot &gt; 3 dB down) Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
