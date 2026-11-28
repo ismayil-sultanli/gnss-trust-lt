@@ -46,7 +46,7 @@ hi = {h: i for i, h in enumerate(air['hours'])}
 agree = diff = 0; worst = []
 for (c, h), acs in cells.items():
     if h not in hi: continue
-    n = len(acs); p = round(100 * sum(acs.values()) / n, 1) if n >= 3 else None
+    n = len(acs); p = round(max(0.0, 100 * (sum(acs.values()) - 1) / n), 1) if n >= 3 else None
     v = air['cells'][c]
     if v['n'][hi[h]] == n and v['pct'][hi[h]] == p: agree += 1
     else: diff += 1; worst.append((c, h, n, p, v['n'][hi[h]], v['pct'][hi[h]]))

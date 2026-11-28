@@ -46,7 +46,7 @@
 
   <h3>Method</h3>
   <ul>
-    <li><b>Air:</b> per H3 cell (≈45 km) and UTC hour, share of aircraft reporting NACp &lt; 8 (position worse than 93 m).
+    <li><b>Air:</b> per H3 cell (≈40 km) and UTC hour, share of aircraft reporting NACp &lt; 8 (position worse than 93 m), computed like GPSJam as (degraded − 1) / all, so a single aircraft never colours a cell.
       Only aircraft that report their own GNSS (no MLAT/TIS-B), ADS-B v1+, airborne, fresh positions; light aircraft that never
       report good accuracy are treated as un-equipped. Colour needs ≥ 3 aircraft: green &lt; 2 %, yellow 2–10 %, red ≥ 10 %.</li>
     <li><b>Spoofing check:</b> an aircraft whose reported position implies &gt; 1,200 km/h is flagged ⚠ at its last plausible position.

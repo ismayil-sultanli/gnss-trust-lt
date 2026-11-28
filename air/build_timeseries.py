@@ -20,7 +20,9 @@ A2-A5) that NEVER report NACp >= 8 during the whole collection are excluded — 
 these are low-flying GA transponders with no certified GNSS source (constant NACp 0), not
 interference. Airliners/business jets (A2-A5) are always kept.
 
-Each aircraft is counted once per cell-hour with its worst value. pct = null if n < 3;
+Each aircraft is counted once per cell-hour with its worst value. pct = 100 * (bad - 1) / n (the GPSJam
+formula, so live hours and the GPSJam history use the same rule; a single degraded aircraft never makes a
+cell red). pct = null if n < 3;
 `bad` (number of degraded aircraft) is always given, so sparse areas still report what was seen.
 Interference floor: `alt_bad_min` = lowest barometric altitude (ft) at which an aircraft was degraded in the
 cell-hour; `ok_below` = number of aircraft that stayed healthy there and flew lower. Jammers act by line of
@@ -261,7 +263,9 @@ def main():
                 floor.append(None)
                 okb.append(None)
             if n >= MIN_N:
-                p = round(100.0 * sum(ac.values()) / n, 1)
+                # GPSJam formula: one degraded aircraft never colours a cell on its own (audit 28 Nov: 71 of
+                # 100 red cell-hours came from a single aircraft, e.g. NACp recovering after leaving a jammed area)
+                p = round(max(0.0, 100.0 * (sum(ac.values()) - 1) / n), 1)
                 red_cell_hours += p >= RED
             else:
                 p = None
@@ -302,6 +306,7 @@ def main():
             "first_poll": iso(t_first), "last_poll": iso(t_last), "polls": polls,
             "last_hour_partial": True,
             "degraded_rule": "NACp < 8 (NIC < 7 only if NACp missing); ADS-B v>=1, airborne, adsb_icao/adsr_icao",
+            "pct_formula": "100 * (bad - 1) / n  (GPSJam formula; n >= 3)",
             "min_n": MIN_N, "res": RES, "region": AOI,
             "equipment_filter": "non-A2..A5 aircraft never reporting NACp>=8 are excluded",
             "excluded_aircraft": len(suspects),
