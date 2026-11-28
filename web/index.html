@@ -38,7 +38,7 @@
     <tr><th>Layer</th><th>Source</th><th>Update</th></tr>
     <tr><td>Air</td><td>Aircraft ADS-B position quality (NACp/NIC), <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> live API — data © adsb.lol contributors, ODbL</td><td>every 60 s, published every 30 min</td></tr>
     <tr><td>Air history</td><td><a href="https://gpsjam.org" target="_blank" rel="noopener">GPSJAM</a> daily maps (John Wiseman; ADS-B Exchange / airplanes.live data), same H3 grid — used for the days before our live collection and as an <b>independent check</b> of our live layer (see <code>data/validation.json</code>)</td><td>daily, after 00:00 UTC</td></tr>
-    <tr><td>Ground</td><td>RINEX observations of EUREF Permanent Network stations (<a href="https://www.epncb.oma.be/" target="_blank" rel="noopener">EPN</a>, BKG data centre): signal strength C/N0 of GPS L1/L2/L5 and Galileo E1/E5a/E5b/E6</td><td>daily files + hourly near-real-time files (~1–2 h latency)</td></tr>
+    <tr><td>Ground</td><td>RINEX observations of EUREF Permanent Network stations (<a href="https://www.epncb.oma.be/" target="_blank" rel="noopener">EPN</a>, BKG data centre): signal strength C/N0 of GPS L1/L2/L5, Galileo E1/E5a/E5b/E6 and <b>EGNOS</b> L1 (geostationary PRN 123/136, tracked at Virolahti and Visby)</td><td>daily files + hourly near-real-time files (~1–2 h latency)</td></tr>
     <tr><td>Impact</td><td><b>Copernicus</b>: ESA WorldCover 2021 (Sentinel-1/2) land cover; GHSL GHS-POP 2025 population (JRC / Copernicus EMS)</td><td>static</td></tr>
     <tr><td>Places</td><td>© OpenStreetMap contributors (ODbL), via Overpass; map tiles © OpenStreetMap</td><td>static</td></tr>
   </table>
@@ -69,7 +69,7 @@
   <ol class="rules">
     <li><b>Positioning can lie</b> — spoofing check on aircraft tracks.</li>
     <li><b>Network can be down</b> — works offline from cache; offline pack download.</li>
-    <li><b>More than one EU signal</b> — Galileo E1/E5a/E5b/E6 vs GPS per station.</li>
+    <li><b>More than one EU signal</b> — Galileo E1/E5a/E5b/E6 and EGNOS vs GPS per station.</li>
     <li><b>Fail loudly</b> — freshness chips, "no data" states, validation before publishing.</li>
     <li><b>Lithuanian conditions</b> — Lithuanian airspace, stations around Lithuania, Lithuanian places.</li>
   </ol>

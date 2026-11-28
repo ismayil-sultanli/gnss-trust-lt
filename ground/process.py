@@ -51,9 +51,14 @@ BANDS = {
     "GAL_E5a": ("E", ["S5Q", "S5X", "S5I"]),
     "GAL_E5b": ("E", ["S7Q", "S7X", "S7I"]),
     "GAL_E6": ("E", ["S6C", "S6X", "S6B"]),
+    "EGNOS_L1": ("S", ["S1C"]),
 }
+# EGNOS: only the operational EGNOS geostationary satellites (PRN 123, 136); other SBAS (e.g. PRN 121,
+# 127-129) are excluded. GEO satellites do not move in the sky, so their C/N0 is a very stable reference.
+BAND_PRN = {"EGNOS_L1": {"S23", "S36"}}
+BAND_MIN_SATS = {"EGNOS_L1": 1}
 LABEL = {"GPS_L1": "GPS L1", "GPS_L2": "GPS L2", "GPS_L5": "GPS L5", "GAL_E1": "Galileo E1",
-         "GAL_E5a": "Galileo E5a", "GAL_E5b": "Galileo E5b", "GAL_E6": "Galileo E6"}
+         "GAL_E5a": "Galileo E5a", "GAL_E5b": "Galileo E5b", "GAL_E6": "Galileo E6", "EGNOS_L1": "EGNOS L1"}
 
 # Official EPN site names; country codes ISO 3166-1 alpha-2.
 STATION_META = {
@@ -137,6 +142,8 @@ def parse_snr(path: Path):
             for band, (bsys, idx, _) in col.items():
                 if bsys != sysc:
                     continue
+                if band in BAND_PRN and sl[:3] not in BAND_PRN[band]:
+                    continue
                 s = 3 + idx * 16
                 field = sl[s:s + 14].strip()
                 if field:
@@ -151,7 +158,7 @@ def parse_snr(path: Path):
             v = vals[band]
             nsat[band].append(len(v))
             top = sorted(v, reverse=True)[:TOP_N]
-            cn0[band].append(np.mean(top) if len(v) >= MIN_SATS_FOR_CN0 else np.nan)
+            cn0[band].append(np.mean(top) if len(v) >= BAND_MIN_SATS.get(band, MIN_SATS_FOR_CN0) else np.nan)
         i += ns + 1
 
     idx = pd.DatetimeIndex(times, tz="UTC")
@@ -188,7 +195,7 @@ def slot_baseline(s: pd.Series, period_s: float, step_min: int = STEP_MIN) -> pd
 # GPS geometry repeats every sidereal day. Galileo repeats only every 10 sidereal days; with
 # 14 days of data that cannot be used, and on our stations sidereal-day slots fit Galileo as
 # well as solar-day slots (robust SD ~0.7 dB-Hz both), so sidereal is used for all systems.
-BASELINE_PERIOD = {"G": SIDEREAL_S, "E": SIDEREAL_S}
+BASELINE_PERIOD = {"G": SIDEREAL_S, "E": SIDEREAL_S, "S": SIDEREAL_S}  # S = EGNOS (GEO, ~constant geometry)
 
 
 def baselines(cn0: pd.DataFrame, nsat: pd.DataFrame, step_min: int):
@@ -233,7 +240,8 @@ def verdict(status: dict) -> str:
 
 def find_events(station, cn0, base, nsat, nbase, step_min=DETECT_STEP_MIN):
     drop = cn0 - base
-    usable_band = nbase >= MIN_SATS_FOR_CN0           # band normally tracked at this time
+    min_sats = pd.Series({b: BAND_MIN_SATS.get(b, MIN_SATS_FOR_CN0) for b in nbase.columns})
+    usable_band = nbase.ge(min_sats, axis=1)          # band normally tracked at this time
     lost = (nsat < LOST_FRACTION * nbase) & usable_band
     weak = (drop <= -DROP_UNRELIABLE) & usable_band
     flag = (lost | weak).any(axis=1)

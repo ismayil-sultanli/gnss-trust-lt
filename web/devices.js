@@ -29,7 +29,12 @@
       out.push({ device: "RTK / survey / precision farming (multi-band)", status: ok >= 2 ? "usable" : okish >= 2 ? "degraded" : "unreliable",
         why: `${ok} of ${groups.length} frequency bands fully usable (RTK needs ≥ 2)` });
     }
-    if (st.GPS_L1) out.push({ device: "Aviation (GPS L1 C/A + EGNOS)", status: st.GPS_L1, why: "certified avionics use GPS L1" });
+    if (st.GPS_L1) {
+      const eg = st.EGNOS_L1;
+      const s = eg && RANK[eg] > RANK[st.GPS_L1] ? eg : st.GPS_L1;  // SBAS approach needs both GPS L1 and EGNOS
+      out.push({ device: "Aviation (GPS L1 C/A + EGNOS)", status: s,
+        why: eg ? `GPS L1 ${st.GPS_L1}, EGNOS signal ${eg}` : "certified avionics use GPS L1 (EGNOS not measured at this station)" });
+    }
     return out;
   }
   root.deviceVerdicts = deviceVerdicts;

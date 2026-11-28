@@ -8,14 +8,14 @@ const DROP_UNRELIABLE = 6, DROP_DEGRADED = 3;     // same thresholds as ground/p
 const AIR_STALE_MIN = 90, GROUND_STALE_MIN = 180;
 
 const BAND_LABEL = { GPS_L1: "GPS L1", GPS_L2: "GPS L2", GPS_L5: "GPS L5", GAL_E1: "Galileo E1",
-  GAL_E5a: "Galileo E5a", GAL_E5b: "Galileo E5b", GAL_E6: "Galileo E6" };
-const BAND_ORDER = ["GPS_L1", "GPS_L2", "GPS_L5", "GAL_E1", "GAL_E5a", "GAL_E5b", "GAL_E6"];
+  GAL_E5a: "Galileo E5a", GAL_E5b: "Galileo E5b", GAL_E6: "Galileo E6", EGNOS_L1: "EGNOS L1" };
+const BAND_ORDER = ["GPS_L1", "GPS_L2", "GPS_L5", "GAL_E1", "GAL_E5a", "GAL_E5b", "GAL_E6", "EGNOS_L1"];
 // Fixed colour per band (entity), validated categorical order; hidden-by-default bands toggle via legend.
 const BAND_STYLE = {
   GPS_L1: { color: "#2a78d6", show: true }, GAL_E1: { color: "#eb6834", show: true },
   GAL_E5a: { color: "#1baf7a", show: true }, GPS_L5: { color: "#eda100", show: true },
   GPS_L2: { color: "#e87ba4", show: false }, GAL_E5b: { color: "#008300", show: false },
-  GAL_E6: { color: "#6250d6", show: false },
+  GAL_E6: { color: "#6250d6", show: false }, EGNOS_L1: { color: "#e34948", show: true },
 };
 const STATUS_COLOR = { usable: "#0ca30c", degraded: "#fab219", unreliable: "#d03b3b", none: "#b9b8b2" };
 const STATUS_RANK = { none: -1, usable: 0, degraded: 1, unreliable: 2 };

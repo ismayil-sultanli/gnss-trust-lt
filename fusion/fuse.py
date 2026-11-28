@@ -24,7 +24,7 @@ DATA = ROOT / "data"
 MATCH_KM = 150.0
 DROP_UNRELIABLE, DROP_DEGRADED = 6.0, 3.0
 LABEL = {"GPS_L1": "GPS L1", "GPS_L2": "GPS L2", "GPS_L5": "GPS L5", "GAL_E1": "Galileo E1",
-         "GAL_E5a": "Galileo E5a", "GAL_E5b": "Galileo E5b", "GAL_E6": "Galileo E6"}
+         "GAL_E5a": "Galileo E5a", "GAL_E5b": "Galileo E5b", "GAL_E6": "Galileo E6", "EGNOS_L1": "EGNOS L1"}
 ORDER = list(LABEL)
 HOUR = dt.timedelta(hours=1)
 
