@@ -104,6 +104,14 @@ function stationStatus(st, h) {
   return { status: worst, bands, drops, verdict: verdictText(bands) };
 }
 
+const DEV_ICON = { usable: "✅", degraded: "⚠️", unreliable: "⛔" };
+function devicesHtml(bands) {
+  if (!bands || !Object.keys(bands).length || typeof deviceVerdicts !== "function") return "";
+  const d = deviceVerdicts(bands);
+  return d.length ? `<div class="card-label" style="margin-top:10px">What it means for your receiver</div><ul class="devices">` +
+    d.map((x) => `<li class="dev-${x.status}"><span>${DEV_ICON[x.status]} ${esc(x.device)}</span><span>${esc(x.status)}</span><small>${esc(x.why)}</small></li>`).join("") + "</ul>" : "";
+}
+
 /** Interference floor (line of sight): lowest degraded altitude and healthy aircraft below it. */
 function floorText(p, sep) {
   if (p.floor == null) return "";
@@ -373,7 +381,7 @@ function renderStation() {
   const rows = BAND_ORDER.filter((b) => res.bands[b]).map((b) =>
     `<li><span>${BAND_LABEL[b]} — ${res.bands[b]}</span><span>${res.drops[b] == null ? "n/a" : (res.drops[b] > 0 ? "+" : "") + res.drops[b] + " dB-Hz"}</span></li>`).join("");
   $("station-verdict").innerHTML = `<div class="verdict ${cls}"><span>${icon}</span><span>${esc(res.verdict)}</span></div>` +
-    (head ? `<div class="note">${esc(head)}</div>` : "") + (rows ? `<ul class="bands">${rows}</ul>` : "");
+    (head ? `<div class="note">${esc(head)}</div>` : "") + (rows ? `<ul class="bands">${rows}</ul>` : "") + devicesHtml(res.bands);
 }
 
 // ------------------------------------------------------------------ events list
@@ -496,16 +504,17 @@ function placeVerdict(f, h) {
     const lowest = floors.reduce((a, b) => (b.floor < a.floor ? b : a));
     facts.push(`Altitude: ${floorText(lowest, "").replace(/^ /, "")}`);
   }
-  return { cls, icon, head, facts, best, redHours, dataHours, spoof24 };
+  return { cls, icon, head, facts, best, redHours, dataHours, spoof24, gs };
 }
 
 function checkPlace(f, fly = true) {
   const [lon, lat] = f.geometry.coordinates, p = f.properties, h = S.hours[S.idx];
-  const { cls, icon, head, facts, best } = placeVerdict(f, h);
+  const { cls, icon, head, facts, best, gs: gsv } = placeVerdict(f, h);
   $("search-card").hidden = false;
   $("search-title").textContent = `Place check · ${p.name}`;
   $("search-body").innerHTML = `<div class="big-verdict ${cls}"><span>${icon}</span><span>${esc(head)}</span></div>` +
-    `<ul class="facts">${facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+    `<ul class="facts">${facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` +
+    (gsv && gsv.status !== "none" ? devicesHtml(gsv.bands).replace("What it means for your receiver", `Your receiver, per nearest ground station (${esc(best.name)})`) : "");
   S.place = f;
   if (map && fly) map.flyTo([lat, lon], 8, { duration: 0.8 });
   if (best) selectStation(best.id);

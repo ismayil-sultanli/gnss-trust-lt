@@ -170,3 +170,9 @@ code { font-size: 0.9em; }
 .about-t th, .about-t td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
 .about-t th { color: var(--text-muted); font-weight: 600; }
 @media (max-width: 900px) { .btn-about { font-size: 12px; } }
+
+.devices { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; }
+.devices li { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding: 4px 0; border-bottom: 1px dashed #e6e4de; }
+.devices li small { grid-column: 1 / -1; color: var(--text-muted); }
+.devices li span:nth-child(2) { font-weight: 600; }
+.dev-unreliable span:nth-child(2) { color: #7a1c1c; } .dev-degraded span:nth-child(2) { color: #5a4100; } .dev-usable span:nth-child(2) { color: #0b5a0b; }
