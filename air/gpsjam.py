@@ -55,6 +55,9 @@ def fetch(day):
             raw = gzip.decompress(raw)
         except OSError:
             pass
+        if not raw.startswith(b"hex,"):
+            print(f"  ! GPSJam {day}: unexpected content (not the hex CSV) — not cached")
+            return None
         f.write_bytes(raw)
     rows = {}
     for line in io.StringIO(f.read_text()).read().splitlines()[1:]:
@@ -152,7 +155,7 @@ def main():
         kappa = (po - pe) / (1 - pe) if pe < 1 else None
         prec = tp / (tp + fp) if tp + fp else None
         rec = tp / (tp + fn) if tp + fn else None
-        f1 = 2 * prec * rec / (prec + rec) if prec and rec else None
+        f1 = (2 * prec * rec / (prec + rec) if prec + rec else 0.0) if prec is not None and rec is not None else None
         val.append({"day": d, "cells_compared": N, "class_agreement_pct": round(100 * agree / N, 1),
                     "confusion_red": {"tp": tp, "fp": fp, "fn": fn, "tn": tn},
                     "red_precision_pct": round(100 * prec, 1) if prec is not None else None,

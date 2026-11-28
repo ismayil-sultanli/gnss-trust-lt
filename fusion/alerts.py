@@ -34,7 +34,7 @@ def t(s):
 
 
 def capt(d):
-    return d.strftime("%Y-%m-%dT%H:%M:%S+00:00")  # CAP dateTime form (no "Z")
+    return d.strftime("%Y-%m-%dT%H:%M:%S-00:00")  # CAP 1.2: UTC must be written as "-00:00"
 
 
 def km(lat1, lon1, lat2, lon2):

@@ -75,7 +75,8 @@ def air_events(air):
         for i, p in enumerate(v["pct"]):
             if p is not None and p >= red:
                 hot[(c, i)] = (p, v["n"][i], (v.get("spoof") or [0] * len(hours))[i] or 0,
-                               (v.get("alt_bad_min") or [None] * len(hours))[i], (v.get("ok_below") or [None] * len(hours))[i])
+                               (v.get("alt_bad_min") or [None] * len(hours))[i], (v.get("ok_below") or [None] * len(hours))[i],
+                               (v.get("bad") or [0] * len(hours))[i])
     seen, events = set(), []
     for key in sorted(hot, key=lambda k: (k[1], k[0])):
         if key in seen:
@@ -93,7 +94,7 @@ def air_events(air):
         cells = sorted({c for c, _ in comp})
         idx = sorted({i for _, i in comp})
         pcts = [hot[k][0] for k in comp]
-        reports = sum(round(hot[k][0] * hot[k][1] / 100) for k in comp)
+        reports = sum(hot[k][5] for k in comp)  # real count of degraded aircraft (pct uses the GPSJam formula)
         events.append({
             "start": hours[idx[0]], "end": hours[idx[-1]] + HOUR, "h3": cells,
             "peak_pct": max(pcts), "cell_hours": len(comp), "degraded_reports": reports,
@@ -204,7 +205,8 @@ def main():
                     bad = [b for b, s in chk["status"].items() if s != "usable"] or chk["ground_events"] > 0
                     if bad:
                         st_ = "affected"
-                        gtxt = f"ground station {g.name(sid)} ({round(d)} km): {verdict_bands(chk['status'])}"
+                        gtxt = (f"ground station {g.name(sid)} ({round(d)} km): {verdict_bands(chk['status'])}"
+                                + (" — a 1-min ground event overlaps" if chk["ground_events"] else ""))
                     elif chk["coverage"] < 0.8:
                         st_ = "partial"
                         gtxt = (f"ground station {g.name(sid)} ({round(d)} km): signals usable in the "
@@ -233,10 +235,15 @@ def main():
             gtxt = ""
             if near and near[1] <= MATCH_KM:
                 chk = g.check(near[0], start, start + HOUR)
-                gtxt = (f"; ground station {g.name(near[0])} ({round(near[1])} km): "
-                        + ("no data yet for this hour" if chk is None else
-                           "all signals usable" if all(x == "usable" for x in chk["status"].values())
-                           else verdict_bands(chk["status"])))
+                if chk is None:
+                    gs_txt = "no data yet for this hour"
+                elif chk["ground_events"] or any(x != "usable" for x in chk["status"].values()):
+                    gs_txt = verdict_bands(chk["status"]) + (" (1-min ground event)" if chk["ground_events"] else "")
+                elif chk["coverage"] < 0.8:
+                    gs_txt = f"signals usable in the {round(100 * chk['coverage'])} % of the hour with data — not conclusive"
+                else:
+                    gs_txt = "all signals usable"
+                gtxt = f"; ground station {g.name(near[0])} ({round(near[1])} km): {gs_txt}"
             out.append({"start": iso(start), "end": iso(start + HOUR), "source": "air", "type": "spoofing",
                         "h3": [c], "severity": "high" if sp >= 2 else "medium", "air": {"spoof_aircraft": sp},
                         "verdict": f"Possible GNSS spoofing: {sp} aircraft reported an impossible position jump "

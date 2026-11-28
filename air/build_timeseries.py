@@ -210,6 +210,12 @@ def main():
             # out of receiver coverage, so an "implied speed" is not evidence (audit 28 Nov)
             fast = km > SPOOF_MIN_KM and km / (ds / 3600) > SPOOF_KMH and ds <= SPOOF_MAX_GAP_S
             jump = km > JUMP_KM and ds < JUMP_S
+            # the jump must exceed what the aircraft's own reported speed explains by > 5 km: guards against
+            # timestamp jitter between receiver networks on a normally moving (e.g. jammed) aircraft (audit 2)
+            gsmax = max(x for x in (f1[3], f2[3], 0) if x is not None)
+            excess = km - gsmax * 1.852 * ds / 3600
+            if excess <= SPOOF_MIN_KM:
+                fast = jump = False
             if not (fast or jump):
                 continue
             i1, i2 = implausible(f1), implausible(f2)

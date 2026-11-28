@@ -31,6 +31,8 @@ SOURCES = [
     "https://opendata.adsb.fi/api/v2/lat/{lat}/lon/{lon}/dist/250",
 ]
 RATE_LIMITED = {"hit": False}
+BREAKER = {}          # host -> unix time until which it is skipped after a 429 (circuit breaker)
+BREAK_S = 600
 # Only the fields we need (keeps files small).
 KEEP = ["hex", "type", "flight", "lat", "lon", "alt_baro", "alt_geom", "gs", "track",
         "nic", "nac_p", "sil", "rc", "version", "seen_pos", "seen", "mlat", "tisb", "category"]
@@ -44,16 +46,22 @@ def log(msg: str) -> None:
 def fetch(lat, lon) -> tuple[str, dict] | None:
     for tmpl in SOURCES:
         url = tmpl.format(lat=lat, lon=lon)
+        host = url.split("/")[2]
+        if BREAKER.get(host, 0) > time.time():
+            continue  # host rate-limited us recently: do not keep hammering it
         time.sleep(1.1)  # adsb.fi allows max 1 request/s; also gentle on adsb.lol
         try:
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=25) as r:
                 d = json.load(r)
                 d["ac"] = d.get("ac") or d.get("aircraft") or []
+                d["_fetched"] = time.time()   # when this response arrived (seen_pos is relative to it)
                 return url, d
         except Exception as e:  # noqa: BLE001
             if "429" in str(e):
                 RATE_LIMITED["hit"] = True
+                BREAKER[host] = time.time() + BREAK_S
+                log(f"! {host} rate-limited — skipping it for {BREAK_S} s")
             log(f"! FAILED {url}: {e}")
     return None
 
@@ -67,22 +75,30 @@ def main() -> None:
         RATE_LIMITED["hit"] = False
         k += 1
         points = [POINTS[0], POINTS[1 + k % (len(POINTS) - 1)]]
-        merged, ok_pts, src, now_ms = {}, 0, set(), None
+        got, ok_pts, src = [], 0, set()
+        ok_points = []
         for lat, lon in points:
             res = fetch(lat, lon)
             if res is None:
                 continue
             ok_pts += 1
-            url, d = res
+            ok_points.append([lat, lon])
+            got.append(res)
+        now = dt.datetime.now(dt.timezone.utc)
+        t_rec = now.timestamp()
+        merged = {}
+        for url, d in got:
             src.add(url.split("/")[2])
-            now_ms = d.get("now") or now_ms
+            lag = max(0.0, t_rec - d["_fetched"])  # make seen_pos relative to the record time t
             for a in d.get("ac", []):
                 if "hex" not in a:
                     continue
+                a = {k: a[k] for k in KEEP if k in a}
+                if "seen_pos" in a:
+                    a["seen_pos"] = round(a["seen_pos"] + lag, 1)
                 prev = merged.get(a["hex"])
                 if prev is None or a.get("seen_pos", 1e9) < prev.get("seen_pos", 1e9):
-                    merged[a["hex"]] = {k: a[k] for k in KEEP if k in a}
-        now = dt.datetime.now(dt.timezone.utc)
+                    merged[a["hex"]] = a
         if ok_pts == 0:
             fails += 1
             log(f"!!! NO DATA this poll (all sources failed, {fails} in a row)")
@@ -92,8 +108,8 @@ def main() -> None:
             if ok_pts < len(points):
                 log(f"! only {ok_pts}/{len(points)} poll points answered")
             rec = {"t": now.isoformat(timespec="seconds").replace("+00:00", "Z"),
-                   "src_now_ms": now_ms, "source": ",".join(sorted(src)), "points": ok_pts,
-                   "point_list": [list(p) for p in points[:ok_pts]], "ac": ac}
+                   "source": ",".join(sorted(src)), "points": ok_pts,
+                   "point_list": ok_points, "ac": ac}
             path = OUT / f"{now:%Y%m%d}.jsonl"
             with path.open("a") as f:
                 f.write(json.dumps(rec, separators=(",", ":")) + "\n")

@@ -116,7 +116,12 @@ function positionHtml(st, h) {
   const keys = Object.keys(p).filter((k) => !k.includes("_")).sort();
   const k = keys.includes(day) ? day : keys[keys.length - 1];
   const r = p[k];
-  if (!r || !r.gps || !r.galileo) return "";
+  if (!r || !r.gps) return "";
+  if (!r.galileo) {  // GPS-only receiver (e.g. Vilnius): show GPS scatter, no comparison
+    return `<div class="card-label" style="margin-top:10px">Position integrity · GPS-only</div>` +
+      `<ul class="bands"><li><span>GPS-only position scatter (95 %)</span><span>${r.gps.scatter_horiz_p95_m ?? r.gps.horiz_p95_m} m</span></li></ul>` +
+      `<div class="note">This receiver does not track Galileo, so no GPS–Galileo comparison is possible here.</div>`;
+  }
   const ok = r.gps_vs_galileo_horiz_p95_m != null && r.gps_vs_galileo_horiz_p95_m < 10;
   const date = new Date(Date.UTC(2026, 0, +k)).toISOString().slice(0, 10);
   return `<div class="card-label" style="margin-top:10px">Position integrity · GPS-only vs Galileo-only · ${date}</div>` +
@@ -632,7 +637,7 @@ function placeVerdict(f, h) {
   const chr = near.map((id) => chronic(id)).filter(Boolean);
   if (chr.length) {
     const mx = chr.reduce((a, b) => (b.red > a.red ? b : a));
-    facts.push(`History: interference near this place on ${mx.red} of the last ${mx.data} days (GPSJam daily maps)` +
+    facts.push(`History: interference within ${PLACE_KM} km of this place on ${mx.red} of the last ${mx.data} days (GPSJam daily maps)` +
       (mx.red >= Math.ceil(mx.data / 2) ? ", a recurring problem here" : ""));
   }
   if (S.impact) {

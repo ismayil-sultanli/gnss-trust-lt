@@ -344,7 +344,8 @@ def main():
         missing = [b for b in BANDS if b not in cn0.columns]
         if missing:
             print(f"  note: no {missing} on this receiver")
-        days = cn0.index.normalize().nunique()
+        # count only UTC days with >= 12 h of data (the GPS->UTC shift leaves one stray epoch before day 1)
+        days = int((cn0.notna().any(axis=1).groupby(cn0.index.normalize()).sum() >= 144).sum())
         if days < MIN_DAYS:
             # a median baseline from a few days is not robust -> would create false events
             print(f"  ! {st}: only {days} days of data (< {MIN_DAYS}) — NOT published until the download is complete")

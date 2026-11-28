@@ -56,7 +56,7 @@ def ground():
         if loaded is None:
             continue
         _, (c1, n1), _ = loaded
-        days = c1.index.normalize().nunique()
+        days = int((c1.notna().any(axis=1).groupby(c1.index.normalize()).sum() >= 720).sum())  # days with >= 12 h
         if days < P.MIN_DAYS:
             continue
         base, _ = P.baselines(c1, n1, 1)
@@ -80,6 +80,8 @@ def ground():
 def air():
     files = sorted(glob.glob(str(ROOT / "raw" / "adsb_live" / "*.jsonl")))
     sus = B.equipment_suspects(files)
+    grid = json.loads((ROOT / "data" / "hex_grid.geojson").read_text())
+    cellset = {f["properties"]["h3"] for f in grid["features"]}  # same region as the live layer
     import datetime as dt
     cell = defaultdict(dict)
     for f in files:
@@ -90,7 +92,10 @@ def air():
                 if not B.usable(a) or a["hex"] in sus or a.get("seen_pos", 99) > B.MAX_SEEN_POS_S or a.get("nac_p") is None:
                     continue
                 tp = t - dt.timedelta(seconds=a["seen_pos"])
-                k = (h3.latlng_to_cell(a["lat"], a["lon"], 4), tp.strftime("%Y-%m-%dT%H"))
+                c = h3.latlng_to_cell(a["lat"], a["lon"], 4)
+                if c not in cellset:
+                    continue
+                k = (c, tp.strftime("%Y-%m-%dT%H"))
                 cell[k][a["hex"]] = min(cell[k].get(a["hex"], 99), a["nac_p"])
     out = {}
     for cut in (7, 8, 9):
