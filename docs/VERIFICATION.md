@@ -9,19 +9,19 @@ python3 scripts/verify_map_accuracy.py  # independent recount of the map layers
 python3 air/gpsjam.py                   # external comparison with GPSJam (data/validation.json)
 ```
 
-Status: Saturday 28 Nov 2026, ~13:00 UTC.
+Status: Saturday 28 Nov 2026, ~13:30 UTC — after an independent 4-agent audit (QA, jury, UX, statistics); its findings were fixed as listed in §5.
 
 ## 1. Air layer (ADS-B → hexagons)
 
 | Check | Method | Result |
 |---|---|---|
-| % degraded aircraft per cell-hour | Independent recount from the raw live log: separate code, point-in-polygon on the exact hexagons drawn on the map | **833 / 833 cell-hours identical** |
-| Interference altitude floor + healthy aircraft below it | Same independent recount | **833 / 833 identical** |
+| % degraded aircraft per cell-hour (GPSJam formula 100·(bad−1)/n) | Independent recount from the raw live log: separate code, point-in-polygon on the exact hexagons drawn on the map | **981 / 982 identical** (the 1 difference is in the hour still being collected) |
+| Interference altitude floor + healthy aircraft below it | Same independent recount | identical for all completed hours |
 | Aircraft positions outside any drawn hexagon | Same | 31 of 21,465 fixes (0.14 %), only at the outer edge of the region |
 | Red cells are real aircraft, not artefacts | Manual inspection of the aircraft behind the red cells at 10:00 UTC | 15 different airliners (several European and international carriers) with NACp 0–7 over the Baltic Sea, Gdańsk Bay, Gotland and the Gulf of Riga |
 | False positives found and removed | Manual inspection | (a) light aircraft without a certified GNSS source (constant NACp 0); (b) constant low NIC with NACp 10 (installation setting). Rule changed to NACp < 8, and GA aircraft that never report good accuracy are excluded |
 | Speeds used by the spoofing check | Distribution of implied speeds from consecutive fixes | Maximum 928 km/h, which matches the aircraft's own reported ground speed (495 kt ≈ 917 km/h) |
-| Spoofing flags | Manual inspection of every flagged jump (11) | 10 show an impossible state (stationary at FL340–370, or > 1,000 kt) and are kept. 1 has a normal state on both sides (likely a decoding glitch) and is **not shown**. 3 are not placed on the map because the aircraft's true position is unknown |
+| Spoofing flags | Manual inspection of every flagged jump | Shown only when one end is impossible (parked at FL270–FL370 at 8–68 kt, or > 700 kt) **and** the gap is ≤ 5 min. Normal-looking jumps (decoding glitches), long-gap jumps (out of coverage) and unknown true positions are counted, not shown |
 | Spoofing flags, 12:00–13:00 UTC re-check | Every flagged jump inspected (9) | All show aircraft "parked" at FL270–FL370 at 8 kt or 64–68 kt on **two recurring fixed false positions**, then jumping back to their real route. One aircraft repeated this 5 times in 20 min. This is the known fixed-point spoofing pattern. Flags are placed on the real route |
 | External comparison | GPSJam daily maps (same H3 grid, independent receiver network) vs our live layer, same UTC day, same formula | Runs automatically once GPSJam publishes 28 Nov (after 00:00 UTC) → `data/validation.json` |
 
@@ -31,12 +31,12 @@ Status: Saturday 28 Nov 2026, ~13:00 UTC.
 |---|---|---|
 | Detector catches real drops | Synthetic −10 dB drop and loss of lock injected **in memory only** into real VAIN data | Both detected with the correct verdict |
 | Noise floor (false-alarm margin) | Robust SD of C/N0 minus baseline, 14 days | GPS ≈ 0.15 dB, Galileo ≈ 0.7 dB, EGNOS ≈ 0.3 dB. The event threshold is 6 dB |
-| The one event (Redzikowo, 23 Nov 11:21–11:27 UTC) | Re-read at native 30-s resolution | GPS L1 47→37, L2 42→28, Galileo E1 47→37 dB-Hz; L5/E5a/E5b −3 dB. Confirmed |
-| Same-day air context | GPSJam 23 Nov, cells within 150 km of Redzikowo | 14 of 30 cells red. Air and ground affected on the same day |
+| The one event (Redzikowo, 23 Nov 11:20–11:26 UTC, times converted from GPS time to UTC) | Re-read at native 30-s resolution, and re-derived by an independent parser in the audit | Median drops: GPS L1 −9.6, L2 −13.5, Galileo E1 −11.3 dB-Hz vs GPS L5 −2.9, Galileo E5a −3.3, E5b −3.2. The audit's parser gave the same within 0.1 dB |
+| Same-day air context | GPSJam 23 Nov, cells within 150 km of Redzikowo | 14 red cells. Other days have 6–16, so the area has recurring interference: **context, not proof** |
 | Station positions | Map marker vs RINEX header position | 3–5 m |
 | Stations with too little data | Guard | Not published with < 7 days (weak baseline → false events) |
-| **GPS-only vs Galileo-only positions** (ground spoofing/integrity check) | Our iono-free single-point positions vs each station's known coordinate, 27 Nov, 13 stations, every 5 min | GPS horizontal 95 %: 2.4–3.1 m. **Galileo 95 %: 1.4–2.0 m, better than GPS at all 12 Galileo stations.** Target was < 10 m |
-| Position during the Redzikowo event | 30-s positions 10:51–11:57 UTC on 23 Nov | Usable satellites GPS 11→8, Galileo 7→6. Error stayed < 2.2 m and GPS and Galileo agreed, so there was **no spoofing sign on the ground**, only lost signal |
+| **GPS-only vs Galileo-only positions** (ground spoofing/integrity check) | Our iono-free single-point positions, 13 station-days, every 5 min. Frame-independent scatter around the mean, plus GPS–Galileo disagreement | 95 % scatter: GPS 2.0–2.9 m, **Galileo 0.8–1.4 m (tighter at 13/13)**. Disagreement ≤ 3.1 m (95 %). Mean offset from the station marker ≈ 1 m in the same direction for both systems: an ETRS89 vs ITRF frame difference, not an error. GPS uses C1C (no P1–C1 bias correction), so GPS is slightly disadvantaged |
+| Position during the Redzikowo event | 30-s positions 10:51–11:57 UTC on 23 Nov | Usable satellites GPS 11→8, Galileo 7→6. Error stayed ≤ 2.4 m and GPS and Galileo agreed, so there was **no spoofing sign on the ground**, only lost signal |
 | EGNOS channel | Only operational EGNOS PRN 123/136. C/N0 range and noise | 38–42 dB-Hz, SD 0.3 dB, no drop > 1.7 dB in 14 days (Virolahti, Visby) |
 
 ## 3. Verdicts, impact, places
@@ -57,6 +57,20 @@ Status: Saturday 28 Nov 2026, ~13:00 UTC.
 - `scripts/validate_data.py` runs before every publish. If any check fails, nothing is published and the last good data is restored.
 - Watchdog restarts the ADS-B collector if it stops. Every step logs what worked and what failed.
 - Example of the safety net working: a code change crashed the ground processing for a short time. The loop published nothing, so the live site kept the last good data.
+
+## 5. Audit fixes (28 Nov afternoon)
+
+| Finding | Fix |
+|---|---|
+| 71 of 100 red cell-hours came from one degraded aircraft | Live layer uses the GPSJam formula 100·(bad−1)/n → 31 red cell-hours, each with ≥ 2 degraded aircraft |
+| adsb.lol rate-limited 4 requests/min (HTTP 429) | 2 requests/min, exponential back-off, adsb.fi open-data fallback |
+| "Ground clean" used hourly means (a 6-min burst disappears) | Clean only with no 1-min event, no 5-min slot > 3 dB down, ≥ 80 % coverage |
+| Place card ignored GPSJam history; over-confident green | GPSJam fallback; "probably OK — thin evidence" state |
+| Offline pack counted a daily GPSJam value as 24 hours | Live hours only |
+| Position error included a ~1 m frame offset | Frame-independent scatter and GPS–Galileo disagreement |
+| Ground times were GPS time labelled UTC (18 s) | Converted to UTC |
+| Spoof "speed" across a 14-min gap | Speed rule only across ≤ 5 min |
+| GPSJam 23 Nov presented as corroboration | Presented as context with the 15-day range |
 
 ## Known limits (stated on the dashboard)
 

@@ -30,7 +30,7 @@ Users can search a place (e.g. "Klaipėda") and get a verdict card. They can rep
 - **EUREF** reference network data (European GNSS infrastructure) provides independent ground truth.
 
 ## Evidence from real data (this weekend)
-- Redzikowo (Baltic coast), 23 Nov 2026, 11:21–11:27 UTC: GPS L1 −9.4 dB-Hz and Galileo E1 −11.2 dB-Hz, while Galileo E5a dropped only −3.4 dB-Hz and stayed tracked.
+- Redzikowo (Baltic coast), 23 Nov 2026, 11:20–11:26 UTC: GPS L1 −9.6 dB-Hz and Galileo E1 −11.3 dB-Hz, while Galileo E5a dropped only about −3 dB-Hz and stayed tracked.
 - <N> of <M> aircraft seen over the Baltic reported degraded GNSS at least once (live since 28 Nov 09:28 UTC). <K> air events had a clean ground reference station within 150 km.
 - A track over central Lithuania with integrity dropping to zero and an impossible position jump, consistent with spoofing.
 - Stations in and next to Lithuania showed no ground event ≥ 6 dB in 14 days. We say this openly: ground and air risk differ.

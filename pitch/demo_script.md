@@ -28,14 +28,16 @@ open the five demo links below in tabs, and set the screen zoom so the side pane
    degraded GNSS, from live ADS-B we have collected every minute since this morning. This is 10:00 UTC today:
    **[numbers.md: red cells / cells with data]** cells red across the Baltic. We filter out MLAT, light aircraft without
    certified GNSS and stale positions, so red means real airliners losing accuracy."
-2. **Tab 2, spoofing (20 s). RRT rule 1: positioning can lie.** "Here, over central Lithuania at FL260, an aircraft's
-   integrity dropped to zero. Then its reported position jumped **350 km** in 14 minutes, and later it showed
-   **53 knots at 26,000 ft**, which is physically impossible. That pattern is consistent with spoofing. We flag
-   it and tell users not to trust satellite position alone there."
+2. **Tab 2, spoofing (20 s). RRT rule 1: positioning can lie.** "This airliner at 27,000 ft is on its normal route.
+   Within one minute its reported position jumps over 100 km to a fixed point, where it shows **8 knots at
+   27,000 ft**, which is physically impossible. Then it jumps back, five times in twenty minutes. That pattern is
+   consistent with spoofing. We flag it at the aircraft's real position and tell users not to trust satellite
+   position alone there. On the ground we check this too: GPS-only and Galileo-only positions at every station
+   must agree, and they did, within 3 m."
 3. **Tab 3, which signal still works (25 s). RRT rule 3.** "Air data can't tell you which signal to use.
-   Ground reference stations can. We process RINEX from **10 EUREF stations** around Lithuania. On 23 November
-   the Redzikowo station on the Baltic coast saw **GPS L1 drop 9.4 dB and Galileo E1 11.2 dB**, while
-   **Galileo E5a lost only 3.4 dB** and stayed tracked. So the verdict is: L1/E1 unreliable, E5 band degraded but usable.
+   Ground reference stations can. We process RINEX from **13 EUREF stations** around Lithuania. On 23 November
+   the Redzikowo station on the Baltic coast saw **GPS L1 drop 9.6 dB and Galileo E1 11.3 dB**, while
+   **Galileo E5a lost only about 3 dB** and stayed tracked. So the verdict is: L1/E1 unreliable, E5 band degraded but usable.
    That is the per-signal answer nobody else publishes."
 4. **Tab 4, a user's question (15 s).** "A port operator types 'Klaipėda' and gets one card: aircraft
    interference nearby in the last 24 hours, the nearest ground station's signal status, and how many people
@@ -59,7 +61,7 @@ open the five demo links below in tabs, and set the screen zoom so the side pane
 
 ## Honest answers (Q&A)
 - **"vs gpsjam?"** gpsjam covers air only, daily and globally. We add ground truth, a per-signal verdict and Copernicus impact for Lithuania, plus near-real-time data (ground data has ~1 h latency, air is live).
-- **"Did Galileo really hold up?"** In our only ground event (Redzikowo, 23 Nov) E5a lost 3.4 dB against 9–11 dB for L1/E1. It was degraded, not untouched. One event is evidence, not a statistic.
+- **"Did Galileo really hold up?"** In our only ground event (Redzikowo, 23 Nov) E5a lost about 3 dB against 9.6–11.3 dB for L1/E1. It was degraded, not untouched. One event is evidence, not a statistic.
 - **"Ground stations in Lithuania?"** In 14 days the stations in and next to Lithuania (Vilnius, Vainode, Daugavpils, Suwałki) showed no event ≥ 6 dB. Vilnius tracks GPS only. That is why we want LitPOS.
 - **"Ground events invisible in air data?"** Our one ground event (23 Nov) happened before live air collection began (28 Nov), so we can't compare them yet. Since this morning we cross-check every air event against the nearest station. Refresh this from numbers.md.
 - **"Spoofing proof?"** It is a position-jump signature (> 1,200 km/h), not authentication. OSNMA is on the roadmap.

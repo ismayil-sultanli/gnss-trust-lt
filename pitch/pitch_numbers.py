@@ -81,7 +81,8 @@ def main():
     w(f"- Live collection {m['first_poll'][:16]} → {m['last_poll'][:16]} UTC ({m['polls']} polls, every 60 s)")
     w(f"- {len(seen):,} aircraft with own-GNSS ADS-B seen; **{len(bad):,} ({100 * len(bad) / max(1, len(seen)):.0f} %)** "
       "reported degraded GNSS (NACp < 8) at least once")
-    w(f"- Cells that were red (≥ {red_thr} % of aircraft degraded) at least once: **{len(red_cells_any)}** of {len(air['cells'])}")
+    w(f"- Cells that were red at least once (GPSJam formula 100·(bad−1)/n ≥ {red_thr} %, so ≥ 2 degraded aircraft): "
+      f"**{len(red_cells_any)}** of {len(air['cells'])}")
     if complete:
         worst = max(complete, key=lambda i: per_hour[i][0])
         rc, dc = per_hour[worst]
@@ -105,10 +106,12 @@ def main():
     w("## Fusion (air + ground)")
     w(f"- Events: {len(ev)} total — air {len(a_ev)}, spoofing {len(spoof)}, ground {sum(e['source'] == 'ground' for e in ev)}, "
       f"both {sum(e['source'] == 'both' for e in ev)}")
-    w(f"- Air events where the nearest ground station (≤ 150 km) stayed **clean**: **{gc['clean']}** · "
-      f"ground also affected: {gc['affected']} · ground data not yet published: {gc['no_data']} · no station nearby: {gc['no_station']}")
-    w("- The only ground event (23 Nov) predates our live air collection; GPSJam's daily air map for that day "
-      "shows red cells around the station (see below), so air and ground were affected on the same day.\n")
+    w(f"- Air events where the nearest ground station (≤ 150 km) stayed **clean** (no 1-min event, no 5-min slot > 3 dB "
+      f"down, ≥ 80 % coverage): **{gc['clean']}** · partial coverage: {gc['partial']} · ground affected: {gc['affected']} · "
+      f"ground data not yet published: {gc['no_data']} · no station nearby: {gc['no_station']}")
+    w("- The only ground event (23 Nov) predates our live air collection. GPSJam's daily air map shows red cells "
+      "around the station that day — but also on every other day (recurring interference), so it is context, "
+      "not proof of the same source.\n")
 
     # ---------------- new evidence (altitude floor, positions, GPSJam)
     w("## Altitude floor, position integrity, external history")
@@ -121,18 +124,19 @@ def main():
     pc = DATA / "position_check.json"
     if pc.exists():
         P = json.loads(pc.read_text())["stations"]
-        g95 = [d["gps"]["horiz_p95_m"] for s in P.values() for k2, d in s.items() if "_" not in k2 and d.get("gps")]
-        e95 = [d["galileo"]["horiz_p95_m"] for s in P.values() for k2, d in s.items() if "_" not in k2 and d.get("galileo")]
-        better = sum(1 for s in P.values() for k2, d in s.items() if "_" not in k2 and d.get("gps") and d.get("galileo")
-                     and d["galileo"]["horiz_p95_m"] < d["gps"]["horiz_p95_m"])
-        both = sum(1 for s in P.values() for k2, d in s.items() if "_" not in k2 and d.get("gps") and d.get("galileo"))
-        w(f"- Single-point position error at the stations (95 %, horizontal): GPS {min(g95)}–{max(g95)} m, "
-          f"**Galileo {min(e95)}–{max(e95)} m**; Galileo more accurate in **{better} of {both}** station-days")
+        sd = [d for s in P.values() for k2, d in s.items() if "_" not in k2 and d.get("gps") and d.get("galileo")]
+        g95 = [d["gps"]["scatter_horiz_p95_m"] for d in sd]
+        e95 = [d["galileo"]["scatter_horiz_p95_m"] for d in sd]
+        dis = [d["gps_vs_galileo_horiz_p95_m"] for d in sd]
+        better = sum(1 for d in sd if d["galileo"]["scatter_horiz_p95_m"] < d["gps"]["scatter_horiz_p95_m"])
+        w(f"- GPS-only vs Galileo-only positions at {len(sd)} station-days (95 % horizontal scatter, frame-independent): "
+          f"GPS {min(g95)}–{max(g95)} m, **Galileo {min(e95)}–{max(e95)} m** — Galileo tighter in **{better} of {len(sd)}**; "
+          f"GPS–Galileo disagreement 95 % ≤ {max(dis)} m (no spoofing sign at any station)")
     gjf = DATA / "gpsjam_daily.json"
     if gjf.exists():
         gj = json.loads(gjf.read_text())
         w(f"- GPSJam history: {len(gj['days'])} days ({gj['days'][0]} → {gj['days'][-1]}); on 23 Nov "
-          + next((e["verdict"].split("; GPSJam")[1] for e in ev if "GPSJam daily" in e.get("verdict", "")), "n/a").strip())
+          + next((e["verdict"].split("; daily air map (GPSJam) ")[1] for e in ev if "daily air map (GPSJam)" in e.get("verdict", "")), "n/a").strip())
     val = DATA / "validation.json"
     if val.exists():
         vd = json.loads(val.read_text())["days"]
