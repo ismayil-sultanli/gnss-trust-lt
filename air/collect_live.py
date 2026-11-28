@@ -26,7 +26,9 @@ POLL_S = 60
 POINTS = [(55.2, 23.7), (58.3, 19.5), (59.0, 26.5), (52.8, 18.0)]
 SOURCES = [
     "https://api.adsb.lol/v2/point/{lat}/{lon}/250",
-    # airplanes.live needs prior e-mail registration (HTTP 403, checked 28 Nov) — not used.
+    # fallback (same readsb fields incl. nic/nac_p; key "aircraft"): adsb.fi open data, non-commercial,
+    # max 1 request/s — used when adsb.lol rate-limits us. airplanes.live needs registration (403).
+    "https://opendata.adsb.fi/api/v2/lat/{lat}/lon/{lon}/dist/250",
 ]
 RATE_LIMITED = {"hit": False}
 # Only the fields we need (keeps files small).
@@ -42,10 +44,13 @@ def log(msg: str) -> None:
 def fetch(lat, lon) -> tuple[str, dict] | None:
     for tmpl in SOURCES:
         url = tmpl.format(lat=lat, lon=lon)
+        time.sleep(1.1)  # adsb.fi allows max 1 request/s; also gentle on adsb.lol
         try:
             req = urllib.request.Request(url, headers=HEADERS)
             with urllib.request.urlopen(req, timeout=25) as r:
-                return url, json.load(r)
+                d = json.load(r)
+                d["ac"] = d.get("ac") or d.get("aircraft") or []
+                return url, d
         except Exception as e:  # noqa: BLE001
             if "429" in str(e):
                 RATE_LIMITED["hit"] = True
@@ -64,8 +69,6 @@ def main() -> None:
         points = [POINTS[0], POINTS[1 + k % (len(POINTS) - 1)]]
         merged, ok_pts, src, now_ms = {}, 0, set(), None
         for lat, lon in points:
-            if RATE_LIMITED["hit"]:
-                break
             res = fetch(lat, lon)
             if res is None:
                 continue
@@ -97,7 +100,7 @@ def main() -> None:
             bad = sum(1 for a in ac if (a.get("nic") is not None and a["nic"] < 7)
                       or (a.get("nac_p") is not None and a["nac_p"] < 8))
             log(f"ok {rec['source']}: {len(ac)} aircraft, {bad} with NIC<7 or NACp<8 -> {path.name}")
-        if RATE_LIMITED["hit"]:
+        if RATE_LIMITED["hit"] and ok_pts == 0:
             backoff = min(600, backoff * 2)
             log(f"!!! rate limited (HTTP 429) — backing off {backoff} s")
             time.sleep(backoff)

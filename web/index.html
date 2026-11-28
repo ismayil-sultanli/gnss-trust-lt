@@ -37,7 +37,7 @@
   <h3>Data</h3>
   <table class="about-t">
     <tr><th>Layer</th><th>Source</th><th>Update</th></tr>
-    <tr><td>Air</td><td>Aircraft ADS-B position quality (NACp/NIC), <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> live API — data © adsb.lol contributors, ODbL</td><td>every 60 s, published every 30 min</td></tr>
+    <tr><td>Air</td><td>Aircraft ADS-B position quality (NACp/NIC), <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> live API (ODbL) and, when it rate-limits, <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> open data (non-commercial) — both community receiver networks</td><td>every 60 s, published every 30 min</td></tr>
     <tr><td>Air history</td><td><a href="https://gpsjam.org" target="_blank" rel="noopener">GPSJAM</a> daily maps (John Wiseman; ADS-B Exchange / airplanes.live data), same H3 grid — used for the days before our live collection and as an <b>independent check</b> of our live layer (see <code>data/validation.json</code>)</td><td>daily, after 00:00 UTC</td></tr>
     <tr><td>Ground</td><td>RINEX observations of EUREF Permanent Network stations (<a href="https://www.epncb.oma.be/" target="_blank" rel="noopener">EPN</a>, BKG data centre): signal strength C/N0 of GPS L1/L2/L5, Galileo E1/E5a/E5b/E6 and <b>EGNOS</b> L1 (geostationary PRN 123/136, tracked at Virolahti and Visby)</td><td>daily files + hourly near-real-time files (~1–2 h latency)</td></tr>
     <tr><td>Impact</td><td><b>Copernicus</b>: ESA WorldCover 2021 (Sentinel-1/2) land cover; GHSL GHS-POP 2025 population (JRC / Copernicus EMS)</td><td>static</td></tr>
@@ -144,7 +144,7 @@
   </div>
   <div class="timelabel" id="timelabel">—</div>
   <button id="pack" class="btn btn-pack" title="Save the last 24 h risk map, place verdicts and events as one GeoJSON file for use without network" data-i18n="pack">⬇ Offline pack</button>
-  <div class="sources">Data: EUREF EPN (RINEX), adsb.lol (ODbL), GPSJAM history, Copernicus, map © OpenStreetMap contributors</div>
+  <div class="sources">Data: EUREF EPN (RINEX), adsb.lol (ODbL), adsb.fi, GPSJAM history, Copernicus, map © OpenStreetMap contributors</div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>

@@ -14,7 +14,7 @@ Demo deep links: `#event=spoofing` · `#event=ground` · `#place=Klaipeda` · `#
 
 | Layer | Data (real, open) | What we compute |
 |---|---|---|
-| **Air** | Live ADS-B from [adsb.lol](https://adsb.lol) (ODbL), 4 poll points, every 60 s | Share of aircraft per H3 cell (≈45 km) and hour that report degraded GNSS (NACp < 8); impossible position jumps (> 1,200 km/h) as a spoofing signature |
+| **Air** | Live ADS-B from [adsb.lol](https://adsb.lol) (ODbL), fallback [adsb.fi](https://adsb.fi) open data; 2 requests/min (Lithuania + rotating corner point) | Share of aircraft per H3 cell (≈45 km) and hour that report degraded GNSS (NACp < 8); impossible position jumps (> 1,200 km/h) as a spoofing signature |
 | **Ground** | RINEX 3 from 13 EUREF Permanent Network stations around the Baltic (daily + hourly near-real-time files) | C/N0 per band (**GPS L1/L2/L5, Galileo E1/E5a/E5b/E6**) vs. each station's sidereal-day baseline; events (≥ 6 dB-Hz drop ≥ 3 min, or loss of lock) with a per-signal verdict |
 | **Impact** | **Copernicus**: ESA WorldCover 2021 (Sentinel-1/2), GHSL GHS-POP 2025 (JRC / Copernicus EMS) | People, cropland, built-up and forest area under every cell |
 | **Fusion** | all of the above + OpenStreetMap places | Air + ground incidents matched within 150 km / overlapping time; place verdicts ("Klaipėda: …") |
