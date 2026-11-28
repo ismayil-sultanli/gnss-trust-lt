@@ -8,9 +8,11 @@ Files go to raw/ground/<STATION>/ . Already-downloaded files are skipped.
 Tries several EPN data centres; prints loudly what worked and what failed.
 """
 import argparse
+import functools
 import datetime as dt
 import re
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import requests
@@ -20,25 +22,31 @@ RAW = ROOT / "raw" / "ground"
 
 # EPN stations in / around Lithuania (IDs confirmed on the EPN station list).
 DEFAULT_STATIONS = [
-    "VLNS00LTU",  # Vilnius, LT
-    "VAIN00LVA",  # Vainode, LV (near LT west border)
+    # in / at the edge of the AOI (lon 20.5-27.0, lat 53.7-56.6)
+    "VLNS00LTU",  # Vilnius, LT (Leica GRX1200: GPS + GLONASS only, no Galileo)
+    "VAIN00LVA",  # Vainode, LV (near LT north-west border)
+    "DLKS00LVA",  # Daugavpils, LV (near LT north-east border)
+    "SWKI00POL",  # Suwalki, PL (near LT south-west border)
+    # Baltic context (coast / islands)
     "IRBE00LVA",  # Irbene, LV coast
-    "RIGA00LVA",  # Riga, LV
-    "DLKS00LVA",  # Daugavpils, LV
-    "SWKI00POL",  # Suwalki, PL (near LT/Kaliningrad)
-    "LAMA00POL",  # Olsztyn, PL (near Kaliningrad)
+    "ALKS00LVA",  # Aluksne, LV
     "BPDL00POL",  # Biala Podlaska, PL
+    "REDZ00POL",  # Redzikowo, PL Baltic coast
+    "KURE00EST",  # Kuressaare, EE (Saaremaa)
+    "VIS600SWE",  # Visby, SE (Gotland)
 ]
+# Not on the BKG mirror (checked 28 Nov): RIGA00LVA, LAMA00POL.
 
 # Daily-data directory templates (year, day-of-year). First one that answers wins.
 MIRRORS = [
     "https://igs.bkg.bund.de/root_ftp/EUREF/obs/{year}/{doy:03d}/",
-    "https://epncb.oma.be/pub/obs/{year}/{doy:03d}/",
+    # ROB https paths (/pub/obs, /ftp/obs) return 404 — ROB is FTP-only; BKG is enough.
 ]
 
 HEADERS = {"User-Agent": "gnss-trust-lt-hackathon/0.1"}
 
 
+@functools.lru_cache(maxsize=None)  # one listing per day directory
 def list_dir(url: str) -> list[str]:
     r = requests.get(url, headers=HEADERS, timeout=30)
     r.raise_for_status()
@@ -79,7 +87,9 @@ def download(day: dt.date, station: str) -> Path | None:
             print(f"  ! HTTP {r.status_code} for {file_url}")
             continue
         path = out_dir / Path(name).name
-        path.write_bytes(r.content)
+        tmp = path.with_suffix(path.suffix + ".part")
+        tmp.write_bytes(r.content)
+        tmp.replace(path)
         print(f"  ✓ {path.name} ({len(r.content)/1e6:.1f} MB) from {url}")
         return path
     print(f"  ✗ NO DATA for {station} on {day}")
@@ -94,14 +104,15 @@ def main() -> None:
 
     today = dt.datetime.now(dt.timezone.utc).date()
     days = [today - dt.timedelta(days=i) for i in range(1, a.days + 1)]  # daily files appear ~next day
-    ok, fail = 0, 0
+    # warm the per-day listing cache once, then download station-days in parallel
+    jobs = [(d, st) for st in a.stations for d in days]
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        results = list(ex.map(lambda j: download(*j), jobs))
+    ok = sum(r is not None for r in results)
+    fail = len(results) - ok
     for st in a.stations:
-        print(f"== {st}")
-        for d in days:
-            if download(d, st):
-                ok += 1
-            else:
-                fail += 1
+        n = sum(r is not None for (d, s), r in zip(jobs, results) if s == st)
+        print(f"== {st}: {n}/{len(days)} days")
     print(f"\nDONE: {ok} files OK, {fail} missing")
     if ok == 0:
         print("!!! NOTHING DOWNLOADED — check internet / mirror URLs / ask RRT for LitPOS data !!!")
