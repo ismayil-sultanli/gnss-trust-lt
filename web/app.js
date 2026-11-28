@@ -493,6 +493,15 @@ function placeVerdict(f, h) {
     if (anyData) dataHours++;
     if (anyRed) { redHours++; if (k === 0) redNow = true; }
   }
+  // GPSJam daily (history) for the selected UTC day, cells within PLACE_KM
+  const gjNear = { day: new Date(h).toISOString().slice(0, 10), red: 0, data: 0 };
+  if (S.gj && S.gjIdx.has(gjNear.day) && !S.airIdx.has(h)) {
+    const di = S.gjIdx.get(gjNear.day);
+    for (const id of near) {
+      const g = S.gj.cells[id];
+      if (g && g.n[di] >= 3 && g.pct[di] != null) { gjNear.data++; if (g.pct[di] >= S.gj.thresholds.red) gjNear.red++; }
+    }
+  }
   // ground: nearest station
   let best = null;
   for (const g of S.gst ? S.gst.features : []) {
@@ -512,10 +521,16 @@ function placeVerdict(f, h) {
   else if (redNow) { cls = "crit"; icon = "⚠️"; head = T("h_now"); }
   else if (redHours) { cls = "warn"; icon = "⚠️"; head = T("h_hours", { n: redHours }); }
   else if (!dataHours && badSeen) { cls = "warn"; icon = "⚠️"; head = T("h_sparse", { b: badSeen, s: seen }); }
-  else if (dataHours) { cls = "good"; icon = "✅"; head = T("h_clean"); }
+  else if (dataHours >= 3) { cls = "good"; icon = "✅"; head = T("h_clean"); }
+  else if (gjNear.data) {
+    // no live data for this place/time: GPSJam daily map of that UTC day (24 h, independent network)
+    if (gjNear.red) { cls = "warn"; icon = "⚠️"; head = T("h_gj_red", { day: gjNear.day, red: gjNear.red, n: gjNear.data }); }
+    else { cls = "good"; icon = "✅"; head = T("h_gj_clean", { day: gjNear.day, n: gjNear.data }); }
+  }
   else if (gs && gs.status === "usable") {
-    cls = "good"; icon = "✅";
-    head = T("h_ground_ok", { name: best.name, d: Math.round(best.d) }) + (seen ? T("h_seen_ok", { s: seen }) : T("h_no_air", { r: PLACE_KM }));
+    // only a distant ground station and few aircraft: do not show a confident green
+    cls = "none"; icon = "≈";
+    head = T("h_thin", { name: best.name, d: Math.round(best.d), s: seen });
   }
   else { cls = "none"; icon = "…"; head = T("h_unknown", { r: PLACE_KM }); }
   if (gs && (gs.status === "unreliable" || gs.status === "degraded") && cls !== "crit") { cls = "crit"; icon = "⚠️"; }
@@ -562,7 +577,8 @@ function initSearch() {
     const f = feats.find((x) => norm(x.properties.name) === q) ||
       feats.find((x) => norm(x.properties.name).includes(q) || norm(x.properties.name_en || "").includes(q));
     if (!f) {
-      $("search-card").hidden = false; $("search-title").textContent = "Place check";
+      S.place = null;  // a miss must not bring back the previous place on the next update
+      $("search-card").hidden = false; $("search-title").textContent = T("lab_place");
       $("search-body").innerHTML = `<div class="hint">“${esc($("q").value)}” is not in the place list (${feats.length} Lithuanian cities, towns, airports and the Klaipėda seaport).</div>`;
       return;
     }
@@ -649,6 +665,7 @@ function downloadPack() {
     const id = f.properties.h3;
     let red = 0, data = 0, spoof = 0, last = null;
     for (let hh = from; hh <= h; hh += HOUR) {
+      if (airSrcAt(hh) !== "live") continue;  // GPSJam daily values are not hourly — do not count them 24 times
       const a = airPct(id, hh);
       if (a.pct != null) { data++; last = a.pct; if (a.pct >= S.air.thresholds.red) red++; }
       if (a.spoof) spoof += a.spoof;

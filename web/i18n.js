@@ -24,6 +24,9 @@ const I18N = {
     h_ground_ok: "Ground reference {name} ({d} km): all signals usable",
     h_seen_ok: " · {s} aircraft passing nearby, none degraded", h_no_air: " — no aircraft data within {r} km",
     h_unknown: "No aircraft data within {r} km for the last 24 h — status unknown",
+    h_gj_red: "Daily air map {day} (GPSJam): interference in {red} of {n} cells nearby",
+    h_gj_clean: "Daily air map {day} (GPSJam): no interference in {n} cells nearby",
+    h_thin: "Probably OK — thin evidence: ground station {name} ({d} km) all signals usable; only {s} aircraft passed nearby",
     lang_btn: "LT",
   },
   lt: {
@@ -49,6 +52,9 @@ const I18N = {
     h_ground_ok: "Antžeminė stotis {name} ({d} km): visi signalai veikia",
     h_seen_ok: " · {s} netoliese skridę orlaiviai, trikdžių nėra", h_no_air: " — {r} km spinduliu orlaivių duomenų nėra",
     h_unknown: "Per pastarąsias 24 h {r} km spinduliu orlaivių duomenų nėra — būklė nežinoma",
+    h_gj_red: "Dienos oro žemėlapis {day} (GPSJam): trikdžiai {red} iš {n} netoliese esančių langelių",
+    h_gj_clean: "Dienos oro žemėlapis {day} (GPSJam): {n} netoliese esančiuose langeliuose trikdžių nėra",
+    h_thin: "Tikriausiai gerai, bet duomenų mažai: stotis {name} ({d} km) — visi signalai veikia; netoliese praskrido tik {s} orlaiviai",
     lang_btn: "EN",
   },
 };
