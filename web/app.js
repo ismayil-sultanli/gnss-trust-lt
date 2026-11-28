@@ -66,6 +66,8 @@ function bandStatus(drop) {
 function verdictText(status) {
   const groups = { unreliable: [], degraded: [], usable: [] };
   for (const b of BAND_ORDER) if (status[b] && groups[status[b]]) groups[status[b]].push(BAND_LABEL[b]);
+  if (LANG === "lt") return ["unreliable", "degraded", "usable"].filter((k) => groups[k].length)
+    .map((k) => `${T("grp_" + k)}: ${groups[k].join(", ")}`).join("; ").replace(/^./, (c) => c.toUpperCase());
   return ["unreliable", "degraded", "usable"].filter((k) => groups[k].length)
     .map((k) => `${groups[k].join(", ")} ${k}`).join("; ");
 }
@@ -108,8 +110,10 @@ const DEV_ICON = { usable: "✅", degraded: "⚠️", unreliable: "⛔" };
 function devicesHtml(bands) {
   if (!bands || !Object.keys(bands).length || typeof deviceVerdicts !== "function") return "";
   const d = deviceVerdicts(bands);
-  return d.length ? `<div class="card-label" style="margin-top:10px">What it means for your receiver</div><ul class="devices">` +
-    d.map((x) => `<li class="dev-${x.status}"><span>${DEV_ICON[x.status]} ${esc(x.device)}</span><span>${esc(x.status)}</span><small>${esc(x.why)}</small></li>`).join("") + "</ul>" : "";
+  const key = { "Phone / basic drone (single-frequency L1/E1)": "dev_l1", "Dual-frequency phone / drone (L1 + L5/E5a)": "dev_dual",
+    "RTK / survey / precision farming (multi-band)": "dev_rtk", "Aviation (GPS L1 C/A + EGNOS)": "dev_avi" };
+  return d.length ? `<div class="card-label" style="margin-top:10px">${esc(T("dev_title"))}</div><ul class="devices">` +
+    d.map((x) => `<li class="dev-${x.status}"><span>${DEV_ICON[x.status]} ${esc(key[x.device] ? T(key[x.device]) : x.device)}</span><span>${esc(T(x.status))}</span><small>${esc(x.why)}</small></li>`).join("") + "</ul>" : "";
 }
 
 /** Interference floor (line of sight): lowest degraded altitude and healthy aircraft below it. */
@@ -332,7 +336,7 @@ function renderStation() {
   const st = S.station, h = S.hours[S.idx];
   const f = S.gst.features.find((x) => x.properties.station_id === st);
   const p = f.properties;
-  $("station-title").textContent = `Ground station · ${p.name} (${p.country}) · ${st}`;
+  $("station-title").textContent = `${T("lab_station")} · ${p.name} (${p.country}) · ${st}`;
   const s = groundIndex(st);
   const res = stationStatus(st, h);
 
@@ -485,17 +489,16 @@ function placeVerdict(f, h) {
   const gsAsOf = gs && gs.status !== "none" && gsHour !== h ? ` (as of ${fmt(gsHour).slice(11)} UTC — newer data not published yet)` : "";
 
   let cls, icon, head;
-  if (spoof24) { cls = "crit"; icon = "⛔"; head = "Possible GNSS spoofing nearby in the last 24 h — don't trust satellite position alone"; }
-  else if (redNow) { cls = "crit"; icon = "⚠️"; head = "GNSS interference nearby now — don't rely on GPS L1 alone"; }
-  else if (redHours) { cls = "warn"; icon = "⚠️"; head = `Interference nearby in ${redHours} of the last 24 h`; }
-  else if (!dataHours && badSeen) { cls = "warn"; icon = "⚠️"; head = `${badSeen} of ${seen} aircraft passing nearby reported degraded GNSS (sparse traffic)`; }
-  else if (dataHours) { cls = "good"; icon = "✅"; head = "No interference seen by aircraft nearby in the last 24 h"; }
+  if (spoof24) { cls = "crit"; icon = "⛔"; head = T("h_spoof"); }
+  else if (redNow) { cls = "crit"; icon = "⚠️"; head = T("h_now"); }
+  else if (redHours) { cls = "warn"; icon = "⚠️"; head = T("h_hours", { n: redHours }); }
+  else if (!dataHours && badSeen) { cls = "warn"; icon = "⚠️"; head = T("h_sparse", { b: badSeen, s: seen }); }
+  else if (dataHours) { cls = "good"; icon = "✅"; head = T("h_clean"); }
   else if (gs && gs.status === "usable") {
     cls = "good"; icon = "✅";
-    head = `Ground reference ${best.name} (${Math.round(best.d)} km): all signals usable` +
-      (seen ? ` · ${seen} aircraft passing nearby, none degraded` : ` — no aircraft data within ${PLACE_KM} km`);
+    head = T("h_ground_ok", { name: best.name, d: Math.round(best.d) }) + (seen ? T("h_seen_ok", { s: seen }) : T("h_no_air", { r: PLACE_KM }));
   }
-  else { cls = "none"; icon = "…"; head = `No aircraft data within ${PLACE_KM} km for the last 24 h — status unknown`; }
+  else { cls = "none"; icon = "…"; head = T("h_unknown", { r: PLACE_KM }); }
   if (gs && (gs.status === "unreliable" || gs.status === "degraded") && cls !== "crit") { cls = "crit"; icon = "⚠️"; }
 
   const facts = [
@@ -521,10 +524,10 @@ function checkPlace(f, fly = true) {
   const [lon, lat] = f.geometry.coordinates, p = f.properties, h = S.hours[S.idx];
   const { cls, icon, head, facts, best, gs: gsv } = placeVerdict(f, h);
   $("search-card").hidden = false;
-  $("search-title").textContent = `Place check · ${p.name}`;
+  $("search-title").textContent = `${T("lab_place")} · ${p.name}`;
   $("search-body").innerHTML = `<div class="big-verdict ${cls}"><span>${icon}</span><span>${esc(head)}</span></div>` +
     `<ul class="facts">${facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` +
-    (gsv && gsv.status !== "none" ? devicesHtml(gsv.bands).replace("What it means for your receiver", `Your receiver, per nearest ground station (${esc(best.name)})`) : "");
+    (gsv && gsv.status !== "none" ? devicesHtml(gsv.bands).replace(esc(T("dev_title")), `${esc(T("dev_title"))} (${esc(best.name)})`) : "");
   S.place = f;
   if (map && fly) map.flyTo([lat, lon], 8, { duration: 0.8 });
   if (best) selectStation(best.id);
@@ -723,6 +726,13 @@ function applyHash() {
   window.addEventListener("offline", offlineBanner);
   $("pack").addEventListener("click", downloadPack);
   $("about-btn").addEventListener("click", () => $("about").showModal());
+  applyStaticI18n();
+  $("lang-btn").textContent = T("lang_btn");
+  $("lang-btn").addEventListener("click", () => {
+    setLang(LANG === "lt" ? "en" : "lt");
+    $("lang-btn").textContent = T("lang_btn");
+    if (S.hours.length) { if (S.place) checkPlace(S.place, false); else update(); if (S.station && !S.place) renderStation(); }
+  });
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch((e) => console.warn("SW not registered:", e));
   if (typeof L !== "undefined") {
     initMap(); drawHexes(); drawStations(); drawSites();

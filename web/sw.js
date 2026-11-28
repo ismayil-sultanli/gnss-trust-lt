@@ -2,7 +2,7 @@
    App shell & data: network first (always fresh when online), cached copy when offline.
    Cached data responses carry X-GTL-Cached-At so the page can say how old they are.
    Map tiles and CDN libraries: cache first (tiles you have looked at stay available offline). */
-const SHELL = "gtl-shell-v3", DATA = "gtl-data-v1", TILES = "gtl-tiles-v1";
+const SHELL = "gtl-shell-v4", DATA = "gtl-data-v1", TILES = "gtl-tiles-v1";
 const MAX_TILES = 800;
 const CDN = [
   "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css",
@@ -15,7 +15,7 @@ const DATA_FILES = ["hex_grid.geojson", "air_timeseries.json", "ground_stations.
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const shell = await caches.open(SHELL);
-    await shell.addAll(["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icon.svg", "devices.js"]);
+    await shell.addAll(["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icon.svg", "devices.js", "i18n.js"]);
     await Promise.all(CDN.map((u) => fetch(u, { mode: "no-cors" }).then((r) => shell.put(u, r)).catch(() => {})));
     // pre-cache the data so a crew that opened the page once is covered
     await Promise.all(DATA_FILES.map((f) => stampAndCache(new Request(new URL("../data/" + f, self.location).href)).catch(() => {})));

@@ -46,6 +46,7 @@ Status: Saturday 28 Nov 2026, ~13:00 UTC.
 | Footprint area | Spherical polygon area vs sum of H3 cell areas | max difference 0.01 % |
 | Airports (OSM) | vs published aerodrome reference points | 0.10–0.14 km |
 | Population (GHSL) | Cell containing central Vilnius | 580,000 (Vilnius city ≈ 590,000) |
+| Lithuanian UI | Key parity test (47 keys in EN and LT, placeholders identical, every key used in HTML/JS defined) | pass. **Translations were written by the AI assistant: ask a native speaker to proofread before the pitch** |
 | Land cover resolution | WorldCover overview level vs built-up share | 1:32 under-counted built-up area by 22 %, so 1:8 (~80 m) is used |
 
 ## 4. Publishing safety

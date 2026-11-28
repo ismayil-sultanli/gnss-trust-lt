@@ -15,15 +15,16 @@
 <header class="top">
   <div class="brand">
     <h1>GNSS Trust LT</h1>
-    <p class="tag">Where GNSS can't be trusted — in the air and on the ground — and which signal still works</p>
+    <p class="tag" data-i18n="tag">Where GNSS can't be trusted — in the air and on the ground — and which signal still works</p>
   </div>
   <form id="search" class="search" role="search" autocomplete="off">
-    <input id="q" type="search" list="sites" placeholder="Search a place, e.g. Klaipėda" aria-label="Search a place">
+    <input id="q" type="search" list="sites" placeholder="Search a place, e.g. Klaipėda" data-i18n-ph="search_ph" aria-label="Search a place">
     <datalist id="sites"></datalist>
-    <button class="btn" type="submit">Check</button>
+    <button class="btn" type="submit" data-i18n="check">Check</button>
   </form>
   <div id="freshness" class="freshness" aria-live="polite"></div>
-  <button id="about-btn" class="btn btn-about" type="button" aria-haspopup="dialog">ⓘ About &amp; methods</button>
+  <button id="about-btn" class="btn btn-about" type="button" aria-haspopup="dialog" data-i18n="about">ⓘ About &amp; methods</button>
+  <button id="lang-btn" class="btn btn-about" type="button" aria-label="Language / Kalba">LT</button>
 </header>
 
 <dialog id="about" class="about" aria-labelledby="about-title">
@@ -83,18 +84,18 @@
   <section class="mapwrap" aria-label="Map">
     <div id="map"></div>
     <div class="legend" aria-label="Legend">
-      <div class="legend-title">Aircraft with degraded GNSS (NACp&nbsp;&lt;&nbsp;8), per hour</div>
-      <div class="legend-row"><span class="sw sw-good"></span>OK &lt; 2&nbsp;%</div>
-      <div class="legend-row"><span class="sw sw-warn"></span>Some interference 2–10&nbsp;%</div>
-      <div class="legend-row"><span class="sw sw-crit"></span>Interference ≥ 10&nbsp;%</div>
-      <div class="legend-row"><span class="sw sw-none"></span>No data (&lt; 3 aircraft)</div>
-      <div class="legend-row"><span class="spoof-icon" aria-hidden="true">⚠</span>Possible spoofing (impossible jump)</div>
-      <div class="legend-row"><span class="sw sw-dash"></span>Dashed = GPSJam daily history</div>
-      <div class="legend-title legend-gap">Ground reference stations (EUREF)</div>
-      <div class="legend-row"><span class="dot dot-good"></span>All signals usable</div>
-      <div class="legend-row"><span class="dot dot-warn"></span>Degraded (3–6 dB-Hz down)</div>
-      <div class="legend-row"><span class="dot dot-crit"></span>Unreliable (&gt; 6 dB-Hz down)</div>
-      <div class="legend-row"><span class="dot dot-none"></span>No data for this hour</div>
+      <div class="legend-title" data-i18n="leg_air">Aircraft with degraded GNSS (NACp &lt; 8), per hour</div>
+      <div class="legend-row"><span class="sw sw-good"></span><span data-i18n="leg_ok">OK &lt; 2 %</span></div>
+      <div class="legend-row"><span class="sw sw-warn"></span><span data-i18n="leg_some">Some interference 2–10 %</span></div>
+      <div class="legend-row"><span class="sw sw-crit"></span><span data-i18n="leg_int">Interference ≥ 10 %</span></div>
+      <div class="legend-row"><span class="sw sw-none"></span><span data-i18n="leg_nodata">No data (&lt; 3 aircraft)</span></div>
+      <div class="legend-row"><span class="spoof-icon" aria-hidden="true">⚠</span><span data-i18n="leg_spoof">Possible spoofing (impossible jump)</span></div>
+      <div class="legend-row"><span class="sw sw-dash"></span><span data-i18n="leg_dash">Dashed = GPSJam daily history</span></div>
+      <div class="legend-title legend-gap" data-i18n="leg_ground">Ground reference stations (EUREF)</div>
+      <div class="legend-row"><span class="dot dot-good"></span><span data-i18n="leg_g_ok">All signals usable</span></div>
+      <div class="legend-row"><span class="dot dot-warn"></span><span data-i18n="leg_g_deg">Degraded (3–6 dB-Hz down)</span></div>
+      <div class="legend-row"><span class="dot dot-crit"></span><span data-i18n="leg_g_unr">Unreliable (&gt; 6 dB-Hz down)</span></div>
+      <div class="legend-row"><span class="dot dot-none"></span><span data-i18n="leg_g_none">No data for this hour</span></div>
     </div>
   </section>
 
@@ -104,24 +105,24 @@
       <div id="search-body"></div>
     </div>
     <div class="card" id="now-card">
-      <div class="card-label">Selected hour (UTC)</div>
+      <div class="card-label" data-i18n="lab_hour">Selected hour (UTC)</div>
       <div class="now-time" id="now-time">—</div>
       <div class="kpis">
-        <div class="kpi"><div class="kpi-val" id="kpi-red">—</div><div class="kpi-lab">air cells with interference</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpi-cov">—</div><div class="kpi-lab">air cells with data</div></div>
-        <div class="kpi"><div class="kpi-val" id="kpi-st">—</div><div class="kpi-lab">ground stations degraded</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-red">—</div><div class="kpi-lab" data-i18n="kpi_red">air cells with interference</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-cov">—</div><div class="kpi-lab" data-i18n="kpi_cov">air cells with data</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-st">—</div><div class="kpi-lab" data-i18n="kpi_st">ground stations degraded</div></div>
       </div>
       <div id="air-note" class="note"></div>
     </div>
 
     <div class="card" id="impact-card">
-      <div class="card-label">Impact under interference (Copernicus)</div>
+      <div class="card-label" data-i18n="lab_impact">Impact under interference (Copernicus)</div>
       <div id="impact-body" class="waiting">⏳ waiting for impact data (<code>data/impact.json</code>)</div>
     </div>
 
     <div class="card" id="station-card">
       <div class="card-label" id="station-title">Ground station</div>
-      <div id="station-body" class="hint">Click a station on the map to see GPS vs Galileo signal strength.</div>
+      <div id="station-body" class="hint" data-i18n="hint_station">Click a station on the map to see GPS vs Galileo signal strength.</div>
       <div class="chartbox" id="chartbox" hidden>
         <canvas id="chart" aria-label="Signal strength change versus normal, per band"></canvas>
       </div>
@@ -129,7 +130,7 @@
     </div>
 
     <div class="card" id="events-card">
-      <div class="card-label">Interference events</div>
+      <div class="card-label" data-i18n="lab_events">Interference events</div>
       <div id="events-body" class="waiting">⏳ loading…</div>
     </div>
   </aside>
@@ -142,12 +143,13 @@
     <input id="slider" type="range" min="0" max="0" value="0" aria-label="Hour">
   </div>
   <div class="timelabel" id="timelabel">—</div>
-  <button id="pack" class="btn btn-pack" title="Save the last 24 h risk map, place verdicts and events as one GeoJSON file for use without network">⬇ Offline pack</button>
+  <button id="pack" class="btn btn-pack" title="Save the last 24 h risk map, place verdicts and events as one GeoJSON file for use without network" data-i18n="pack">⬇ Offline pack</button>
   <div class="sources">Data: EUREF EPN (RINEX), adsb.lol (ODbL), GPSJAM history, Copernicus, map © OpenStreetMap contributors</div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="i18n.js"></script>
 <script src="devices.js"></script>
 <script src="app.js"></script>
 </body>
