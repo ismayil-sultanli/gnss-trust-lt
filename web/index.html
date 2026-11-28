@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GNSS Trust LT</title>
+<meta name="description" content="Where and when GNSS can't be trusted around Lithuania — in the air and on the ground — and which signal still works.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <h1>GNSS Trust LT</h1>
+    <p class="tag">Where GNSS can't be trusted — in the air and on the ground — and which signal still works</p>
+  </div>
+  <div id="freshness" class="freshness" aria-live="polite"></div>
+</header>
+
+<div id="alerts" class="alerts" role="status" aria-live="polite"></div>
+
+<main class="layout">
+  <section class="mapwrap" aria-label="Map">
+    <div id="map"></div>
+    <div class="legend" aria-label="Legend">
+      <div class="legend-title">Aircraft with degraded GNSS (NACp&nbsp;&lt;&nbsp;8), per hour</div>
+      <div class="legend-row"><span class="sw sw-good"></span>OK &lt; 2&nbsp;%</div>
+      <div class="legend-row"><span class="sw sw-warn"></span>Some interference 2–10&nbsp;%</div>
+      <div class="legend-row"><span class="sw sw-crit"></span>Interference ≥ 10&nbsp;%</div>
+      <div class="legend-row"><span class="sw sw-none"></span>No data (&lt; 3 aircraft)</div>
+      <div class="legend-row"><span class="spoof-icon" aria-hidden="true">⚠</span>Possible spoofing (impossible jump)</div>
+      <div class="legend-title legend-gap">Ground reference stations (EUREF)</div>
+      <div class="legend-row"><span class="dot dot-good"></span>All signals usable</div>
+      <div class="legend-row"><span class="dot dot-warn"></span>Degraded (3–6 dB-Hz down)</div>
+      <div class="legend-row"><span class="dot dot-crit"></span>Unreliable (&gt; 6 dB-Hz down)</div>
+      <div class="legend-row"><span class="dot dot-none"></span>No data for this hour</div>
+    </div>
+  </section>
+
+  <aside class="panel" aria-label="Details">
+    <div class="card" id="now-card">
+      <div class="card-label">Selected hour (UTC)</div>
+      <div class="now-time" id="now-time">—</div>
+      <div class="kpis">
+        <div class="kpi"><div class="kpi-val" id="kpi-red">—</div><div class="kpi-lab">air cells with interference</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-cov">—</div><div class="kpi-lab">air cells with data</div></div>
+        <div class="kpi"><div class="kpi-val" id="kpi-st">—</div><div class="kpi-lab">ground stations degraded</div></div>
+      </div>
+      <div id="air-note" class="note"></div>
+    </div>
+
+    <div class="card" id="impact-card">
+      <div class="card-label">Impact under interference (Copernicus)</div>
+      <div id="impact-body" class="waiting">⏳ waiting for impact data (<code>data/impact.json</code>)</div>
+    </div>
+
+    <div class="card" id="station-card">
+      <div class="card-label" id="station-title">Ground station</div>
+      <div id="station-body" class="hint">Click a station on the map to see GPS vs Galileo signal strength.</div>
+      <div class="chartbox" id="chartbox" hidden>
+        <canvas id="chart" aria-label="Signal strength change versus normal, per band"></canvas>
+      </div>
+      <div id="station-verdict"></div>
+    </div>
+
+    <div class="card" id="events-card">
+      <div class="card-label">Interference events</div>
+      <div id="events-body" class="waiting">⏳ loading…</div>
+    </div>
+  </aside>
+</main>
+
+<footer class="timebar" aria-label="Time">
+  <button id="play" class="btn" aria-label="Play">▶</button>
+  <div class="slider-wrap">
+    <div id="avail" class="avail" aria-hidden="true"></div>
+    <input id="slider" type="range" min="0" max="0" value="0" aria-label="Hour">
+  </div>
+  <div class="timelabel" id="timelabel">—</div>
+  <div class="sources">Data: EUREF EPN (RINEX), adsb.lol (ODbL), map © OpenStreetMap contributors</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
