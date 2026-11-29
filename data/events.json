@@ -3228,7 +3228,7 @@
   "station_id": "SWKI00POL",
   "distance_km": 48,
   "ground_check": {
-   "status": "partial",
+   "status": "clean",
    "bands": {
     "GPS_L1": "usable",
     "GPS_L2": "usable",
@@ -3238,12 +3238,12 @@
     "GAL_E5b": "usable"
    },
    "drops": {
-    "GPS_L1": 0.2,
+    "GPS_L1": 0.1,
     "GPS_L2": -0.1,
     "GPS_L5": 0.2,
     "GAL_E1": 0.1,
-    "GAL_E5a": 0.1,
-    "GAL_E5b": 0.0
+    "GAL_E5a": 0.2,
+    "GAL_E5b": 0.2
    },
    "worst_5min": {
     "GPS_L1": -0.8,
@@ -3253,20 +3253,20 @@
     "GAL_E5a": -0.4,
     "GAL_E5b": -0.6
    },
-   "coverage": 0.5,
+   "coverage": 1.0,
    "ground_events_1min": 0
   },
   "drop_db": {
-   "GPS_L1": 0.2,
+   "GPS_L1": 0.1,
    "GPS_L2": -0.1,
    "GPS_L5": 0.2,
    "GAL_E1": 0.1,
-   "GAL_E5a": 0.1,
-   "GAL_E5b": 0.0
+   "GAL_E5a": 0.2,
+   "GAL_E5b": 0.2
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 3 cell-hours); lowest affected aircraft FL148; ground station Suwalki (48 km): signals usable in the 50 % of the window with data — not conclusive",
+  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 3 cell-hours); lowest affected aircraft FL148; ground station Suwalki (48 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-069",
   "duration_min": 120
  },
@@ -3321,11 +3321,49 @@
   "station_id": "KURE00EST",
   "distance_km": 101,
   "ground_check": {
-   "status": "no_data"
+   "status": "clean",
+   "bands": {
+    "GPS_L1": "usable",
+    "GPS_L2": "usable",
+    "GPS_L5": "usable",
+    "GAL_E1": "usable",
+    "GAL_E5a": "usable",
+    "GAL_E5b": "usable",
+    "GAL_E6": "usable"
+   },
+   "drops": {
+    "GPS_L1": 0.1,
+    "GPS_L2": 0.1,
+    "GPS_L5": 0.1,
+    "GAL_E1": 0.5,
+    "GAL_E5a": 0.4,
+    "GAL_E5b": 0.4,
+    "GAL_E6": 0.3
+   },
+   "worst_5min": {
+    "GPS_L1": 0.0,
+    "GPS_L2": -0.1,
+    "GPS_L5": -0.1,
+    "GAL_E1": 0.2,
+    "GAL_E5a": 0.2,
+    "GAL_E5b": 0.2,
+    "GAL_E6": 0.0
+   },
+   "coverage": 1.0,
+   "ground_events_1min": 0
+  },
+  "drop_db": {
+   "GPS_L1": 0.1,
+   "GPS_L2": 0.1,
+   "GPS_L5": 0.1,
+   "GAL_E1": 0.5,
+   "GAL_E5a": 0.4,
+   "GAL_E5b": 0.4,
+   "GAL_E6": 0.3
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL330; ground station Kuressaare (101 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL330; ground station Kuressaare (101 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-072",
   "duration_min": 60
  },
@@ -3348,11 +3386,45 @@
   "station_id": "REDZ00POL",
   "distance_km": 116,
   "ground_check": {
-   "status": "no_data"
+   "status": "clean",
+   "bands": {
+    "GPS_L1": "usable",
+    "GPS_L2": "usable",
+    "GPS_L5": "usable",
+    "GAL_E1": "usable",
+    "GAL_E5a": "usable",
+    "GAL_E5b": "usable"
+   },
+   "drops": {
+    "GPS_L1": 0.2,
+    "GPS_L2": 0.2,
+    "GPS_L5": 0.2,
+    "GAL_E1": 0.5,
+    "GAL_E5a": 0.7,
+    "GAL_E5b": 0.7
+   },
+   "worst_5min": {
+    "GPS_L1": -0.1,
+    "GPS_L2": 0.2,
+    "GPS_L5": 0.0,
+    "GAL_E1": 0.0,
+    "GAL_E5a": 0.3,
+    "GAL_E5b": 0.5
+   },
+   "coverage": 1.0,
+   "ground_events_1min": 0
+  },
+  "drop_db": {
+   "GPS_L1": 0.2,
+   "GPS_L2": 0.2,
+   "GPS_L5": 0.2,
+   "GAL_E1": 0.5,
+   "GAL_E5a": 0.7,
+   "GAL_E5b": 0.7
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); lowest affected aircraft FL350; ground station Redzikowo (116 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); lowest affected aircraft FL350; ground station Redzikowo (116 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-073",
   "duration_min": 60
  },
@@ -3393,7 +3465,7 @@
   "air": {
    "spoof_aircraft": 1
   },
-  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Kuressaare (102 km): no data yet for this hour",
+  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Kuressaare (102 km): all signals usable",
   "event_id": "EV-075",
   "duration_min": 60
  },
@@ -3409,9 +3481,9 @@
    "degraded_reports": 2,
    "aircraft_n": 3,
    "spoof": 0,
-   "last_hour_partial": true,
+   "last_hour_partial": false,
    "alt_floor_ft": 2175,
-   "ok_below_max": 0
+   "ok_below_max": 1
   },
   "station_id": "REDZ00POL",
   "distance_km": 70,
