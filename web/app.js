@@ -707,11 +707,43 @@ function checkPlace(f, fly = true) {
   $("search-body").innerHTML = (pv ? `<div class="persona-verdict ${pv.cls}">${markHtml(pv.cls)}<span><b>${esc(pv.who)}:</b> ${esc(pv.text)}</span></div>` : "") +
     `<div class="big-verdict ${cls}">${icon}<span>${esc(head)}</span></div>` +
     `<ul class="facts">${facts.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` +
-    (gsv && gsv.status !== "none" ? devicesHtml(gsv.bands).replace(esc(T("dev_title")), `${esc(T("dev_title"))} (${esc(best.name)})`) : "");
+    (gsv && gsv.status !== "none" ? devicesHtml(gsv.bands).replace(esc(T("dev_title")), `${esc(T("dev_title"))} (${esc(best.name)})`) : "") +
+    (p.type === "airport" || ($("persona") && $("persona").value === "airline") ? egnosHtml(lat, lon, h, cls) : "");
   S.place = f;
   if (fly) showTab("place");
   if (map && fly) map.flyTo([lat, lon], 8, { duration: 0.8 });
   if (best) selectStation(best.id);
+}
+
+// ------------------------------------------------------------------ EGNOS for aviation
+// EGNOS (the EU's SBAS) is broadcast on L1 from geostationary satellites; PRN 123 (31.5° E) and PRN 136 (5° E) are
+// the operational signals we measure (ground/process.py EGNOS_L1 = S23/S36).
+const EGNOS_GEO = [{ prn: 123, lon: 31.5 }, { prn: 136, lon: 5.0 }];
+function geoLook(lat, lon, satLon) {   // elevation / azimuth of a geostationary satellite (spherical Earth)
+  const r = Math.PI / 180, g = (satLon - lon) * r, L = lat * r, c = Math.cos(g) * Math.cos(L);
+  const el = Math.atan((c - 0.1512) / Math.sqrt(1 - c * c)) / r;
+  const az = 180 - Math.atan2(Math.tan(g), Math.sin(L)) / r;   // satellite east of the site -> azimuth < 180
+  return { el: Math.round(el), az: Math.round((az + 360) % 360) };
+}
+function egnosHtml(lat, lon, h, placeCls) {
+  const dir = (az) => ["N", "NE", "E", "SE", "S", "SW", "W", "NW"][Math.round(az / 45) % 8];
+  const look = EGNOS_GEO.map((g) => ({ ...g, ...geoLook(lat, lon, g.lon) }));
+  // EGNOS L1 signal strength where it is measured (stations whose RINEX contains the EGNOS satellites)
+  const meas = (S.gst ? S.gst.features : []).map((f) => {
+    const id = f.properties.station_id, st = stationStatus(id, h);
+    return { name: f.properties.name, st: st.bands && st.bands.EGNOS_L1, drop: st.drops && st.drops.EGNOS_L1,
+      d: kmBetween(lat, lon, f.geometry.coordinates[1], f.geometry.coordinates[0]) };
+  }).filter((x) => x.st && x.st !== "none").sort((a, b) => a.d - b.d);
+  const sig = meas.length ? meas.map((m) => `${esc(m.name)} ${m.st}${m.drop != null ? ` (${m.drop > 0 ? "+" : ""}${m.drop} dB)` : ""}, ${Math.round(m.d)} km`).join("; ")
+    : "no station measured EGNOS in this hour";
+  const risk = placeCls === "crit" ? ["crit", "EGNOS-based guidance at risk here: aircraft near this place report degraded GNSS, and EGNOS uses the same L1 band. Plan for non-GNSS approaches (ILS/VOR) and expect loss of SBAS."]
+    : placeCls === "warn" ? ["warn", "Some L1 interference nearby: EGNOS-based guidance may drop out; keep a conventional approach available."]
+    : ["good", "No L1 interference seen near this place in this hour: no sign that EGNOS-based guidance is affected."];
+  return `<div class="card-label" style="margin-top:12px">EGNOS (SBAS) for aviation</div>` +
+    `<div class="persona-verdict ${risk[0]}">${markHtml(risk[0])}<span>${risk[1]}</span></div>` +
+    `<ul class="facts"><li>EGNOS signal strength vs normal: ${sig}.</li>` +
+    `<li>Seen from here, the EGNOS satellites are low in the sky: ${look.map((g) => `PRN ${g.prn} at ${g.el}° elevation (${dir(g.az)})`).join(", ")}. ` +
+    `Low-elevation signals arrive close to the horizon, where a ground-based jammer is, so EGNOS is among the first signals an L1 jammer overpowers.</li></ul>`;
 }
 
 // ------------------------------------------------------------------ user type (persona)

@@ -115,3 +115,8 @@ Same UTC day, same H3 res-4 cells (≥ 3 aircraft in both datasets), GPSJam form
 precision 54.0 %, recall 58.7 %, F1 0.56 · **Cohen's κ = 0.45 (moderate agreement)**.
 Caveats: our collection covers only part of the day (Mac slept ~14–19 UTC) from 2 of 4 poll circles per poll and a
 different receiver network (adsb.lol vs ADS-B Exchange/airplanes.live). We report this as is; it is not a perfect match.
+Sensitivity (28 Nov): requiring more aircraft per cell in both datasets does not raise agreement —
+min 3: κ 0.45 (242 cells) · min 5: 0.47 (216) · min 10: 0.40 (146) · min 20: 0.30 (60) · min 30: 0.46 (18).
+So the disagreement is not small-sample noise; it comes from different receiver networks and our partial-day coverage.
+We did not tune our thresholds to GPSJam (that would make the check meaningless). A second overlap day (29 Nov, full
+collection at 30 s) becomes available after 00:00 UTC on 30 Nov.
