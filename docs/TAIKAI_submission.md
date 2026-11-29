@@ -18,7 +18,7 @@ GNSS interference in the region is now routine. Pilots filed 302 interference re
 
 ## Solution
 GNSS Trust LT fuses three open, real data streams into one verdict per place and hour:
-1. **Air:** live ADS-B position-quality reports (NACp/NIC) from aircraft over the Baltic region, aggregated into ≈45 km hexagons every hour. It also includes a kinematic spoofing check (impossible position jumps).
+1. **Air:** live ADS-B position-quality reports (NACp/NIC) from aircraft over the Baltic region, aggregated into hexagons about 40 km across every hour. It also includes a kinematic spoofing check (impossible position jumps).
 2. **Ground:** RINEX observations from EUREF reference stations around Lithuania. For each **Galileo (E1, E5a, E5b, E6)** and GPS (L1, L2, L5) band, we measure the drop in signal strength against the station's own sidereal-day baseline and derive per-signal verdicts such as "GPS L1 unreliable; GPS L5 usable; Galileo E5a degraded but tracked". The dashboard also translates them per receiver type (single-frequency phone/drone, dual-frequency, RTK, aviation).
 3. **Impact:** **Copernicus** land cover (ESA WorldCover, Sentinel-1/2) and GHSL population show how many people and how much cropland lie under an affected area.
 
@@ -31,7 +31,8 @@ Users can search a place (e.g. "Klaipėda") and get a verdict card. They can rep
 
 ## Evidence from real data (this weekend)
 - Redzikowo (Baltic coast), 23 Nov 2026, 11:20–11:26 UTC: GPS L1 −9.6 dB-Hz and Galileo E1 −11.3 dB-Hz, while Galileo E5a dropped only about −3 dB-Hz and stayed tracked.
-- <N> of <M> aircraft seen over the Baltic reported degraded GNSS at least once (live since 28 Nov 09:28 UTC). <K> air events had a clean ground reference station within 150 km.
+- 260 of 1,399 aircraft (19 %) seen over the Baltic reported degraded GNSS at least once (live collection since 28 Nov 09:28 UTC, with gaps when the collector was offline). 19 air events had a clean ground reference station within 150 km (4 more had no station nearby, 4 had ground data not yet published).
+- Independent check vs GPSJam on 28 Nov (first full overlap day): Cohen's κ = 0.45 (moderate agreement), 242 cells.
 - A recurring "parked aircraft" pattern over the southern Baltic / northern Poland: an airliner at FL270 reported at a fixed point at 8 kt, jumping 106–262 km within a minute, five times in 20 minutes. This is consistent with spoofing (a kinematic signature, not proof).
 - Stations in and next to Lithuania showed no ground event ≥ 6 dB in 14 days. No incident has yet been observed by air and ground at the same time; we say this openly.
 
@@ -45,6 +46,7 @@ Air-only maps exist (gpsjam, Flightradar24, Spire), research maps from reference
 - **B2G:** resilience dashboards and alerts for regulators and civil protection (e.g. RRT), with national data partnerships (LitPOS).
 - **B2B:** API and alerts for airports, the Klaipėda port, ag-machinery and drone operators, and insurers.
 - **Free public tier:** place check for citizens and small operators.
+- **Data licences:** commercial tiers will use licensed ADS-B feeds; adsb.fi (non-commercial) and GPSJam are used for this prototype only.
 
 ## Roadmap
 Galileo OSNMA authentication · Android phones as crowd sensors (raw GNSS measurements) · LitPOS/RRT data partnership · Baltic rollout · integration with maritime trust tools (e.g. TRUST-TRACK).

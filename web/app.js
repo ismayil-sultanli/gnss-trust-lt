@@ -397,7 +397,7 @@ function updateImpact(h, hasAir) {
       `<div class="kpi"><div class="kpi-val">${nC(ltCrop)}</div><div class="kpi-lab">ha cropland in focus box</div></div>` +
       `<div class="kpi"><div class="kpi-val">${ltCells}</div><div class="kpi-lab">affected cells in focus box</div></div></div>` +
       `<div class="note">Under air cells with interference this hour${daily}. The focus box includes border areas of neighbouring countries. Whole Baltic region: ${cells} cells, ${n0(pop)} people, ${n0(crop)} ha cropland.` +
-      ` Sources: ESA WorldCover 2021 (Copernicus Sentinel-1/2), GHSL population 2025.</div>`;
+      ` Sources: © ESA WorldCover project 2021 / contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium; GHSL population 2025.</div>`;
 }
 
 // ------------------------------------------------------------------ tabs + status strip
@@ -877,7 +877,7 @@ function downloadPack() {
     generated_utc: new Date().toISOString(), window_utc: [fmt(from), fmt(h + HOUR)],
     how_to_read: "risk per H3 cell from aircraft GNSS integrity (NACp) over the last 24 h; key_site verdicts; " +
       "ground station signal status (GPS vs Galileo). Open in any GIS / map app that reads GeoJSON.",
-    sources: ["EUREF EPN RINEX", "adsb.lol (ODbL)", "ESA WorldCover 2021 (Copernicus Sentinel-1/2)",
+    sources: ["EUREF EPN RINEX", "adsb.lol (ODbL)", "adsb.fi open data (non-commercial)", "GPSJAM daily maps (gpsjam.org)", "ESA WorldCover 2021 (Copernicus Sentinel-1/2)",
       "GHSL GHS-POP 2025 (JRC / Copernicus EMS)", "OpenStreetMap (ODbL)"],
     events, features: feats };
   const blob = new Blob([JSON.stringify(pack)], { type: "application/geo+json" });

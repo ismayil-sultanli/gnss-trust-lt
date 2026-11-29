@@ -10,7 +10,7 @@ open the five demo links below in tabs, and set the screen zoom so the side pane
 | Tab | Link (append to the demo URL `…/gnss-trust-lt/web/`) | Shows |
 |---|---|---|
 | 1 | `#h=2026-11-28T10` | Baltic air layer, 10:00 UTC |
-| 2 | `#event=spoofing` | Possible spoofing over central Lithuania |
+| 2 | `#event=spoofing` | Possible spoofing (parked-aircraft pattern) |
 | 3 | `#event=ground` | Redzikowo ground event: GPS L1 vs Galileo E5a |
 | 4 | `#h=2026-11-28T10&place=Klaipeda` | Verdict card for Klaipėda |
 | 5 | (any) + airplane mode | Offline banner + "Offline pack" |
@@ -25,7 +25,7 @@ open the five demo links below in tabs, and set the screen zoom so the side pane
 
 ## 0:30–2:00 · Live demo (90 s)
 1. **Tab 1, air layer (15 s).** "Each hexagon is about 40 km across. Colour = share of aircraft that report
-   degraded GNSS, from live ADS-B we have collected every minute since this morning. This is 10:00 UTC today:
+   degraded GNSS, from live ADS-B we have collected every 30–60 s whenever our collector runs (gaps are shown). This is 10:00 UTC today:
    **[numbers.md: red cells / cells with data]** cells red across the Baltic. We filter out MLAT, light aircraft without
    certified GNSS and stale positions, so a red cell means at least two aircraft lost accuracy in that hour."
 2. **Tab 2, spoofing (20 s). RRT rule 1: positioning can lie.** "This airliner at 27,000 ft is on its normal route.
@@ -60,7 +60,7 @@ open the five demo links below in tabs, and set the screen zoom so the side pane
 ---
 
 ## Honest answers (Q&A)
-- **"vs gpsjam?"** gpsjam covers air only, daily and globally. We add ground truth, a per-signal verdict and Copernicus impact for Lithuania, plus near-real-time data (ground data has 1–2 h latency, air is polled about every minute).
+- **"vs gpsjam?"** gpsjam covers air only, daily and globally. We add ground truth, a per-signal verdict and Copernicus impact for Lithuania, plus near-real-time data (ground data has 1–2 h latency, air is polled every 30 s, live aircraft on the map within about a minute).
 - **"Did Galileo really hold up?"** In our only ground event (Redzikowo, 23 Nov) E5a lost about 3 dB against 9.6–11.3 dB for L1/E1. It was degraded, not untouched. One event is evidence, not a statistic.
 - **"Ground stations in Lithuania?"** In 14 days the stations in and next to Lithuania (Vilnius, Vainode, Daugavpils, Suwałki) showed no event ≥ 6 dB. Vilnius tracks GPS only. That is why we want LitPOS.
 - **"Ground events invisible in air data?"** Our one ground event (23 Nov) happened before live air collection began (28 Nov), so we can't compare them yet. Since this morning we cross-check every air event against the nearest station. Refresh this from numbers.md.

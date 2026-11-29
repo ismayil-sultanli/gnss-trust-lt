@@ -66,7 +66,7 @@ function simRun() {
     }
   }
   // ground exposure inside the L1 loss-of-lock disc: sample the disc, give each sample to the nearest cell centre
-  // (≈ H3 membership) and take that share of the cell's real Copernicus/GHSL totals (cell area ≈ 1,770 km²)
+  // (≈ H3 membership) and take that share of the cell's real Copernicus/GHSL totals (H3 res-4 cell here ≈ 1,500 km², measured by scripts/verify_map_accuracy.py)
   const gr = R.L1.g_lost;
   if (gr > 0 && S.impact) {
     const N = 600, near = S.grid.features.filter((f) => trKm(lat, lon, f.properties.center[1], f.properties.center[0]) <= gr + 40);
@@ -81,7 +81,7 @@ function simRun() {
     const area = Math.PI * gr * gr;
     for (const [h, k] of cnt) {
       const c = S.impact.cells[h]; if (!c) continue;
-      const share = Math.min(1, (area * k / N) / 1770);
+      const share = Math.min(1, (area * k / N) / 1500);
       exp.pop += c.population * share; exp.crop += c.cropland_ha * share; exp.built += c.built_up_ha * share; exp.cells++;
     }
   }
@@ -111,7 +111,7 @@ function simRun() {
     <p><b>${red}</b> ${st("map cells would turn red and", "langelių taptų raudoni ir")} <b>${yel}</b> ${st("yellow in our air layer.", "geltoni mūsų oro sluoksnyje.")}
       ${st("Ground exposure inside the L1 loss radius (Copernicus/GHSL, real):", "Antžeminė ekspozicija L1 praradimo spinduliu (Copernicus/GHSL, tikri duomenys):")}
       <b>${nC(exp.pop)}</b> ${st("people", "gyv.")}, <b>${nC(exp.crop)}</b> ha ${st("cropland", "dirbamos žemės")}, <b>${nC(exp.built)}</b> ha ${st("built-up", "užstatyta")}.</p>
-    ${sites.length ? `<p>${st("Key sites affected (air or ground):", "Paveikti svarbūs objektai:")} ${sites.slice(0, 6).map((x) => `${esc(x.n)} (${Math.round(x.d)} km)`).join(", ")}</p>` : ""}
+    ${sites.length ? `<p>${st("Key sites that would be affected (air or ground):", "Svarbūs objektai, kurie būtų paveikti:")} ${sites.slice(0, 6).map((x) => `${esc(x.n)} (${Math.round(x.d)} km)`).join(", ")}</p>` : ""}
     <p>${stations.length ? st(`Our ground stations that would detect it: ${stations.map((x) => `${esc(x.n)} (${Math.round(x.d)} km)`).join(", ")}.`,
       `Mūsų stotys, kurios tai aptiktų: ${stations.map((x) => `${esc(x.n)} (${Math.round(x.d)} km)`).join(", ")}.`)
       : red + yel > 0 ? `<b>${st("No ground station would see this jammer</b> — only aircraft would. This is why we fuse air and ground.", "Nė viena stotis jo nepamatytų</b> — tik orlaiviai. Todėl jungiame oro ir žemės duomenis.")}`
@@ -154,6 +154,13 @@ document.addEventListener("DOMContentLoaded", () => {
   for (const id of ["sim-type", "sim-pow", "sim-h", "sim-fl"]) document.getElementById(id).addEventListener("input", simRun);
   document.getElementById("sim-exit").addEventListener("click", () => document.querySelector('.tab[data-tab="overview"]').click());
   document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => setTimeout(() => simSet(t.dataset.tab === "sim"), 0)));
+  const lt = () => {   // LT labels for the simulation chrome
+    const tab = document.querySelector('.tab[data-tab="sim"]'), ban = document.getElementById("sim-banner");
+    tab.textContent = st("What-if (simulation)", "Kas būtų, jei (simuliacija)");
+    ban.firstChild.textContent = st("SIMULATION — hypothetical jammer on a physics model. Not observed data. ", "SIMULIACIJA — hipotetinis slopintuvas, fizikinis modelis. Ne stebėjimo duomenys. ");
+  };
+  lt();
+  document.getElementById("lang-btn").addEventListener("click", () => setTimeout(() => { lt(); simRun(); }, 0));
   const hook = () => { if (/(^|[#&])sim(=|&|$)/.test(location.hash.slice(1)) || location.hash === "#sim") document.querySelector('.tab[data-tab="sim"]').click(); };
   window.addEventListener("hashchange", hook);
   window.addEventListener("load", () => setTimeout(hook, 1500));

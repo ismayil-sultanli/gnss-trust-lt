@@ -49,10 +49,10 @@
   <h3>Data</h3>
   <table class="about-t">
     <tr><th>Layer</th><th>Source</th><th>Update</th></tr>
-    <tr><td>Air</td><td>Aircraft ADS-B position quality (NACp/NIC), <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> live API (ODbL) and, when it rate-limits, <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> open data (non-commercial). Both are community receiver networks.</td><td>polled about every 60 s (gaps when rate-limited), published every 30 min</td></tr>
+    <tr><td>Air</td><td>Aircraft ADS-B position quality (NACp/NIC), <a href="https://adsb.lol" target="_blank" rel="noopener">adsb.lol</a> live API (ODbL) and, when it rate-limits, <a href="https://adsb.fi" target="_blank" rel="noopener">adsb.fi</a> open data (non-commercial). Both are community receiver networks.</td><td>polled every 30 s; live aircraft feed updated within about a minute; map layers published every 10 min (gaps shown when the collector was offline)</td></tr>
     <tr><td>Air history</td><td><a href="https://gpsjam.org" target="_blank" rel="noopener">GPSJAM</a> daily maps (John Wiseman; ADS-B Exchange / airplanes.live data) on the same H3 grid. Used for the days before our live collection; from 29 Nov it also serves as an <b>independent check</b> of our live layer (<code>data/validation.json</code>).</td><td>daily, after 00:00 UTC</td></tr>
     <tr><td>Ground</td><td>RINEX observations of EUREF Permanent Network stations (<a href="https://www.epncb.oma.be/" target="_blank" rel="noopener">EPN</a>, BKG data centre): signal strength C/N0 of GPS L1/L2/L5, Galileo E1/E5a/E5b/E6 and <b>EGNOS</b> L1 (PRN 123/136, at Virolahti and Visby). GPS-only and Galileo-only positions are computed daily at the 12 Galileo-capable stations (E6 at 9 stations, EGNOS at 2).</td><td>daily + hourly files (1–2 h latency)</td></tr>
-    <tr><td>Impact</td><td><b>Copernicus</b>: ESA WorldCover 2021 (Sentinel-1/2) land cover; GHSL GHS-POP 2025 population (JRC / Copernicus EMS)</td><td>static</td></tr>
+    <tr><td>Impact</td><td><b>Copernicus</b>: ESA WorldCover 2021 (Sentinel-1/2) land cover; GHSL GHS-POP 2025 population (JRC / Copernicus EMS). © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium (CC BY 4.0).</td><td>static</td></tr>
     <tr><td>Places</td><td>© OpenStreetMap contributors (ODbL), via Overpass; map tiles © OpenStreetMap</td><td>static</td></tr>
   </table>
 
@@ -136,7 +136,7 @@
       <button role="tab" class="tab" data-tab="place" aria-selected="false" data-i18n="tab_place">Check a place</button>
       <button role="tab" class="tab" data-tab="station" aria-selected="false" data-i18n="tab_station">Stations</button>
       <button role="tab" class="tab" data-tab="events" aria-selected="false" data-i18n="tab_events">Events</button>
-      <button role="tab" class="tab tab-sim" data-tab="sim" aria-selected="false">What-if</button>
+      <button role="tab" class="tab tab-sim" data-tab="sim" aria-selected="false">What-if (simulation)</button>
     </nav>
 
     <div class="tabpanel" data-panel="overview">

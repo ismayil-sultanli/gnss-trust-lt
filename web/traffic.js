@@ -321,5 +321,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (q.get("traffic") !== "0" && !TR.on) trafficToggle(true);   // traffic is on by default
   };
   window.addEventListener("hashchange", hashHook);
-  window.addEventListener("load", () => setTimeout(hashHook, 1200));
+  // start once the map and the timeline exist (large data files can take several seconds on slow links)
+  const boot = setInterval(() => {
+    if (typeof map !== "undefined" && map && typeof S !== "undefined" && S.hours.length) { clearInterval(boot); hashHook(); }
+  }, 400);
 });

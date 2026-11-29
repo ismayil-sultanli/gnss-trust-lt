@@ -76,7 +76,7 @@ def snapshot():
             best[a["hex"]] = {"_t": tp, "hex": a["hex"], "cs": (a.get("flight") or "").strip(),
                               "cat": a.get("category") or "", "lat": round(a["lat"], 5), "lon": round(a["lon"], 5),
                               "alt": int(a["alt_baro"]), "gs": a.get("gs"), "trk": a.get("track"),
-                              "nacp": a.get("nac_p"), "gnss": bool(B.usable(a)), "src": a.get("type") or "",
+                              "nacp": a.get("nac_p") if B.usable(a) else None, "gnss": bool(B.usable(a)), "src": a.get("type") or "",
                               "spoof": a["hex"] in spoof}
     ac = []
     for v in best.values():

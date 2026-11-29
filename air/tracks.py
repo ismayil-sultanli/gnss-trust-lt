@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "air"))
 import build_timeseries as B  # noqa: E402
 
 WINDOW_H = 2
+FIX_EPOCH = 1795942800  # 29 Nov 09:00 UTC: files older than this predate the per-fix NACp fix -> rewrite
 
 
 def parse(t):
@@ -36,7 +37,7 @@ def main():
         sys.exit("!!! no ADS-B recordings in raw/adsb_live — aircraft_tracks.json NOT written !!!")
     air = json.loads((DATA / "air_timeseries.json").read_text())
     spoof_hexes = set(air.get("meta", {}).get("spoof_hexes") or [])
-    sus = B.equipment_suspects(files[-3:])
+    sus = B.equipment_suspects(files)   # same set as the air layer
     last = None
     recs = []
     for f in files:
@@ -61,8 +62,11 @@ def main():
             if "lat" not in a or not isinstance(a.get("alt_baro"), (int, float)) or a.get("seen_pos", 99) > B.MAX_SEEN_POS_S:
                 continue  # on the ground ("ground") or stale position
             tp = t - dt.timedelta(seconds=a["seen_pos"])
+            # NACp only where it is the aircraft's own GNSS quality (ADS-B v>=1, GNSS fitted); MLAT/TIS-B fixes of
+            # the same aircraft carry NACp 0 by construction and must not be shown as "degraded" (stage-2 test)
+            own = B.usable(a) and hx not in sus and a.get("nac_p") is not None
             fx = (round((tp - t0).total_seconds()), round(a["lat"], 4), round(a["lon"], 4), int(a["alt_baro"]),
-                  a["nac_p"] if a.get("nac_p") is not None else -1, round(a["track"]) if a.get("track") is not None else -1)
+                  a["nac_p"] if own else -1, round(a["track"]) if a.get("track") is not None else -1)
             if in_win and tp >= t_from:
                 live[hx].add(fx)
             if hx in spoof_hexes:
@@ -96,8 +100,9 @@ def main():
                 continue  # surface vehicles
             tp = t - dt.timedelta(seconds=a["seen_pos"])
             h = tp.replace(minute=0, second=0, microsecond=0)
+            own = B.usable(a) and a["hex"] not in sus and a.get("nac_p") is not None
             per_hour[h][a["hex"]].add((round((tp - h).total_seconds()), round(a["lat"], 4), round(a["lon"], 4),
-                                       int(a["alt_baro"]), a["nac_p"] if a.get("nac_p") is not None else -1,
+                                       int(a["alt_baro"]), a["nac_p"] if own else -1,
                                        round(a["track"]) if a.get("track") is not None else -1))
             m = meta.setdefault(a["hex"], {})
             if a.get("flight") and a["flight"].strip():
@@ -109,7 +114,7 @@ def main():
     written = 0
     for h, acs in per_hour.items():
         f = hdir / f"{h:%Y-%m-%dT%H}.json"
-        if f.exists() and newest - h > dt.timedelta(hours=2):
+        if f.exists() and newest - h > dt.timedelta(hours=2) and f.stat().st_mtime > FIX_EPOCH:
             continue  # complete hours are written once
         f.write_text(json.dumps({"hour_utc": h.strftime("%Y-%m-%dT%H:00:00Z"), "fix_fields": out["fix_fields"],
                                  "aircraft": [{"hex": x, "cs": meta[x].get("cs", ""), "cat": meta[x].get("cat", ""),
