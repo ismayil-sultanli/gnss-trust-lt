@@ -205,19 +205,19 @@ function trFrame(now) {
     let m = TR.marks.get(a.id);
     if (!m) {
       m = L.marker([a.st.lat, a.st.lon], { icon: planeIcon(kind, TR_COL[s], a.st.trk), keyboard: false });
-      m.bindTooltip(() => trTip(m._a));
+      m.bindTooltip(() => trTip(m._gtlA));
       TR.layer.addLayer(m); TR.marks.set(a.id, m);
     } else {
-      if (m._fixT !== a.st.fixT) {        // new fix: blend from the drawn position over 3 s (unless it is a real jump)
+      if (m._gtlFixT !== a.st.fixT) {        // new fix: blend from the drawn position over 3 s (unless it is a real jump)
         const p = m.getLatLng(), dLat = p.lat - a.st.lat, dLon = p.lng - a.st.lon;
-        m._off = Math.abs(dLat) + Math.abs(dLon) < 0.3 ? [dLat, dLon] : null;
-        m._offT = now;
+        m._gtlOff = Math.abs(dLat) + Math.abs(dLon) < 0.3 ? [dLat, dLon] : null;
+        m._gtlOffT = now;
       }
-      const w = m._off ? Math.max(0, 1 - (now - m._offT) / 3000) : 0;
-      m.setLatLng([a.st.lat + (w ? m._off[0] * w : 0), a.st.lon + (w ? m._off[1] * w : 0)]);
-      if (m._k !== key) m.setIcon(planeIcon(kind, TR_COL[s], a.st.trk));
+      const w = m._gtlOff ? Math.max(0, 1 - (now - m._gtlOffT) / 3000) : 0;
+      m.setLatLng([a.st.lat + (w ? m._gtlOff[0] * w : 0), a.st.lon + (w ? m._gtlOff[1] * w : 0)]);
+      if (m._gtlK !== key) m.setIcon(planeIcon(kind, TR_COL[s], a.st.trk));
     }
-    m._k = key; m._a = { ...a, s, kind }; m._fixT = a.st.fixT;
+    m._gtlK = key; m._gtlA = { ...a, s, kind }; m._gtlFixT = a.st.fixT;
   }
   for (const [id, m] of TR.marks) if (!seen.has(id)) { TR.layer.removeLayer(m); TR.marks.delete(id); }
   const el = document.getElementById("traffic-chip");
