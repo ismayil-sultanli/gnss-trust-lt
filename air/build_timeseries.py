@@ -155,8 +155,9 @@ def main():
                     continue
                 polls += 1
                 hk = iso(t.replace(minute=0, second=0, microsecond=0))
-                cv = coverage.setdefault(hk, {"polls": 0, "points": 0, "sources": set()})
+                cv = coverage.setdefault(hk, {"polls": 0, "points": 0, "sources": set(), "minutes": set()})
                 cv["polls"] += 1
+                cv["minutes"].add(t.minute)
                 cv["points"] += rec.get("points", 1)
                 cv["sources"].update(x for x in rec.get("source", "").split(",") if x)
                 t_first = t if t_first is None else min(t_first, t)
@@ -329,7 +330,7 @@ def main():
             "excluded_aircraft": len(suspects),
             "spoof_rule": f"> {SPOOF_KMH:.0f} km/h over > {SPOOF_MIN_KM:.0f} km within <= {SPOOF_MAX_GAP_S} s, or > {JUMP_KM:.0f} km in < {JUMP_S:.0f} s; one end implausible",
             "counts": dict(stats),
-            "coverage": {h: {"polls": v["polls"], "avg_points": round(v["points"] / v["polls"], 2),
+            "coverage": {h: {"polls": v["polls"], "minutes": len(v["minutes"]), "avg_points": round(v["points"] / v["polls"], 2),
                              "sources": sorted(v["sources"])} for h, v in sorted(coverage.items())},
         },
     }

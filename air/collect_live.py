@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "raw" / "adsb_live"
-POLL_S = 60
+POLL_S = 30   # 29 Nov: 30 s, hosts alternate so each still gets only 2 requests/min
 # Poll points (lat, lon), 250 NM radius each. The first covers Lithuania fully; the others fill
 # the corners of the Baltic air region (lon 16.5-28.5, lat 51.5-59.5): Gotland/Stockholm approach,
 # Gulf of Finland, southern Baltic coast. Aircraft are merged by ICAO hex (freshest position wins).
@@ -43,8 +43,8 @@ def log(msg: str) -> None:
     print(f"{dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds')} {msg}", flush=True)
 
 
-def fetch(lat, lon) -> tuple[str, dict] | None:
-    for tmpl in SOURCES:
+def fetch(lat, lon, k=0) -> tuple[str, dict] | None:
+    for tmpl in (SOURCES if k % 2 == 0 else SOURCES[::-1]):   # alternate the primary host per poll
         url = tmpl.format(lat=lat, lon=lon)
         host = url.split("/")[2]
         if BREAKER.get(host, 0) > time.time():
@@ -78,7 +78,7 @@ def main() -> None:
         got, ok_pts, src = [], 0, set()
         ok_points = []
         for lat, lon in points:
-            res = fetch(lat, lon)
+            res = fetch(lat, lon, k)
             if res is None:
                 continue
             ok_pts += 1

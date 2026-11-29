@@ -316,9 +316,9 @@ function update() {
     note.className = "note"; note.textContent = `Hour in progress — last poll ${fmt(Date.parse(S.air.meta.last_poll)).slice(11)} UTC.`;
   } else { note.className = "note"; note.textContent = `Cells need ≥ 3 aircraft in the hour to be coloured.`; }
   const cov = S.air && S.air.meta.coverage && S.air.meta.coverage[new Date(h).toISOString().slice(0, 19) + "Z"];
-  if (src === "live" && S.air.meta.coverage && S.airIdx.get(h) !== S.air.hours.length - 1 && (!cov || cov.polls < 40)) {
+  if (src === "live" && S.air.meta.coverage && S.airIdx.get(h) !== S.air.hours.length - 1 && (!cov || (cov.minutes ?? cov.polls) < 40)) {
     note.className = "note warn";
-    note.textContent += ` ${T("cov_partial", { p: cov ? cov.polls : 0 })}`;
+    note.textContent += ` ${T("cov_partial", { p: cov ? (cov.minutes ?? cov.polls) : 0 })}`;
   }
   if (fp && src === "live") {
     const fl = (x) => (x == null ? "?" : x < 1000 ? `${Math.max(0, Math.round(x / 100) * 100)} ft` : "FL" + String(Math.round(x / 100)).padStart(3, "0"));
@@ -782,7 +782,7 @@ function buildTimeline() {
   strip.innerHTML = S.hours.map((h) => {
     const a = S.airIdx.has(h), j = !a && S.gj && S.gjIdx.has(new Date(h).toISOString().slice(0, 10)), g = h <= gEnd;
     const cv = a && S.air.meta.coverage ? S.air.meta.coverage[new Date(h).toISOString().slice(0, 19) + "Z"] : null;
-    const thin = a && S.air.meta.coverage && (!cv || cv.polls < 40) && S.airIdx.get(h) !== S.air.hours.length - 1;
+    const thin = a && S.air.meta.coverage && (!cv || (cv.minutes ?? cv.polls) < 40) && S.airIdx.get(h) !== S.air.hours.length - 1;
     return `<span title="${a ? (thin ? "partial hour" : "live air data") : j ? "daily GPSJam" : g ? "ground only" : ""}" style="background:${a ? (thin ? "#8e8e93" : "#1d1d1f") : j ? "#aeaeb2" : g ? "#e5e5ea" : "transparent"}"></span>`;
   }).join("");
   const sl = $("slider");

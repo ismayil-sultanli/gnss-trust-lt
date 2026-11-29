@@ -85,7 +85,7 @@ const I18N = {
     pv_ground: "(nearest station that can judge your receiver type: {name}, {d} km)",
     pv_noground: "No ground data for this hour yet.",
     pv_air: "(aircraft nearby report interference; airborne receivers are exposed)",
-    cov_partial: "Partial hour: only {p} of ~60 polls (collection gap), so counts are lower than real.",
+    cov_partial: "Partial hour: data in only {p} of 60 minutes (collection gap), so counts are lower than real.",
     lang_btn: "LT",
   },
   lt: {
@@ -172,7 +172,7 @@ const I18N = {
     pv_ground: "(artimiausia stotis, galinti įvertinti jūsų imtuvo tipą: {name}, {d} km)",
     pv_noground: "Šiai valandai antžeminių duomenų dar nėra.",
     pv_air: "(netoliese esantys orlaiviai praneša apie trikdžius; ore esantys imtuvai pažeidžiami)",
-    cov_partial: "Dalinė valanda: tik {p} iš ~60 užklausų (rinkimo spraga), todėl skaičiai mažesni nei iš tikrųjų.",
+    cov_partial: "Dalinė valanda: duomenys tik {p} iš 60 minučių (rinkimo spraga), todėl skaičiai mažesni nei iš tikrųjų.",
     lang_btn: "EN",
   },
 };

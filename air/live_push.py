@@ -19,8 +19,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = Path.home() / "gnss-trust-lt-local" / "live-repo"
 REMOTE = "https://github.com/ismayil-sultanli/gnss-trust-lt.git"
-LIVE_S = 60
+LIVE_S = 10   # check every 10 s, push only when a new poll arrived
 MAX_AGE_S = 240
+LAST = {}
 sys.path.insert(0, str(ROOT / "air"))
 import build_timeseries as B  # noqa: E402
 
@@ -102,10 +103,14 @@ def main():
         t0 = time.time()
         try:
             s = snapshot()
-            if s is None:
+            if s is not None and s["newest_poll_utc"] == LAST.get("poll"):
+                pass  # nothing new
+            elif s is None:
                 log("!!! no recordings — nothing pushed")
             else:
                 ok, err = push(s)
+                if ok:
+                    LAST["poll"] = s["newest_poll_utc"]
                 log(f"{'ok' if ok else '!!! PUSH FAILED'} {len(s['aircraft'])} aircraft, newest poll {s['newest_poll_utc']} {err}")
         except Exception as e:  # noqa: BLE001
             log(f"!!! live push error: {e}")

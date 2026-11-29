@@ -260,7 +260,7 @@ async function trafficToggle(force) {
       if (TR.mode === "hour") return;
       if (ok) TR.mode = "live";
       else if (TR.mode === "live" && (TR.rec2h || (await replayLoad()))) TR.mode = "replay";
-    }, 20e3);
+    }, 12e3);
   } else {
     TR.on = false;
     if (TR.raf) cancelAnimationFrame(TR.raf);
