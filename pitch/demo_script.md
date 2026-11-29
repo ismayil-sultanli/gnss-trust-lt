@@ -33,7 +33,7 @@ open the five demo links below in tabs, and set the screen zoom so the side pane
    27,000 ft**, which is physically impossible. Then it jumps back, five times in twenty minutes. That pattern is
    consistent with spoofing. We flag it at the aircraft's real position and tell users not to trust satellite
    position alone there. On the ground we check this too: GPS-only and Galileo-only positions at every station
-   must agree, and they did, within 3 m."
+   are compared every day, and so far they show no sign of spoofing."
 3. **Tab 3, which signal still works (25 s). RRT rule 3.** "Air data can't tell you which signal to use.
    Ground reference stations can. We process RINEX from **13 EUREF stations** around Lithuania. On 23 November
    the Redzikowo station on the Baltic coast saw **GPS L1 drop 9.6 dB and Galileo E1 11.3 dB**, while

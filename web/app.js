@@ -917,7 +917,7 @@ const TOUR = [
     } },
   { t: "<b>Which signal still works?</b> Redzikowo reference station, 23 Nov: GPS L1/L2 and Galileo E1 dropped 10–13 dB, while the L5/E5 band lost only about 3 dB: GPS L5 stayed usable, Galileo E5a/E5b degraded but still tracked. It is the frequency band that matters. The panel translates this for phones, drones, RTK tractors and aircraft.",
     go: () => applyHashString("event=ground") },
-  { t: "<b>Ground check.</b> At every station we compute GPS-only and Galileo-only positions. 95 % of epochs agree within about 3 m, so there is no sign of spoofing in the positions on the days checked, and on normal days Galileo positions scatter about half as much as GPS.",
+  { t: "<b>Ground check.</b> At every station we compute GPS-only and Galileo-only positions. So far there is no sign of spoofing in the station positions on the days checked.",
     go: () => { applyHashString("event=ground"); setTimeout(() => { const el = [...document.querySelectorAll("#station-verdict .card-label")].find((x) => x.textContent.startsWith("Position")); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }, 600); } },
   { t: "<b>A user's question.</b> A port operator checks Klaipėda (23 Nov): the daily air map shows interference nearby, and it recurs on most days of the last two weeks. The card adds the nearest ground station's signals, what that means for each receiver type, and Copernicus exposure figures.",
     go: () => applyHashString("h=2026-11-23T11&place=Klaipeda") },

@@ -25,7 +25,7 @@ positioning can lie (spoofing check) · network can be down (offline cache + off
 ## Findings so far (from `pitch/numbers.md`, regenerated from the data)
 
 - One ground interference event in 14 days across 13 stations: **Redzikowo (PL), 23 Nov 2026 11:20–11:26 UTC**. GPS L1 dropped −9.6 and Galileo E1 −11.3 dB-Hz, while **Galileo E5a dropped only about −3 dB-Hz** and stayed tracked.
-- GPS-only vs Galileo-only positions at the stations (normal days, one day per station so far): **Galileo scatters about half as much as GPS** (95 %: ~1 m vs ~2.4 m, 13 of 13 station-days; GPS uses C1C without a P1–C1 bias correction), and 95 % of epochs agree within 3.1 m: no spoofing sign in the positions on the days checked.
+- GPS-only vs Galileo-only positions are computed daily at each station as a spoofing cross-check. On the first day checked (28 Nov) Galileo scattered about half as much as GPS at 13 of 13 stations, but later station-days do not confirm this (see `pitch/numbers.md`), so we make no general accuracy claim; no spoofing sign has been seen in station positions.
 - A share of aircraft over the Baltic report degraded GNSS (current figures in `pitch/numbers.md`), while nearby ground stations mostly stay clean. In some red cell-hours lower aircraft in the same cell stayed unaffected (line of sight), in others degradation reached below 3,000 ft, so ground users are not automatically safe.
 - The one ground event shows a **frequency-band** effect, not a constellation effect: L1/E1/L2 lost ~10–13 dB while the L5/E5 band lost ~3 dB, for both GPS and Galileo (n = 1).
 - Recurring "parked aircraft" spoofing pattern: aircraft at FL270–FL370 suddenly reported at fixed points at 8–68 kt, then back on their route.
