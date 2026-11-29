@@ -319,3 +319,10 @@ body.sim-mode .legend { opacity: .35; }
 .legend-row .leg-ac .leg-plane { margin-right: 6px; }
 .leg-note { font-size: 10.5px; color: var(--text-muted); margin: 6px 0 2px; max-width: 230px; line-height: 1.35; }
 #legend-kinds summary { font-size: 11px; color: var(--text-secondary); cursor: pointer; margin-top: 4px; }
+
+.avail-key { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 10.5px; color: var(--text-muted); margin-top: 3px; }
+.avail-key i { display: inline-block; width: 10px; height: 6px; border-radius: 2px; margin-right: 4px; vertical-align: 1px; }
+.avail-key .k-gj { background: #aeaeb2; } .avail-key .k-live { background: #1d1d1f; } .avail-key .k-part { background: #8e8e93; outline: 1px dashed #1d1d1f; } .avail-key .k-gr { background: #e5e5ea; }
+.btn-live { font-weight: 600; color: #e0201b; background: #fff; border: 1px solid var(--border-strong); border-radius: 999px; padding: 6px 12px; cursor: pointer; white-space: nowrap; }
+.btn-live[aria-pressed="true"] { background: #e0201b; color: #fff; border-color: #e0201b; }
+@media (max-width: 700px) { .avail-key { display: none; } }

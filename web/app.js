@@ -843,6 +843,12 @@ function buildTimeline() {
   S.nowIdx = S.idx;   // "now": the traffic layer shows live aircraft from here on
   sl.value = S.idx;
   sl.addEventListener("input", () => { S.idx = +sl.value; update(); });
+  const goLive = $("go-live");
+  if (goLive) {
+    goLive.addEventListener("click", () => { if (S.timer) togglePlay(); S.idx = S.nowIdx; sl.value = S.idx; update(); });
+    const mark = () => goLive.setAttribute("aria-pressed", String(S.idx >= S.nowIdx));
+    sl.addEventListener("input", mark); setInterval(mark, 1000); mark();
+  }
   $("play").addEventListener("click", togglePlay);
   return true;
 }
