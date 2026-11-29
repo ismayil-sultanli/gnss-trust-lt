@@ -10,3 +10,9 @@ __pycache__/
 ~$*
 * 2.*
 * 2
+
+# internal team notes (kept locally, not published)
+CLAUDE.md
+docs/SESSION_HANDOFF.md
+docs/TEAM_BRIEF.md
+pitch/GNSS_Trust_LT_Team_Brief.pdf
