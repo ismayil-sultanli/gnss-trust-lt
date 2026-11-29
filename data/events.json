@@ -75,15 +75,15 @@
     "GPS_L1": -0.1,
     "GPS_L2": 0.0,
     "GPS_L5": -0.1,
-    "GAL_E1": 1.2,
+    "GAL_E1": 1.3,
     "GAL_E5a": 2.0,
-    "GAL_E5b": 2.2
+    "GAL_E5b": 2.3
    },
    "worst_5min": {
     "GPS_L1": -0.8,
     "GPS_L2": -0.1,
     "GPS_L5": -0.3,
-    "GAL_E1": 0.9,
+    "GAL_E1": 1.0,
     "GAL_E5a": 1.6,
     "GAL_E5b": 2.0
    },
@@ -94,9 +94,9 @@
    "GPS_L1": -0.1,
    "GPS_L2": 0.0,
    "GPS_L5": -0.1,
-   "GAL_E1": 1.2,
+   "GAL_E1": 1.3,
    "GAL_E5a": 2.0,
-   "GAL_E5b": 2.2
+   "GAL_E5b": 2.3
   },
   "source": "air",
   "severity": "medium",
@@ -1562,7 +1562,7 @@
     "GPS_L2": 0.1,
     "GPS_L5": 0.0,
     "GAL_E1": -1.1,
-    "GAL_E5a": -0.7,
+    "GAL_E5a": -0.8,
     "GAL_E5b": -0.9
    },
    "coverage": 1.0,
@@ -1606,7 +1606,7 @@
   "station_id": "REDZ00POL",
   "distance_km": 106,
   "ground_check": {
-   "status": "partial",
+   "status": "clean",
    "bands": {
     "GPS_L1": "usable",
     "GPS_L2": "usable",
@@ -1620,18 +1620,18 @@
     "GPS_L2": 0.3,
     "GPS_L5": 0.1,
     "GAL_E1": -0.9,
-    "GAL_E5a": -0.5,
-    "GAL_E5b": -0.5
+    "GAL_E5a": -0.8,
+    "GAL_E5b": -0.8
    },
    "worst_5min": {
-    "GPS_L1": -0.3,
-    "GPS_L2": 0.1,
-    "GPS_L5": 0.0,
-    "GAL_E1": -1.1,
-    "GAL_E5a": -0.7,
-    "GAL_E5b": -0.9
+    "GPS_L1": -0.5,
+    "GPS_L2": 0.0,
+    "GPS_L5": -0.5,
+    "GAL_E1": -1.3,
+    "GAL_E5a": -1.5,
+    "GAL_E5b": -1.5
    },
-   "coverage": 0.5,
+   "coverage": 1.0,
    "ground_events_1min": 0
   },
   "drop_db": {
@@ -1639,12 +1639,12 @@
    "GPS_L2": 0.3,
    "GPS_L5": 0.1,
    "GAL_E1": -0.9,
-   "GAL_E5a": -0.5,
-   "GAL_E5b": -0.5
+   "GAL_E5a": -0.8,
+   "GAL_E5b": -0.8
   },
   "source": "air",
   "severity": "high",
-  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 8 cell-hours); affected from FL190 up, 3 aircraft below stayed OK; ground station Redzikowo (106 km): signals usable in the 50 % of the window with data — not conclusive",
+  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 8 cell-hours); affected from FL190 up, 3 aircraft below stayed OK; ground station Redzikowo (106 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-036",
   "duration_min": 120
  },
@@ -1654,21 +1654,22 @@
   "h3": [
    "841f445ffffffff",
    "841f44dffffffff",
+   "841f461ffffffff",
    "841f46bffffffff",
    "841f627ffffffff"
   ],
   "air": {
    "peak_pct": 75.0,
-   "cell_hours": 7,
-   "degraded_reports": 16,
-   "aircraft_n": 25,
+   "cell_hours": 8,
+   "degraded_reports": 18,
+   "aircraft_n": 29,
    "spoof": 0,
    "last_hour_partial": true,
    "alt_floor_ft": 23650,
    "ok_below_max": 3
   },
-  "station_id": "VAIN00LVA",
-  "distance_km": 88,
+  "station_id": "SWKI00POL",
+  "distance_km": 74,
   "ground_check": {
    "status": "partial",
    "bands": {
@@ -1677,42 +1678,38 @@
     "GPS_L5": "usable",
     "GAL_E1": "usable",
     "GAL_E5a": "usable",
-    "GAL_E5b": "usable",
-    "GAL_E6": "usable"
+    "GAL_E5b": "usable"
    },
    "drops": {
-    "GPS_L1": 0.1,
-    "GPS_L2": 0.1,
+    "GPS_L1": 0.0,
+    "GPS_L2": -0.1,
     "GPS_L5": 0.1,
-    "GAL_E1": -0.6,
-    "GAL_E5a": -0.6,
-    "GAL_E5b": -0.7,
-    "GAL_E6": -0.6
+    "GAL_E1": -0.8,
+    "GAL_E5a": -0.9,
+    "GAL_E5b": -1.2
    },
    "worst_5min": {
-    "GPS_L1": -0.1,
-    "GPS_L2": 0.0,
-    "GPS_L5": -0.3,
-    "GAL_E1": -1.2,
-    "GAL_E5a": -1.3,
-    "GAL_E5b": -1.5,
-    "GAL_E6": -1.3
+    "GPS_L1": -0.4,
+    "GPS_L2": -0.4,
+    "GPS_L5": -0.1,
+    "GAL_E1": -1.5,
+    "GAL_E5a": -1.5,
+    "GAL_E5b": -1.8
    },
    "coverage": 0.67,
    "ground_events_1min": 0
   },
   "drop_db": {
-   "GPS_L1": 0.1,
-   "GPS_L2": 0.1,
+   "GPS_L1": 0.0,
+   "GPS_L2": -0.1,
    "GPS_L5": 0.1,
-   "GAL_E1": -0.6,
-   "GAL_E5a": -0.6,
-   "GAL_E5b": -0.7,
-   "GAL_E6": -0.6
+   "GAL_E1": -0.8,
+   "GAL_E5a": -0.9,
+   "GAL_E5b": -1.2
   },
   "source": "air",
   "severity": "high",
-  "verdict": "Aircraft: GNSS degraded (peak 75 % of aircraft, 7 cell-hours); affected from FL236 up, 3 aircraft below stayed OK; ground station Vainode (88 km): signals usable in the 67 % of the window with data — not conclusive",
+  "verdict": "Aircraft: GNSS degraded (peak 75 % of aircraft, 8 cell-hours); affected from FL236 up, 3 aircraft below stayed OK; ground station Suwalki (74 km): signals usable in the 67 % of the window with data — not conclusive",
   "event_id": "EV-037",
   "duration_min": 180
  },
@@ -2067,11 +2064,45 @@
   "station_id": "REDZ00POL",
   "distance_km": 130,
   "ground_check": {
-   "status": "no_data"
+   "status": "clean",
+   "bands": {
+    "GPS_L1": "usable",
+    "GPS_L2": "usable",
+    "GPS_L5": "usable",
+    "GAL_E1": "usable",
+    "GAL_E5a": "usable",
+    "GAL_E5b": "usable"
+   },
+   "drops": {
+    "GPS_L1": -0.0,
+    "GPS_L2": 0.2,
+    "GPS_L5": 0.1,
+    "GAL_E1": -1.0,
+    "GAL_E5a": -1.1,
+    "GAL_E5b": -1.1
+   },
+   "worst_5min": {
+    "GPS_L1": -0.5,
+    "GPS_L2": 0.0,
+    "GPS_L5": -0.5,
+    "GAL_E1": -1.3,
+    "GAL_E5a": -1.5,
+    "GAL_E5b": -1.5
+   },
+   "coverage": 1.0,
+   "ground_events_1min": 0
+  },
+  "drop_db": {
+   "GPS_L1": -0.0,
+   "GPS_L2": 0.2,
+   "GPS_L5": 0.1,
+   "GAL_E1": -1.0,
+   "GAL_E5a": -1.1,
+   "GAL_E5b": -1.1
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 17 % of aircraft, 1 cell-hour); lowest affected aircraft FL350; ground station Redzikowo (130 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 17 % of aircraft, 1 cell-hour); lowest affected aircraft FL350; ground station Redzikowo (130 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-043",
   "duration_min": 60
  },
@@ -2096,11 +2127,45 @@
   "station_id": "REDZ00POL",
   "distance_km": 61,
   "ground_check": {
-   "status": "no_data"
+   "status": "clean",
+   "bands": {
+    "GPS_L1": "usable",
+    "GPS_L2": "usable",
+    "GPS_L5": "usable",
+    "GAL_E1": "usable",
+    "GAL_E5a": "usable",
+    "GAL_E5b": "usable"
+   },
+   "drops": {
+    "GPS_L1": -0.0,
+    "GPS_L2": 0.2,
+    "GPS_L5": 0.1,
+    "GAL_E1": -1.0,
+    "GAL_E5a": -1.1,
+    "GAL_E5b": -1.1
+   },
+   "worst_5min": {
+    "GPS_L1": -0.5,
+    "GPS_L2": 0.0,
+    "GPS_L5": -0.5,
+    "GAL_E1": -1.3,
+    "GAL_E5a": -1.5,
+    "GAL_E5b": -1.5
+   },
+   "coverage": 1.0,
+   "ground_events_1min": 0
+  },
+  "drop_db": {
+   "GPS_L1": -0.0,
+   "GPS_L2": 0.2,
+   "GPS_L5": 0.1,
+   "GAL_E1": -1.0,
+   "GAL_E5a": -1.1,
+   "GAL_E5b": -1.1
   },
   "source": "air",
   "severity": "high",
-  "verdict": "Aircraft: GNSS degraded (peak 50 % of aircraft, 3 cell-hours); affected from FL070 up, 5 aircraft below stayed OK; ground station Redzikowo (61 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 50 % of aircraft, 3 cell-hours); affected from FL070 up, 5 aircraft below stayed OK; ground station Redzikowo (61 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-044",
   "duration_min": 60
  },
@@ -2123,11 +2188,29 @@
   "station_id": "VLNS00LTU",
   "distance_km": 31,
   "ground_check": {
-   "status": "no_data"
+   "status": "clean",
+   "bands": {
+    "GPS_L1": "usable",
+    "GPS_L2": "usable"
+   },
+   "drops": {
+    "GPS_L1": 0.1,
+    "GPS_L2": 0.2
+   },
+   "worst_5min": {
+    "GPS_L1": 0.0,
+    "GPS_L2": 0.1
+   },
+   "coverage": 1.0,
+   "ground_events_1min": 0
+  },
+  "drop_db": {
+   "GPS_L1": 0.1,
+   "GPS_L2": 0.2
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 17 % of aircraft, 1 cell-hour); lowest affected aircraft FL008; ground station Vilnius (31 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 17 % of aircraft, 1 cell-hour); lowest affected aircraft FL008; ground station Vilnius (31 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-045",
   "duration_min": 60
  },
@@ -2150,11 +2233,29 @@
   "station_id": "VLNS00LTU",
   "distance_km": 84,
   "ground_check": {
-   "status": "no_data"
+   "status": "clean",
+   "bands": {
+    "GPS_L1": "usable",
+    "GPS_L2": "usable"
+   },
+   "drops": {
+    "GPS_L1": 0.1,
+    "GPS_L2": 0.2
+   },
+   "worst_5min": {
+    "GPS_L1": 0.0,
+    "GPS_L2": 0.1
+   },
+   "coverage": 1.0,
+   "ground_events_1min": 0
+  },
+  "drop_db": {
+   "GPS_L1": 0.1,
+   "GPS_L2": 0.2
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 12 % of aircraft, 1 cell-hour); affected from FL150 up, 5 aircraft below stayed OK; ground station Vilnius (84 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 12 % of aircraft, 1 cell-hour); affected from FL150 up, 5 aircraft below stayed OK; ground station Vilnius (84 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-046",
   "duration_min": 60
  },
@@ -2177,11 +2278,45 @@
   "station_id": "SWKI00POL",
   "distance_km": 10,
   "ground_check": {
-   "status": "no_data"
+   "status": "clean",
+   "bands": {
+    "GPS_L1": "usable",
+    "GPS_L2": "usable",
+    "GPS_L5": "usable",
+    "GAL_E1": "usable",
+    "GAL_E5a": "usable",
+    "GAL_E5b": "usable"
+   },
+   "drops": {
+    "GPS_L1": 0.1,
+    "GPS_L2": -0.2,
+    "GPS_L5": 0.1,
+    "GAL_E1": -1.0,
+    "GAL_E5a": -1.0,
+    "GAL_E5b": -1.3
+   },
+   "worst_5min": {
+    "GPS_L1": -0.1,
+    "GPS_L2": -0.4,
+    "GPS_L5": 0.0,
+    "GAL_E1": -1.5,
+    "GAL_E5a": -1.5,
+    "GAL_E5b": -1.8
+   },
+   "coverage": 1.0,
+   "ground_events_1min": 0
+  },
+  "drop_db": {
+   "GPS_L1": 0.1,
+   "GPS_L2": -0.2,
+   "GPS_L5": 0.1,
+   "GAL_E1": -1.0,
+   "GAL_E5a": -1.0,
+   "GAL_E5b": -1.3
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 20 % of aircraft, 1 cell-hour); affected from FL350 up, 2 aircraft below stayed OK; ground station Suwalki (10 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 20 % of aircraft, 1 cell-hour); affected from FL350 up, 2 aircraft below stayed OK; ground station Suwalki (10 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-047",
   "duration_min": 60
  },
@@ -2204,28 +2339,62 @@
   "station_id": "SWKI00POL",
   "distance_km": 88,
   "ground_check": {
-   "status": "no_data"
+   "status": "clean",
+   "bands": {
+    "GPS_L1": "usable",
+    "GPS_L2": "usable",
+    "GPS_L5": "usable",
+    "GAL_E1": "usable",
+    "GAL_E5a": "usable",
+    "GAL_E5b": "usable"
+   },
+   "drops": {
+    "GPS_L1": 0.1,
+    "GPS_L2": -0.2,
+    "GPS_L5": 0.1,
+    "GAL_E1": -1.0,
+    "GAL_E5a": -1.0,
+    "GAL_E5b": -1.3
+   },
+   "worst_5min": {
+    "GPS_L1": -0.1,
+    "GPS_L2": -0.4,
+    "GPS_L5": 0.0,
+    "GAL_E1": -1.5,
+    "GAL_E5a": -1.5,
+    "GAL_E5b": -1.8
+   },
+   "coverage": 1.0,
+   "ground_events_1min": 0
+  },
+  "drop_db": {
+   "GPS_L1": 0.1,
+   "GPS_L2": -0.2,
+   "GPS_L5": 0.1,
+   "GAL_E1": -1.0,
+   "GAL_E5a": -1.0,
+   "GAL_E5b": -1.3
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); lowest affected aircraft FL350; ground station Suwalki (88 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); lowest affected aircraft FL350; ground station Suwalki (88 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-048",
   "duration_min": 60
  },
  {
   "start": "2026-11-29T09:00:00Z",
-  "end": "2026-11-29T10:00:00Z",
+  "end": "2026-11-29T11:00:00Z",
   "h3": [
    "841f741ffffffff"
   ],
   "air": {
-   "peak_pct": 16.7,
-   "cell_hours": 1,
-   "degraded_reports": 2,
-   "aircraft_n": 6,
+   "peak_pct": 33.3,
+   "cell_hours": 2,
+   "degraded_reports": 4,
+   "aircraft_n": 9,
    "spoof": 0,
-   "last_hour_partial": false,
-   "alt_floor_ft": 37000,
+   "last_hour_partial": true,
+   "alt_floor_ft": 34000,
    "ok_below_max": 2
   },
   "ground_check": {
@@ -2233,9 +2402,9 @@
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 17 % of aircraft, 1 cell-hour); affected from FL370 up, 2 aircraft below stayed OK; no ground reference station within 150 km",
+  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 2 cell-hours); affected from FL340 up, 2 aircraft below stayed OK; no ground reference station within 150 km",
   "event_id": "EV-049",
-  "duration_min": 60
+  "duration_min": 120
  },
  {
   "start": "2026-11-29T09:00:00Z",
@@ -2249,7 +2418,7 @@
   "air": {
    "spoof_aircraft": 1
   },
-  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Suwalki (34 km): no data yet for this hour",
+  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Suwalki (34 km): all signals usable",
   "event_id": "EV-050",
   "duration_min": 60
  },
@@ -2265,7 +2434,7 @@
   "air": {
    "spoof_aircraft": 1
   },
-  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Redzikowo (143 km): no data yet for this hour",
+  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Redzikowo (143 km): all signals usable",
   "event_id": "EV-051",
   "duration_min": 60
  },
