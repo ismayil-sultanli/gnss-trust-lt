@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REPO = Path.home() / "gnss-trust-lt-local" / "live-repo"
 REMOTE = "https://github.com/ismayil-sultanli/gnss-trust-lt.git"
-LIVE_S = 10   # check every 10 s, push only when a new poll arrived
+LIVE_S = 5    # check often; push only when a new poll arrived (about every 30 s)
 MAX_AGE_S = 240
 LAST = {}
 sys.path.insert(0, str(ROOT / "air"))
@@ -87,9 +87,23 @@ def snapshot():
             "source": "GNSS Trust LT collector — adsb.lol (ODbL) / adsb.fi open data, as broadcast"}
 
 
+SLOT_S = 30
+KEEP_SLOTS = 20
+
+
 def push(snap):
-    (REPO / "live.json").write_text(json.dumps(snap, separators=(",", ":")))
-    git("add", "live.json")
+    """raw.githubusercontent.com caches each path for 5 min and ignores query strings, so every 30-s slot gets
+    its own file s/<unix slot>.json (a new path is always fetched fresh); the browser asks for recent slots."""
+    body = json.dumps(snap, separators=(",", ":"))
+    (REPO / "live.json").write_text(body)
+    sd = REPO / "s"
+    sd.mkdir(exist_ok=True)
+    slot = int(time.time()) // SLOT_S * SLOT_S
+    (sd / f"{slot}.json").write_text(body)
+    for f in sd.glob("*.json"):
+        if int(f.stem) < slot - KEEP_SLOTS * SLOT_S:
+            f.unlink()
+    git("add", "-A", ".")
     git("commit", "-q", "--amend", "-m", "live aircraft feed") if git("rev-parse", "HEAD").returncode == 0 \
         else git("commit", "-q", "-m", "live aircraft feed")
     r = git("push", "-q", "-f", "origin", "live")

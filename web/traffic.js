@@ -66,11 +66,23 @@ function planeIcon(kind, col, deg) {
 }
 
 // ---------------------------------------------------------------- data
+// raw.githubusercontent.com caches a path for 5 min (query strings ignored): air/live_push.py writes one file per
+// 30-s slot (s/<unix>.json); we request only slots >= 35 s old (already pushed), newest first
+const SLOT_URL = LIVE_URL.replace(/live\.json$/, "s/");
+async function fetchLatestSlot() {
+  const base = Math.floor((Date.now() / 1000 - 35) / 30) * 30;
+  for (let k = 0; k < 6; k++) {
+    const r = await fetch(SLOT_URL + (base - 30 * k) + ".json", { cache: "no-store" });
+    if (r.ok) return r;
+  }
+  return fetch(LIVE_URL, { cache: "no-store" });   // fallback (may be up to 5 min old)
+}
 async function liveLoad() {
   try {
-    const r = await fetch(LIVE_URL + "?t=" + Date.now(), { cache: "no-store" });
+    const r = await fetchLatestSlot();
     if (!r.ok) throw new Error("HTTP " + r.status);
     const d = await r.json();
+    if (TR.live && Date.parse(d.newest_poll_utc) < Date.parse(TR.live.newest_poll_utc)) return true;   // never go back
     const age = (Date.now() - Date.parse(d.newest_poll_utc)) / 60e3;
     if (age > 15) throw new Error(`feed is ${Math.round(age)} min old`);
     TR.live = d;
@@ -277,7 +289,7 @@ async function trafficToggle(force) {
       if (TR.mode === "hour") return;
       if (ok) TR.mode = "live";
       else if (TR.mode === "live" && (TR.rec2h || (await replayLoad()))) TR.mode = "replay";
-    }, 12e3);
+    }, 15e3);
   } else {
     TR.on = false;
     if (TR.raf) cancelAnimationFrame(TR.raf);
