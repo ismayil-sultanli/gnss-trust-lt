@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>GTL-c696bf0c35d14a49</identifier>
+  <sender>gnss-trust-lt@users.noreply.github.com</sender>
+  <sent>2026-11-29T11:55:38-00:00</sent>
+  <status>Test</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <note>Not an official warning. Real open data (ADS-B, EUREF RINEX), automated analysis.</note>
+  <info>
+    <language>en-GB</language>
+    <category>Infra</category>
+    <category>Transport</category>
+    <event>GNSS interference</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <effective>2026-11-29T11:00:00-00:00</effective>
+    <expires>2026-11-29T13:00:00-00:00</expires>
+    <senderName>GNSS Trust LT</senderName>
+    <headline>GNSS interference 2026-11-29 11:00 UTC</headline>
+    <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 4 cell-hours); lowest affected aircraft FL206; ground station Suwalki (10 km): no data yet for these hours Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-059</web>
+    <area>
+      <areaDesc>H3 cells 841f425ffffffff, 841f429ffffffff, 841f42dffffffff, 841f519ffffffff</areaDesc>
+      <polygon>53.8574,22.9218 53.6617,22.7799 53.4979,23.0258 53.5293,23.4133 53.7248,23.5568 53.8890,23.3114 53.8574,22.9218</polygon><polygon>54.4397,23.3529 54.2464,23.2084 54.0834,23.4555 54.1131,23.8466 54.3061,23.9928 54.4696,23.7462 54.4397,23.3529</polygon><polygon>54.2147,22.8167 54.0200,22.6742 53.8574,22.9218 53.8890,23.3114 54.0834,23.4555 54.2464,23.2084 54.2147,22.8167</polygon><polygon>53.6282,22.3920 53.4311,22.2521 53.2678,22.4985 53.3011,22.8843 53.4979,23.0258 53.6617,22.7799 53.6282,22.3920</polygon>
+    </area>
+  </info>
+</alert>

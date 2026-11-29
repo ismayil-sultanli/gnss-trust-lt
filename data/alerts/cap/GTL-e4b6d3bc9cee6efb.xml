@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
-  <identifier>GTL-5975022b7da8dcd9</identifier>
+  <identifier>GTL-e4b6d3bc9cee6efb</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-11-29T11:40:52-00:00</sent>
+  <sent>2026-11-29T11:55:38-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -19,12 +19,12 @@
     <expires>2026-11-29T13:00:00-00:00</expires>
     <senderName>GNSS Trust LT</senderName>
     <headline>GNSS interference 2026-11-29 11:00 UTC</headline>
-    <description>Aircraft: GNSS degraded (peak 25 % of aircraft, 2 cell-hours); affected from FL206 up, 2 aircraft below stayed OK; ground station Vainode (84 km): no data yet for these hours Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <description>Aircraft: GNSS degraded (peak 25 % of aircraft, 3 cell-hours); affected from FL184 up, 2 aircraft below stayed OK; ground station Vainode (84 km): no data yet for these hours Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
     <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
-    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-056</web>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-061</web>
     <area>
-      <areaDesc>H3 cells 841f755ffffffff, 841f75dffffffff</areaDesc>
-      <polygon>56.3174,20.2834 56.1271,20.1443 55.9758,20.4066 56.0144,20.8078 56.2045,20.9489 56.3562,20.6868 56.3174,20.2834</polygon><polygon>56.6567,20.1588 56.4674,20.0193 56.3174,20.2834 56.3562,20.6868 56.5452,20.8283 56.6957,20.5644 56.6567,20.1588</polygon>
+      <areaDesc>H3 cells 841f70bffffffff, 841f755ffffffff, 841f75dffffffff</areaDesc>
+      <polygon>55.9758,20.4066 55.7844,20.2678 55.6319,20.5283 55.6703,20.9274 55.8614,21.0680 56.0144,20.8078 55.9758,20.4066</polygon><polygon>56.3174,20.2834 56.1271,20.1443 55.9758,20.4066 56.0144,20.8078 56.2045,20.9489 56.3562,20.6868 56.3174,20.2834</polygon><polygon>56.6567,20.1588 56.4674,20.0193 56.3174,20.2834 56.3562,20.6868 56.5452,20.8283 56.6957,20.5644 56.6567,20.1588</polygon>
     </area>
   </info>
 </alert>
