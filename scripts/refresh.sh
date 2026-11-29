@@ -65,7 +65,7 @@ run_once() {
   grep -E "WARN|validate_data" "$LOG_DIR/refresh_validate.log"
   local files=("${DATA_FILES[@]}")
   for f in data/events.json data/impact.json data/key_sites.geojson data/gpsjam_daily.json data/validation.json \
-           data/alerts.rss data/alerts data/api data/position_check.json data/aircraft_tracks.json; do [ -e "$f" ] && files+=("$f"); done
+           data/alerts.rss data/alerts data/api data/position_check.json data/aircraft_tracks.json data/tracks; do [ -e "$f" ] && files+=("$f"); done
   git add -A -- "${files[@]}"
   if git diff --cached --quiet -- "${files[@]}"; then
     log "no data change — nothing to publish"; return 0

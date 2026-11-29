@@ -82,6 +82,42 @@ def main():
            "aircraft": pack(live), "spoof": pack(spoof),
            "source": "Recorded by GNSS Trust LT from adsb.lol (ODbL) / adsb.fi open data; positions as broadcast"}
     (DATA / "aircraft_tracks.json").write_text(json.dumps(out, separators=(",", ":")))
+
+    # ---- one file per UTC hour (map replay when the time slider is moved to a past hour)
+    hdir = DATA / "tracks"
+    hdir.mkdir(exist_ok=True)
+    per_hour = defaultdict(lambda: defaultdict(set))
+    for r in recs:
+        t = parse(r["t"])
+        for a in r["ac"]:
+            if "lat" not in a or not isinstance(a.get("alt_baro"), (int, float)) or a.get("seen_pos", 99) > B.MAX_SEEN_POS_S:
+                continue
+            if str(a.get("category") or "").startswith("C"):
+                continue  # surface vehicles
+            tp = t - dt.timedelta(seconds=a["seen_pos"])
+            h = tp.replace(minute=0, second=0, microsecond=0)
+            per_hour[h][a["hex"]].add((round((tp - h).total_seconds()), round(a["lat"], 4), round(a["lon"], 4),
+                                       int(a["alt_baro"]), a["nac_p"] if a.get("nac_p") is not None else -1,
+                                       round(a["track"]) if a.get("track") is not None else -1))
+            m = meta.setdefault(a["hex"], {})
+            if a.get("flight") and a["flight"].strip():
+                m["cs"] = a["flight"].strip()
+            if a.get("category"):
+                m["cat"] = a["category"]
+            m["q"] = "gnss" if (B.usable(a) and a["hex"] not in sus) or m.get("q") == "gnss" else "other"
+    newest = max(per_hour) if per_hour else None
+    written = 0
+    for h, acs in per_hour.items():
+        f = hdir / f"{h:%Y-%m-%dT%H}.json"
+        if f.exists() and newest - h > dt.timedelta(hours=2):
+            continue  # complete hours are written once
+        f.write_text(json.dumps({"hour_utc": h.strftime("%Y-%m-%dT%H:00:00Z"), "fix_fields": out["fix_fields"],
+                                 "aircraft": [{"hex": x, "cs": meta[x].get("cs", ""), "cat": meta[x].get("cat", ""),
+                                               "q": meta[x]["q"], "spoof": x in spoof_hexes, "fx": sorted(v)}
+                                              for x, v in sorted(acs.items())]}, separators=(",", ":")))
+        written += 1
+    (hdir / "index.json").write_text(json.dumps(sorted(f"{h:%Y-%m-%dT%H}" for h in per_hour)))
+    print(f"hourly track files: {len(per_hour)} hours ({written} written) in data/tracks/")
     nfx = sum(len(a["fx"]) for a in out["aircraft"])
     print(f"traffic window {out['window_utc'][0]} → {last}: {len(live)} aircraft, {nfx} fixes; "
           f"spoof tracks: {len(spoof)} aircraft")

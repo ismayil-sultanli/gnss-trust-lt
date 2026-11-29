@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261129c">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
@@ -97,7 +97,7 @@
   <section class="mapwrap" aria-label="Map">
     <div id="map"></div>
     <div class="map-tools" role="toolbar" aria-label="Map layers">
-      <button class="maptool" id="btn-traffic" type="button" aria-pressed="false" title="Live aircraft, coloured by the GNSS accuracy each one broadcasts">✈ Live traffic</button>
+      <button class="maptool" id="btn-traffic" type="button" aria-pressed="false" title="Live aircraft, coloured by the GNSS accuracy each one broadcasts">✈ Aircraft</button>
       <button class="maptool" id="btn-spooftracks" type="button" aria-pressed="false" title="Recorded tracks of aircraft flagged for an impossible position jump">Spoof tracks</button>
     </div>
     <div id="traffic-chip" class="traffic-chip" hidden title="Click to change replay speed"></div>
@@ -113,26 +113,28 @@
     </div>
     <details class="legend" open>
       <summary data-i18n="legend">Legend</summary>
-      <div class="legend-title" data-i18n="leg_air">Aircraft with degraded GNSS, per hour</div>
-      <div class="legend-row"><span class="sw sw-good"></span><span data-i18n="leg_ok">Normal (&lt; 2 %)</span></div>
-      <div class="legend-row"><span class="sw sw-warn"></span><span data-i18n="leg_some">Some interference (2–10 %)</span></div>
-      <div class="legend-row"><span class="sw sw-crit"></span><span data-i18n="leg_int">Interference (≥ 10 %)</span></div>
-      <div class="legend-row"><span class="sw sw-none"></span><span data-i18n="leg_nodata">Too few aircraft</span></div>
-      <div class="legend-row"><span class="sw sw-dash"></span><span data-i18n="leg_dash">Daily history (GPSJam)</span></div>
+      <div class="legend-title" data-i18n="leg_title">One colour code for everything</div>
+      <table class="leg-grid">
+        <thead><tr><th></th><th data-i18n="leg_c_area">Area</th><th data-i18n="leg_c_st">Station</th><th data-i18n="leg_c_ac">Aircraft</th></tr></thead>
+        <tbody>
+          <tr><td data-i18n="leg_r_ok">Normal</td><td><span class="sw sw-good"></span></td><td><span class="dot dot-good"></span></td><td><span class="leg-ac" data-s="ok"></span></td></tr>
+          <tr><td data-i18n="leg_r_some">Some interference</td><td><span class="sw sw-warn"></span></td><td><span class="dot dot-warn"></span></td><td></td></tr>
+          <tr><td data-i18n="leg_r_int">Interference</td><td><span class="sw sw-crit"></span></td><td><span class="dot dot-crit"></span></td><td><span class="leg-ac" data-s="bad"></span></td></tr>
+          <tr><td data-i18n="leg_r_none">No data</td><td><span class="sw sw-none"></span></td><td><span class="dot dot-none"></span></td><td><span class="leg-ac" data-s="na"></span></td></tr>
+        </tbody>
+      </table>
       <div class="legend-row"><span class="spoof-icon" aria-hidden="true">!</span><span data-i18n="leg_spoof">Possible spoofing</span></div>
-      <div class="legend-title legend-gap" data-i18n="leg_ground">Ground reference stations</div>
-      <div class="legend-row"><span class="dot dot-good"></span><span data-i18n="leg_g_ok">All signals usable</span></div>
-      <div class="legend-row"><span class="dot dot-warn"></span><span data-i18n="leg_g_deg">Degraded</span></div>
-      <div class="legend-row"><span class="dot dot-crit"></span><span data-i18n="leg_g_unr">Unreliable</span></div>
-      <div class="legend-row"><span class="dot dot-none"></span><span data-i18n="leg_g_none">No data this hour</span></div>
+      <div class="legend-row"><span class="leg-ac" data-s="spoof"></span><span data-i18n="leg_jump">Aircraft with an impossible position jump</span></div>
+      <div class="legend-row"><span class="sw sw-dash"></span><span data-i18n="leg_dash">Daily history (GPSJam)</span></div>
+      <p class="leg-note" data-i18n="leg_note">Area = share of aircraft reporting degraded GNSS. Station = signal strength vs its normal. White aircraft broadcast no GNSS position (seen only by ground receivers).</p>
     </details>
   </section>
 
   <aside class="panel" aria-label="Details">
     <nav class="tabs" role="tablist" aria-label="Panel sections">
-      <button role="tab" class="tab" data-tab="overview" aria-selected="true" data-i18n="tab_overview">Overview</button>
-      <button role="tab" class="tab" data-tab="place" aria-selected="false" data-i18n="tab_place">Place</button>
-      <button role="tab" class="tab" data-tab="station" aria-selected="false" data-i18n="tab_station">Station</button>
+      <button role="tab" class="tab" data-tab="overview" aria-selected="true" data-i18n="tab_overview">Now</button>
+      <button role="tab" class="tab" data-tab="place" aria-selected="false" data-i18n="tab_place">Check a place</button>
+      <button role="tab" class="tab" data-tab="station" aria-selected="false" data-i18n="tab_station">Stations</button>
       <button role="tab" class="tab" data-tab="events" aria-selected="false" data-i18n="tab_events">Events</button>
       <button role="tab" class="tab tab-sim" data-tab="sim" aria-selected="false">What-if</button>
     </nav>
@@ -224,10 +226,10 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="i18n.js"></script>
-<script src="devices.js"></script>
-<script src="app.js"></script>
-<script src="traffic.js"></script>
-<script src="sim.js"></script>
+<script src="i18n.js?v=20261129c"></script>
+<script src="devices.js?v=20261129c"></script>
+<script src="app.js?v=20261129c"></script>
+<script src="traffic.js?v=20261129c"></script>
+<script src="sim.js?v=20261129c"></script>
 </body>
 </html>

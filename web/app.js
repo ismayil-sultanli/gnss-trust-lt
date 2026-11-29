@@ -793,6 +793,7 @@ function buildTimeline() {
   const both = airDone.filter((h) => h <= gEndHour);
   const pick = both.length ? both[both.length - 1] : airDone.length ? airDone[airDone.length - 1] : S.hours[S.hours.length - 1];
   S.idx = Math.max(0, S.hours.indexOf(pick));
+  S.nowIdx = S.idx;   // "now": the traffic layer shows live aircraft from here on
   sl.value = S.idx;
   sl.addEventListener("input", () => { S.idx = +sl.value; update(); });
   $("play").addEventListener("click", togglePlay);

@@ -82,22 +82,49 @@ async function liveLoad() {
   }
 }
 
-async function replayLoad() {
+function setReplay(d, t0, w0, w1) {
+  TR.data = d; TR.t0 = t0; TR.w0 = w0; TR.w1 = w1;
+  const firsts = d.aircraft.map((a) => a.fx[0][0] * 1000 + t0);
+  TR.start = firsts.length ? Math.max(w0, Math.min(...firsts)) : w0;
+  if (!TR.clock || TR.clock < TR.start || TR.clock > TR.w1) TR.clock = TR.start;
+}
+
+async function replayLoad() {   // last 2 h of recordings (fallback when the live feed is down)
   try {
     const r = await fetch(DATA + "aircraft_tracks.json", { cache: "no-cache" });
     if (!r.ok) throw new Error("HTTP " + r.status);
-    TR.data = await r.json();
-    TR.t0 = Date.parse(TR.data.t0);
-    TR.w0 = Date.parse(TR.data.window_utc[0]); TR.w1 = Date.parse(TR.data.window_utc[1]);
-    const firsts = TR.data.aircraft.map((a) => a.fx[0][0] * 1000 + TR.t0);
-    TR.start = firsts.length ? Math.min(...firsts) : TR.w0;
-    if (!TR.clock || TR.clock < TR.start || TR.clock > TR.w1) TR.clock = TR.start;
+    const d = await r.json();
+    TR.rec2h = d;
+    setReplay(d, Date.parse(d.t0), Date.parse(d.window_utc[0]), Date.parse(d.window_utc[1]));
+    TR.hourKey = null;
     return true;
   } catch (e) {
     alertMsg(tt("Traffic: neither the live feed nor data/aircraft_tracks.json could be loaded (" + e.message + ") — no aircraft shown.",
       "Eismas: nepavyko įkelti nei tiesioginio srauto, nei įrašų (" + e.message + ") — orlaiviai nerodomi."));
     return false;
   }
+}
+
+// aircraft recorded in one UTC hour (data/tracks/<YYYY-MM-DDTHH>.json), for the time slider
+TR.hours = new Map();
+async function hourLoad(ms) {
+  const key = new Date(ms).toISOString().slice(0, 13);
+  if (TR.hourKey === key) return;
+  TR.hourKey = key;
+  if (!TR.hourIndex) {
+    try { TR.hourIndex = new Set(await (await fetch(DATA + "tracks/index.json", { cache: "no-cache" })).json()); }
+    catch (e) { TR.hourIndex = new Set(); }
+  }
+  if (!TR.hourIndex.has(key)) { TR.data = null; TR.noHour = key; TR.marks.forEach((m) => TR.layer.removeLayer(m)); TR.marks.clear(); return; }
+  TR.noHour = null;
+  let d = TR.hours.get(key);
+  if (!d) {
+    try { d = await (await fetch(DATA + "tracks/" + key + ".json")).json(); TR.hours.set(key, d); }
+    catch (e) { TR.data = null; TR.noHour = key; return; }
+  }
+  if (TR.hourKey !== key) return;   // slider moved on meanwhile
+  TR.clock = 0;
+  setReplay(d, ms, ms, ms + HOUR);
 }
 
 // ---------------------------------------------------------------- positions
@@ -138,7 +165,15 @@ function trFrame(now) {
   const dtR = TR.last ? Math.min(now - TR.last, 250) : 0;
   TR.last = now;
   let list, clock;
-  if (TR.mode === "live") {
+  const latest = typeof S === "undefined" || !S.hours.length || S.idx >= (S.nowIdx ?? S.hours.length - 1);
+  if (!latest) {
+    if (TR.mode !== "hour") { TR.mode = "hour"; TR.hourKey = null; }
+    hourLoad(S.hours[S.idx]);
+  } else if (TR.mode === "hour") { TR.mode = TR.live ? "live" : "replay"; if (TR.mode === "replay" && TR.rec2h) setReplay(TR.rec2h, Date.parse(TR.rec2h.t0), Date.parse(TR.rec2h.window_utc[0]), Date.parse(TR.rec2h.window_utc[1])); TR.hourKey = null; }
+  if (TR.mode === "hour" && !TR.data) {
+    list = [];
+    clock = S.hours[S.idx];
+  } else if (TR.mode === "live") {
     clock = Date.now();
     list = TR.live.aircraft.filter((a) => !String(a.cat).startsWith("C"))
       .map((a) => ({ id: a.hex, cs: a.cs, cat: a.cat, gnss: a.gnss, spoof: a.spoof, src: a.src, st: liveState(a, clock) }));
@@ -146,8 +181,8 @@ function trFrame(now) {
     TR.clock += dtR * TR.speed;
     if (TR.clock > TR.w1) TR.clock = TR.start;
     clock = TR.clock;
-    const sp = new Set(TR.data.spoof.map((a) => a.hex));
-    list = TR.data.aircraft.map((a) => ({ id: a.hex, cs: a.cs, cat: "", gnss: a.q === "gnss", spoof: sp.has(a.hex), st: replayState(a, clock) }));
+    const sp = new Set((TR.data.spoof || []).map((a) => a.hex));
+    list = TR.data.aircraft.map((a) => ({ id: a.hex, cs: a.cs, cat: a.cat || "", gnss: a.q === "gnss", spoof: a.spoof || sp.has(a.hex), st: replayState(a, clock) }));
   }
   const seen = new Set(), cnt = { ok: 0, bad: 0, spoof: 0, na: 0 }, kinds = {};
   for (const a of list) {
@@ -172,7 +207,10 @@ function trFrame(now) {
   if (el && (!TR._chipT || now - TR._chipT > 500)) {
     TR._chipT = now;
     const n = cnt.ok + cnt.bad + cnt.spoof + cnt.na;
-    const head = TR.mode === "live"
+    const head = TR.mode === "hour"
+      ? (TR.data ? `<b>${tt("Aircraft recorded in this hour", "Šią valandą užfiksuoti orlaiviai")}</b> · ${fmt(clock)} UTC · ${tt("replay", "pakartojimas")} ${TR.speed}×`
+        : `<b>${tt("No aircraft recorded for this hour", "Šiai valandai orlaivių įrašų nėra")}</b> <span class="muted">(${tt("our live collection started 28 Nov 09:00 UTC; gaps = collector offline", "rinkimas pradėtas lapkr. 28 d. 09:00 UTC; spragos = rinktuvas neveikė")})</span>`)
+      : TR.mode === "live"
       ? `<span class="live-dot"></span><b>LIVE</b> · ${tt("updated", "atnaujinta")} ${Math.round((Date.now() - Date.parse(TR.live.newest_poll_utc)) / 1000)} s ${tt("ago", "prieš")}`
       : `<b>${tt("Replay of recorded traffic", "Įrašyto eismo pakartojimas")}</b> · ${fmt(clock)} UTC · ${TR.speed}× <span class="muted">(${tt("live feed unavailable", "tiesioginis srautas nepasiekiamas")}: ${esc(TR.liveErr || "")})</span>`;
     el.innerHTML = `${head}<br>${n} ${tt("aircraft", "orlaivių")} · <b style="color:${TR_COL.bad}">${cnt.bad} ${tt("degraded", "pablogėję")}</b>` +
@@ -193,19 +231,15 @@ function trTip(a) {
     `<span style="color:#6e6e73">${age} · ICAO ${esc(a.id)}</span>`;
 }
 
-function trLegend(show) {
-  let el = document.getElementById("legend-traffic");
+function trLegend() {   // fill the aircraft swatches of the shared colour legend + a collapsible "aircraft kinds" list
+  document.querySelectorAll(".leg-ac").forEach((el) => { el.innerHTML = `<span class="leg-plane">${iconSvg("jet", TR_COL[el.dataset.s], 0)}</span>`; });
   const lg = document.querySelector(".legend");
-  if (!show) { if (el) el.remove(); return; }
-  if (el || !lg) return;
-  el = document.createElement("div");
-  el.id = "legend-traffic";
-  const sw = (k, c) => `<span class="leg-plane">${iconSvg(k, c, 0)}</span>`;
-  el.innerHTML = `<div class="legend-title legend-gap">${tt("Aircraft — colour = GNSS it reports", "Orlaiviai — spalva = GNSS būklė")}</div>` +
-    ["ok", "bad", "spoof", "na"].map((s) => `<div class="legend-row">${sw("jet", TR_COL[s])}<span>${tt(LEG[s][0], LEG[s][1])}</span></div>`).join("") +
-    `<div class="legend-title legend-gap">${tt("Shape = kind", "Forma = tipas")}</div><div class="leg-kinds">` +
-    Object.keys(KIND).map((k) => `<span class="leg-kind">${sw(k, "#3a3a3c")}${tt(KIND[k].en, KIND[k].lt)}</span>`).join("") + "</div>";
-  lg.appendChild(el);
+  if (!lg || document.getElementById("legend-kinds")) return;
+  const d = document.createElement("details");
+  d.id = "legend-kinds";
+  d.innerHTML = `<summary>${tt("Aircraft kinds (icon shape)", "Orlaivių tipai (simbolio forma)")}</summary><div class="leg-kinds">` +
+    Object.keys(KIND).map((k) => `<span class="leg-kind"><span class="leg-plane">${iconSvg(k, "#3a3a3c", 0)}</span>${tt(KIND[k].en, KIND[k].lt)}</span>`).join("") + "</div>";
+  lg.appendChild(d);
 }
 
 async function trafficToggle(force) {
@@ -219,12 +253,13 @@ async function trafficToggle(force) {
     TR.layer.addTo(map);
     TR.on = true; TR.last = 0;
     document.getElementById("traffic-chip").hidden = false;
-    trLegend(true);
     TR.raf = requestAnimationFrame(trFrame);
     if (!TR.poll) TR.poll = setInterval(async () => {
       if (!TR.on) return;
-      if (await liveLoad()) TR.mode = "live";
-      else if (TR.mode === "live" && (TR.data || (await replayLoad()))) TR.mode = "replay";
+      const ok = await liveLoad();
+      if (TR.mode === "hour") return;
+      if (ok) TR.mode = "live";
+      else if (TR.mode === "live" && (TR.rec2h || (await replayLoad()))) TR.mode = "replay";
     }, 20e3);
   } else {
     TR.on = false;
@@ -232,7 +267,6 @@ async function trafficToggle(force) {
     if (TR.layer) { TR.layer.clearLayers(); map.removeLayer(TR.layer); }
     TR.marks.clear();
     document.getElementById("traffic-chip").hidden = true;
-    trLegend(false);
   }
   if (btn) btn.setAttribute("aria-pressed", String(TR.on));
 }
@@ -242,10 +276,11 @@ async function spoofTracksToggle(force) {
   const want = force === undefined ? !TR.spoofOn : force;
   const btn = document.getElementById("btn-spooftracks");
   if (want) {
-    if (!TR.data && !(await replayLoad())) return;
+    if (!TR.rec2h) { const keep = [TR.data, TR.t0, TR.w0, TR.w1, TR.start, TR.clock]; if (!(await replayLoad())) return; if (keep[0]) [TR.data, TR.t0, TR.w0, TR.w1, TR.start, TR.clock] = keep; }
+    const R = TR.rec2h, R0 = Date.parse(R.t0);
     if (!TR.spoofLayer) {
       TR.spoofLayer = L.layerGroup();
-      for (const a of TR.data.spoof) {
+      for (const a of R.spoof) {
         const fx = a.fx;
         let seg = [[fx[0][1], fx[0][2]]];
         const flush = () => { if (seg.length > 1) L.polyline(seg, { color: "#3a3a3c", weight: 1.6, opacity: 0.8, interactive: false }).addTo(TR.spoofLayer); };
@@ -255,7 +290,7 @@ async function spoofTracksToggle(force) {
             flush(); seg = [[g[1], g[2]]];
             L.polyline([[f[1], f[2]], [g[1], g[2]]], { color: TR_COL.spoof, weight: 3, dashArray: "6 5" })
               .bindTooltip(`<b>${esc(a.cs || a.hex)}</b>: ${tt("reported position jumped", "pranešta padėtis peršoko")} <b>${Math.round(d)} km</b> ${tt("in", "per")} ${ds} s ` +
-                `(${fmt(TR.t0 + g[0] * 1000)} UTC) — ${tt("consistent with spoofing", "atitinka klastojimą")}`, { sticky: true })
+                `(${fmt(R0 + g[0] * 1000)} UTC) — ${tt("consistent with spoofing", "atitinka klastojimą")}`, { sticky: true })
               .addTo(TR.spoofLayer);
           } else if (ds > 300) { flush(); seg = [[g[1], g[2]]]; }
           else seg.push([g[1], g[2]]);
@@ -264,7 +299,7 @@ async function spoofTracksToggle(force) {
       }
     }
     TR.spoofLayer.addTo(map); TR.spoofOn = true;
-    if (!TR.data.spoof.length) alertMsg(tt("No aircraft flagged for spoofing in the recorded data.", "Įrašytuose duomenyse klastojimo atvejų nėra."));
+    if (!R.spoof.length) alertMsg(tt("No aircraft flagged for spoofing in the recorded data.", "Įrašytuose duomenyse klastojimo atvejų nėra."));
   } else {
     TR.spoofOn = false;
     if (TR.spoofLayer) map.removeLayer(TR.spoofLayer);
@@ -273,11 +308,12 @@ async function spoofTracksToggle(force) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  trLegend();
   const b1 = document.getElementById("btn-traffic"), b2 = document.getElementById("btn-spooftracks");
   if (b1) b1.addEventListener("click", () => trafficToggle());
   if (b2) b2.addEventListener("click", () => spoofTracksToggle());
   const chip = document.getElementById("traffic-chip");
-  if (chip) chip.addEventListener("click", () => { if (TR.mode === "replay") TR.speed = TR.speed === 60 ? 10 : TR.speed === 10 ? 1 : 60; });
+  if (chip) chip.addEventListener("click", () => { if (TR.mode !== "live") TR.speed = TR.speed === 60 ? 10 : TR.speed === 10 ? 1 : 60; });
   const hashHook = () => {
     const q = new URLSearchParams(location.hash.slice(1));
     if (typeof map === "undefined" || !map) return;
