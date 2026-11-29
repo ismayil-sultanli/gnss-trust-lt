@@ -8,7 +8,7 @@
 
 const LIVE_URL = "https://raw.githubusercontent.com/ismayil-sultanli/gnss-trust-lt/live/live.json";
 const TR = { mode: null, live: null, data: null, layer: null, marks: new Map(), on: false, clock: 0, raf: null, last: 0,
-  speed: 60, spoofLayer: null, spoofOn: false };
+  speed: 10, spoofLayer: null, spoofOn: false };
 // colours chosen to read on the grey base map: filled green / red / purple, unknown = white with dark outline
 const TR_COL = { ok: "#0b8a3a", bad: "#e0201b", spoof: "#8e24aa", na: "#ffffff" };
 const CARGO = /^(FDX|UPS|DHK|DHX|BCS|DHL|GTI|CLX|CKS|ABW|BOX|MPH|NCA|CAO|TAY|SWN|AHK|ICV|MSX|RCH|CTJ|LCO|AJT|ABR|BCY|NPT|SRR|FPO)\d/;
@@ -130,7 +130,7 @@ async function hourLoad(ms) {
 // ---------------------------------------------------------------- positions
 function liveState(a, now) {
   const age = (now - Date.parse(a.t)) / 1000;
-  if (age > 300) return null;
+  if (age > 300 || ((a.gs == null || a.trk == null) && age > 60)) return null;   // no frozen icons
   let lat = a.lat, lon = a.lon;
   if (a.gs != null && a.trk != null && age > 0) {
     const km = a.gs * 1.852 * Math.min(age, 240) / 3600, br = a.trk * Math.PI / 180;
@@ -140,18 +140,29 @@ function liveState(a, now) {
   return { lat, lon, alt: a.alt, nacp: a.nacp ?? -1, trk: a.trk ?? 0, gs: a.gs, age, fixT: Date.parse(a.t) };
 }
 
+function dr(lat, lon, trk, gs, sec) {   // move along own reported track at own reported ground speed
+  const km = gs * 1.852 * sec / 3600, br = trk * Math.PI / 180;
+  return [lat + (km * Math.cos(br)) / 111.2, lon + (km * Math.sin(br)) / (111.2 * Math.cos(lat * Math.PI / 180))];
+}
+
 function replayState(a, ms) {
   const s = (ms - TR.t0) / 1000, fx = a.fx;
-  if (s < fx[0][0] - 30 || s > fx[fx.length - 1][0] + 90) return null;
+  if (s < fx[0][0]) return null;
   let i = 0;
   while (i < fx.length - 1 && fx[i + 1][0] <= s) i++;
   const f = fx[i], g = fx[i + 1];
-  const out = (lat, lon) => ({ lat, lon, alt: f[3], nacp: f[4], trk: f[5] >= 0 ? f[5] : 0, gs: null, age: null, fixT: TR.t0 + f[0] * 1000 });
-  if (!g || s < f[0] || g[0] - f[0] > 300) return out(f[1], f[2]);
-  const dk = trKm(f[1], f[2], g[1], g[2]);
-  if (dk > 20 && dk / (g[0] - f[0]) * 3600 > 1200) return out(f[1], f[2]);   // never glide across a spoof jump
-  const k = (s - f[0]) / (g[0] - f[0]);
-  return out(f[1] + (g[1] - f[1]) * k, f[2] + (g[2] - f[2]) * k);
+  const out = (lat, lon) => ({ lat, lon, alt: f[3], nacp: f[4], trk: f[5] >= 0 ? f[5] : 0, gs: f[6] >= 0 ? f[6] : null, age: null, fixT: TR.t0 + f[0] * 1000 });
+  if (g && g[0] - f[0] <= 300) {
+    const dk = trKm(f[1], f[2], g[1], g[2]);
+    if (!(dk > 20 && dk / (g[0] - f[0]) * 3600 > 1200)) {        // never glide across a spoof jump
+      const k = (s - f[0]) / (g[0] - f[0]);
+      return out(f[1] + (g[1] - f[1]) * k, f[2] + (g[2] - f[2]) * k);
+    }
+  }
+  // after the last fix or before a long gap: continue on own speed/track for up to 90 s, then hide (no frozen icons)
+  const ds = s - f[0];
+  if (ds <= 90 && f[5] >= 0 && f[6] > 0) return out(...dr(f[1], f[2], f[5], f[6], ds));
+  return ds <= 15 ? out(f[1], f[2]) : null;
 }
 
 function stateOf(gnss, spoof, nacp) {
@@ -197,10 +208,16 @@ function trFrame(now) {
       m.bindTooltip(() => trTip(m._a));
       TR.layer.addLayer(m); TR.marks.set(a.id, m);
     } else {
-      m.setLatLng([a.st.lat, a.st.lon]);
+      if (m._fixT !== a.st.fixT) {        // new fix: blend from the drawn position over 3 s (unless it is a real jump)
+        const p = m.getLatLng(), dLat = p.lat - a.st.lat, dLon = p.lng - a.st.lon;
+        m._off = Math.abs(dLat) + Math.abs(dLon) < 0.3 ? [dLat, dLon] : null;
+        m._offT = now;
+      }
+      const w = m._off ? Math.max(0, 1 - (now - m._offT) / 3000) : 0;
+      m.setLatLng([a.st.lat + (w ? m._off[0] * w : 0), a.st.lon + (w ? m._off[1] * w : 0)]);
       if (m._k !== key) m.setIcon(planeIcon(kind, TR_COL[s], a.st.trk));
     }
-    m._k = key; m._a = { ...a, s, kind };
+    m._k = key; m._a = { ...a, s, kind }; m._fixT = a.st.fixT;
   }
   for (const [id, m] of TR.marks) if (!seen.has(id)) { TR.layer.removeLayer(m); TR.marks.delete(id); }
   const el = document.getElementById("traffic-chip");
@@ -313,7 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (b1) b1.addEventListener("click", () => trafficToggle());
   if (b2) b2.addEventListener("click", () => spoofTracksToggle());
   const chip = document.getElementById("traffic-chip");
-  if (chip) chip.addEventListener("click", () => { if (TR.mode !== "live") TR.speed = TR.speed === 60 ? 10 : TR.speed === 10 ? 1 : 60; });
+  if (chip) chip.addEventListener("click", () => { if (TR.mode !== "live") TR.speed = TR.speed === 10 ? 60 : TR.speed === 60 ? 1 : 10; });
   const hashHook = () => {
     const q = new URLSearchParams(location.hash.slice(1));
     if (typeof map === "undefined" || !map) return;

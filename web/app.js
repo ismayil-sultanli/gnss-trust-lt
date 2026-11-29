@@ -92,8 +92,11 @@ function stationStatus(st, h) {
     return { status: worst, bands: e.status, drops: e.drop_db, verdict: verdictText(e.status), event: e };
   }
   const s = groundIndex(st);
-  if (!s || h < s._t0 || h > s._tN) return { status: "none", bands: {}, drops: {}, verdict: T("no_ground") };
-  const i0 = Math.round((h - s._t0) / (5 * 60e3));
+  // EUREF hourly files arrive 1–2 h late: for the newest hours use the latest published hour, labelled "as of"
+  const lag = s && h > s._tN - 55 * 60e3 && h - s._tN <= 3 * HOUR;
+  if (!s || h < s._t0 || (h > s._tN && !lag)) return { status: "none", bands: {}, drops: {}, verdict: T("no_ground") };
+  const hh = lag ? Math.min(h, Math.floor((s._tN - 55 * 60e3) / HOUR) * HOUR) : h;
+  const i0 = Math.round((hh - s._t0) / (5 * 60e3));
   const bands = {}, drops = {};
   let any = false;
   for (const b of Object.keys(s.cn0)) {
@@ -106,7 +109,7 @@ function stationStatus(st, h) {
   }
   if (!any) return { status: "none", bands: {}, drops: {}, verdict: T("no_ground") };
   const worst = Object.values(bands).reduce((a, b) => (STATUS_RANK[b] > STATUS_RANK[a] ? b : a), "usable");
-  return { status: worst, bands, drops, verdict: verdictText(bands) };
+  return { status: worst, bands, drops, verdict: verdictText(bands) + (hh !== h ? ` (latest published: ${fmt(hh).slice(11)}–${fmt(hh + HOUR).slice(11)} UTC)` : ""), asOf: hh !== h ? hh : null };
 }
 
 /** GPS-only vs Galileo-only position check (ground spoofing / integrity test). */
@@ -170,14 +173,21 @@ function airCell(h3) { return S.air ? S.air.cells[h3] : null; }
 function airPct(h3, h) {
   const i = S.airIdx.get(h);
   const c = airCell(h3);
-  if (i != null && c) return { pct: c.pct[i], n: c.n[i], bad: c.bad ? c.bad[i] : null, spoof: c.spoof ? c.spoof[i] : null,
-    floor: c.alt_bad_min ? c.alt_bad_min[i] : null, okBelow: c.ok_below ? c.ok_below[i] : null, has: true, src: "live" };
   if (h == null || !isFinite(h)) return { pct: null, n: 0, spoof: null, has: false };
-  // history: GPSJam daily value for that UTC day (no live data yet)
+  // GPSJam daily value for that UTC day (history before our live data, and fallback where live data is thin)
   const d = S.gj && S.gjIdx.get(new Date(h).toISOString().slice(0, 10));
   const g = d != null && S.gj.cells[h3];
-  if (g) { const n = g.n[d]; return { pct: n >= 3 ? g.pct[d] : null, n, bad: g.bad[d], spoof: null, has: true, src: "gpsjam" }; }
-  return { pct: null, n: 0, spoof: null, has: false };
+  const gj = g ? { pct: g.n[d] >= 3 ? g.pct[d] : null, n: g.n[d], bad: g.bad[d], spoof: null, has: true, src: "gpsjam" } : null;
+  if (i != null && c) {
+    const live = { pct: c.pct[i], n: c.n[i], bad: c.bad ? c.bad[i] : null, spoof: c.spoof ? c.spoof[i] : null,
+      floor: c.alt_bad_min ? c.alt_bad_min[i] : null, okBelow: c.ok_below ? c.ok_below[i] : null, has: true, src: "live" };
+    // our collector offline most of that hour: show GPSJam's full-day value for the same cell instead (dashed outline = daily history), keeping our own spoofing flags
+    const cov = S.air.meta.coverage && S.air.meta.coverage[new Date(h).toISOString().slice(0, 19) + "Z"];
+    const thin = S.air.meta.coverage && (!cov || (cov.minutes ?? cov.polls) < 20) && i !== S.air.hours.length - 1;
+    if (thin && gj && gj.pct != null) return { ...gj, spoof: live.spoof, liveN: live.n };
+    return live;
+  }
+  return gj || { pct: null, n: 0, spoof: null, has: false };
 }
 function airSrcAt(h) {
   if (S.airIdx.has(h)) return "live";
@@ -185,7 +195,7 @@ function airSrcAt(h) {
   return S.gj && S.gjIdx.has(new Date(h).toISOString().slice(0, 10)) ? "gpsjam" : null;
 }
 function hexStyle(p) {
-  if (p.pct == null) return { color: "#a8a7a1", weight: 0.3, fillColor: "#b9b8b2", fillOpacity: p.has ? 0.10 : 0.02 };
+  if (p.pct == null) return { color: "#a8a7a1", weight: 0.3, fillColor: "#b9b8b2", fillOpacity: p.has ? 0.06 : 0.0 };
   const t = S.air.thresholds;
   const col = p.pct >= t.red ? STATUS_COLOR.unreliable : p.pct >= t.yellow ? STATUS_COLOR.degraded : STATUS_COLOR.usable;
   if (p.src === "gpsjam") return { color: "#52514e", weight: 0.8, dashArray: "3 3", fillColor: col, fillOpacity: p.pct >= t.yellow ? 0.45 : 0.25 };
@@ -789,9 +799,14 @@ function buildTimeline() {
   sl.max = S.hours.length - 1;
   // default: latest hour that is complete in the air data AND covered by ground data
   const gEndHour = Math.floor(gEnd / HOUR) * HOUR - HOUR;
-  const airDone = S.air ? S.air.hours.slice(0, -1).map(Date.parse) : [];  // last air hour is in progress
+  const covOk = (h) => { const cv = S.air.meta.coverage && S.air.meta.coverage[new Date(h).toISOString().slice(0, 19) + "Z"];
+    return !S.air.meta.coverage || (cv && (cv.minutes ?? cv.polls) >= 20); };   // skip hours when our collector was offline
+  const lastCv = S.air && S.air.meta.coverage && S.air.meta.coverage[S.air.hours[S.air.hours.length - 1]];
+  const lastFull = lastCv && (lastCv.minutes ?? 0) >= 40;   // in-progress hour already well covered
+  const airDone = S.air ? S.air.hours.slice(0, lastFull ? undefined : -1).map(Date.parse).filter(covOk) : [];
   const both = airDone.filter((h) => h <= gEndHour);
-  const pick = both.length ? both[both.length - 1] : airDone.length ? airDone[airDone.length - 1] : S.hours[S.hours.length - 1];
+  const pick = both.length && airDone.length && airDone[airDone.length - 1] - both[both.length - 1] <= 2 * HOUR ? both[both.length - 1]
+    : airDone.length ? airDone[airDone.length - 1] : S.hours[S.hours.length - 1];
   S.idx = Math.max(0, S.hours.indexOf(pick));
   S.nowIdx = S.idx;   // "now": the traffic layer shows live aircraft from here on
   sl.value = S.idx;

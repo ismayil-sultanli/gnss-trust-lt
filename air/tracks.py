@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "air"))
 import build_timeseries as B  # noqa: E402
 
 WINDOW_H = 2
-FIX_EPOCH = 1795942800  # 29 Nov 09:00 UTC: files older than this predate the per-fix NACp fix -> rewrite
+FIX_EPOCH = 1795942866  # 29 Nov 09:00 UTC: files older than this predate the per-fix NACp fix -> rewrite
 
 
 def parse(t):
@@ -66,7 +66,8 @@ def main():
             # the same aircraft carry NACp 0 by construction and must not be shown as "degraded" (stage-2 test)
             own = B.usable(a) and hx not in sus and a.get("nac_p") is not None
             fx = (round((tp - t0).total_seconds()), round(a["lat"], 4), round(a["lon"], 4), int(a["alt_baro"]),
-                  a["nac_p"] if own else -1, round(a["track"]) if a.get("track") is not None else -1)
+                  a["nac_p"] if own else -1, round(a["track"]) if a.get("track") is not None else -1,
+                  round(a["gs"]) if a.get("gs") is not None else -1)
             if in_win and tp >= t_from:
                 live[hx].add(fx)
             if hx in spoof_hexes:
@@ -82,7 +83,7 @@ def main():
 
     out = {"generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "t0": t0.strftime("%Y-%m-%dT%H:%M:%SZ"), "window_utc": [t_from.strftime("%Y-%m-%dT%H:%M:%SZ"), last],
-           "fix_fields": ["s_since_t0", "lat", "lon", "alt_baro_ft", "nac_p", "track_deg"],
+           "fix_fields": ["s_since_t0", "lat", "lon", "alt_baro_ft", "nac_p", "track_deg", "gs_kt"],
            "aircraft": pack(live), "spoof": pack(spoof),
            "source": "Recorded by GNSS Trust LT from adsb.lol (ODbL) / adsb.fi open data; positions as broadcast"}
     (DATA / "aircraft_tracks.json").write_text(json.dumps(out, separators=(",", ":")))
@@ -103,7 +104,8 @@ def main():
             own = B.usable(a) and a["hex"] not in sus and a.get("nac_p") is not None
             per_hour[h][a["hex"]].add((round((tp - h).total_seconds()), round(a["lat"], 4), round(a["lon"], 4),
                                        int(a["alt_baro"]), a["nac_p"] if own else -1,
-                                       round(a["track"]) if a.get("track") is not None else -1))
+                                       round(a["track"]) if a.get("track") is not None else -1,
+                                       round(a["gs"]) if a.get("gs") is not None else -1))
             m = meta.setdefault(a["hex"], {})
             if a.get("flight") and a["flight"].strip():
                 m["cs"] = a["flight"].strip()
