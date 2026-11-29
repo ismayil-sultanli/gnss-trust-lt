@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
-  <identifier>GTL-df6892f237d9da9d</identifier>
+  <identifier>GTL-d66c4e99cde0db7c</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-11-29T13:34:17-00:00</sent>
+  <sent>2026-11-29T13:49:52-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -19,12 +19,12 @@
     <expires>2026-11-29T15:00:00-00:00</expires>
     <senderName>GNSS Trust LT</senderName>
     <headline>GNSS interference 2026-11-29 12:00 UTC</headline>
-    <description>Aircraft: GNSS degraded (peak 50 % of aircraft, 2 cell-hours); lowest affected aircraft FL310; ground station Toravere (64 km): signals usable in the 50 % of the window with data — not conclusive Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <description>Aircraft: GNSS degraded (peak 60 % of aircraft, 3 cell-hours); lowest affected aircraft FL310; ground station Toravere (64 km): signals usable in the 50 % of the window with data — not conclusive Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
     <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
     <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-064</web>
     <area>
-      <areaDesc>H3 cells 841134dffffffff</areaDesc>
-      <polygon>58.4015,25.0827 58.2468,25.3423 58.3074,25.6981 58.5238,25.7971 58.6794,25.5362 58.6177,25.1776 58.4015,25.0827</polygon>
+      <areaDesc>H3 cells 841134dffffffff, 841f659ffffffff</areaDesc>
+      <polygon>58.4015,25.0827 58.2468,25.3423 58.3074,25.6981 58.5238,25.7971 58.6794,25.5362 58.6177,25.1776 58.4015,25.0827</polygon><polygon>58.3783,24.6619 58.2003,24.5032 58.0461,24.7636 58.0693,25.1819 58.2468,25.3423 58.4015,25.0827 58.3783,24.6619</polygon>
     </area>
   </info>
 </alert>

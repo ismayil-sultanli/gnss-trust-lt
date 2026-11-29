@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>GTL-811f88a5e361d1e1</identifier>
+  <sender>gnss-trust-lt@users.noreply.github.com</sender>
+  <sent>2026-11-29T13:49:52-00:00</sent>
+  <status>Test</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <note>Not an official warning. Real open data (ADS-B, EUREF RINEX), automated analysis.</note>
+  <info>
+    <language>en-GB</language>
+    <category>Infra</category>
+    <category>Transport</category>
+    <event>GNSS interference</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Observed</certainty>
+    <effective>2026-11-29T13:00:00-00:00</effective>
+    <expires>2026-11-29T15:00:00-00:00</expires>
+    <senderName>GNSS Trust LT</senderName>
+    <headline>GNSS interference 2026-11-29 13:00 UTC</headline>
+    <description>Aircraft: GNSS degraded (peak 20 % of aircraft, 3 cell-hours); affected from FL370 up, 4 aircraft below stayed OK; ground station Irbene (8 km): no data yet for these hours Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-068</web>
+    <area>
+      <areaDesc>H3 cells 8408935ffffffff, 8408937ffffffff, 841f669ffffffff</areaDesc>
+      <polygon>57.7754,21.0157 57.5910,20.8705 57.4425,21.1377 57.4779,21.5498 57.6620,21.6970 57.8110,21.4301 57.7754,21.0157</polygon><polygon>57.9940,21.5777 57.8110,21.4301 57.6620,21.6970 57.6954,22.1111 57.8781,22.2607 58.0276,21.9942 57.9940,21.5777</polygon><polygon>57.6620,21.6970 57.4779,21.5498 57.3276,21.8148 57.3608,22.2266 57.5446,22.3757 57.6954,22.1111 57.6620,21.6970</polygon>
+    </area>
+  </info>
+</alert>

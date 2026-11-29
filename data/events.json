@@ -2731,13 +2731,13 @@
   ],
   "air": {
    "peak_pct": 50.0,
-   "cell_hours": 29,
-   "degraded_reports": 69,
-   "aircraft_n": 198,
+   "cell_hours": 31,
+   "degraded_reports": 75,
+   "aircraft_n": 210,
    "spoof": 0,
    "last_hour_partial": true,
    "alt_floor_ft": -575,
-   "ok_below_max": 5
+   "ok_below_max": 6
   },
   "station_id": "VIS600SWE",
   "distance_km": 40,
@@ -2788,7 +2788,7 @@
   },
   "source": "air",
   "severity": "high",
-  "verdict": "Aircraft: GNSS degraded (peak 50 % of aircraft, 29 cell-hours); affected from FL-06 up, 5 aircraft below stayed OK; ground station Visby (40 km): signals usable in the 67 % of the window with data — not conclusive",
+  "verdict": "Aircraft: GNSS degraded (peak 50 % of aircraft, 31 cell-hours); affected from FL-06 up, 6 aircraft below stayed OK; ground station Visby (40 km): signals usable in the 67 % of the window with data — not conclusive",
   "event_id": "EV-057",
   "duration_min": 180
  },
@@ -3021,17 +3021,18 @@
   "start": "2026-11-29T12:00:00Z",
   "end": "2026-11-29T14:00:00Z",
   "h3": [
-   "841134dffffffff"
+   "841134dffffffff",
+   "841f659ffffffff"
   ],
   "air": {
-   "peak_pct": 50.0,
-   "cell_hours": 2,
-   "degraded_reports": 5,
-   "aircraft_n": 7,
+   "peak_pct": 60.0,
+   "cell_hours": 3,
+   "degraded_reports": 8,
+   "aircraft_n": 11,
    "spoof": 1,
    "last_hour_partial": true,
    "alt_floor_ft": 31000,
-   "ok_below_max": 0
+   "ok_below_max": 1
   },
   "station_id": "TOR300EST",
   "distance_km": 64,
@@ -3078,7 +3079,7 @@
   },
   "source": "air",
   "severity": "high",
-  "verdict": "Aircraft: GNSS degraded (peak 50 % of aircraft, 2 cell-hours); lowest affected aircraft FL310; ground station Toravere (64 km): signals usable in the 50 % of the window with data — not conclusive",
+  "verdict": "Aircraft: GNSS degraded (peak 60 % of aircraft, 3 cell-hours); lowest affected aircraft FL310; ground station Toravere (64 km): signals usable in the 50 % of the window with data — not conclusive",
   "event_id": "EV-064",
   "duration_min": 120
  },
@@ -3142,6 +3143,35 @@
  {
   "start": "2026-11-29T13:00:00Z",
   "end": "2026-11-29T14:00:00Z",
+  "h3": [
+   "8408935ffffffff",
+   "8408937ffffffff",
+   "841f669ffffffff"
+  ],
+  "air": {
+   "peak_pct": 20.0,
+   "cell_hours": 3,
+   "degraded_reports": 6,
+   "aircraft_n": 18,
+   "spoof": 0,
+   "last_hour_partial": true,
+   "alt_floor_ft": 37000,
+   "ok_below_max": 4
+  },
+  "station_id": "IRBE00LVA",
+  "distance_km": 8,
+  "ground_check": {
+   "status": "no_data"
+  },
+  "source": "air",
+  "severity": "medium",
+  "verdict": "Aircraft: GNSS degraded (peak 20 % of aircraft, 3 cell-hours); affected from FL370 up, 4 aircraft below stayed OK; ground station Irbene (8 km): no data yet for these hours",
+  "event_id": "EV-068",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-11-29T13:00:00Z",
+  "end": "2026-11-29T14:00:00Z",
   "source": "air",
   "type": "spoofing",
   "h3": [
@@ -3152,7 +3182,7 @@
    "spoof_aircraft": 1
   },
   "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Toravere (64 km): no data yet for this hour",
-  "event_id": "EV-068",
+  "event_id": "EV-069",
   "duration_min": 60
  }
 ]
