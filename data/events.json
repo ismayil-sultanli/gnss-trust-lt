@@ -1528,14 +1528,14 @@
    "841f099ffffffff"
   ],
   "air": {
-   "peak_pct": 25.0,
+   "peak_pct": 33.3,
    "cell_hours": 1,
-   "degraded_reports": 2,
-   "aircraft_n": 4,
+   "degraded_reports": 3,
+   "aircraft_n": 6,
    "spoof": 0,
    "last_hour_partial": true,
-   "alt_floor_ft": 1650,
-   "ok_below_max": 0
+   "alt_floor_ft": 1525,
+   "ok_below_max": 1
   },
   "station_id": "REDZ00POL",
   "distance_km": 70,
@@ -1544,7 +1544,7 @@
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); lowest affected aircraft FL016; ground station Redzikowo (70 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL015; ground station Redzikowo (70 km): no data yet for these hours",
   "event_id": "EV-035",
   "duration_min": 60
  },
@@ -1552,25 +1552,84 @@
   "start": "2026-11-29T08:00:00Z",
   "end": "2026-11-29T09:00:00Z",
   "h3": [
-   "841f297ffffffff"
+   "841f291ffffffff",
+   "841f297ffffffff",
+   "841f2bbffffffff"
   ],
   "air": {
-   "peak_pct": 16.7,
-   "cell_hours": 1,
-   "degraded_reports": 2,
-   "aircraft_n": 6,
+   "peak_pct": 25.0,
+   "cell_hours": 3,
+   "degraded_reports": 6,
+   "aircraft_n": 19,
    "spoof": 0,
    "last_hour_partial": true,
    "alt_floor_ft": 29000,
-   "ok_below_max": 0
+   "ok_below_max": 2
   },
+  "station_id": "REDZ00POL",
+  "distance_km": 144,
   "ground_check": {
-   "status": "no_station"
+   "status": "no_data"
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 17 % of aircraft, 1 cell-hour); lowest affected aircraft FL290; no ground reference station within 150 km",
+  "verdict": "Aircraft: GNSS degraded (peak 25 % of aircraft, 3 cell-hours); affected from FL290 up, 2 aircraft below stayed OK; ground station Redzikowo (144 km): no data yet for these hours",
   "event_id": "EV-036",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-11-29T08:00:00Z",
+  "end": "2026-11-29T09:00:00Z",
+  "h3": [
+   "841f445ffffffff",
+   "841f44dffffffff"
+  ],
+  "air": {
+   "peak_pct": 66.7,
+   "cell_hours": 2,
+   "degraded_reports": 5,
+   "aircraft_n": 6,
+   "spoof": 0,
+   "last_hour_partial": true,
+   "alt_floor_ft": 25500,
+   "ok_below_max": 1
+  },
+  "station_id": "VAIN00LVA",
+  "distance_km": 117,
+  "ground_check": {
+   "status": "no_data"
+  },
+  "source": "air",
+  "severity": "high",
+  "verdict": "Aircraft: GNSS degraded (peak 67 % of aircraft, 2 cell-hours); lowest affected aircraft FL255; ground station Vainode (117 km): no data yet for these hours",
+  "event_id": "EV-037",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-11-29T08:00:00Z",
+  "end": "2026-11-29T09:00:00Z",
+  "h3": [
+   "841f5edffffffff"
+  ],
+  "air": {
+   "peak_pct": 33.3,
+   "cell_hours": 1,
+   "degraded_reports": 2,
+   "aircraft_n": 3,
+   "spoof": 0,
+   "last_hour_partial": true,
+   "alt_floor_ft": 35000,
+   "ok_below_max": 1
+  },
+  "station_id": "BPDL00POL",
+  "distance_km": 40,
+  "ground_check": {
+   "status": "no_data"
+  },
+  "source": "air",
+  "severity": "medium",
+  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL350; ground station Biala Podlaska (40 km): no data yet for these hours",
+  "event_id": "EV-038",
   "duration_min": 60
  }
 ]
