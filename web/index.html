@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
-<link rel="stylesheet" href="style.css?v=20261129i">
+<link rel="stylesheet" href="style.css?v=20261129j">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#ffffff">
@@ -201,7 +201,7 @@
           <select id="sim-fl"><option value="50">FL050 (approach)</option><option value="100">FL100</option><option value="350" selected>FL350 (cruise)</option></select></label>
         <div id="sim-out"></div>
         <details class="sim-model"><summary>Model and assumptions</summary>
-          <p>Free-space path loss; radio horizon 4.12·(√h₁+√h₂) km (4/3 Earth), no terrain or buildings. Minimum received signal: GPS L1 −128.5 dBm, L2 −130 dBm, L5/E5a −127.9 dBm. Degraded at J/S ≥ 25 dB, loss of lock at J/S ≥ 35 dB (typical C/A-code receiver). Aircraft antenna gain toward the ground −10 dB. Real receivers, antennas and terrain differ — this is an order-of-magnitude planning view, not a measurement.</p></details>
+          <p>Free-space path loss. Ground receivers: line of sight over the <b>Copernicus DEM GLO-90</b> terrain (≈1 km grid) plus 4/3-Earth curvature; aircraft: radio horizon 4.12·(√h₁+√h₂) km. No buildings or vegetation. Minimum received signal: GPS L1 −128.5 dBm, L2 −130 dBm, L5/E5a −127.9 dBm. Degraded at J/S ≥ 25 dB, loss of lock at J/S ≥ 35 dB (typical C/A-code receiver). Aircraft antenna gain toward the ground −10 dB. Real receivers, antennas and terrain differ — this is an order-of-magnitude planning view, not a measurement.</p></details>
       </div>
     </div>
     <div class="tabpanel" data-panel="events" hidden>
@@ -228,10 +228,10 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="i18n.js?v=20261129i"></script>
-<script src="devices.js?v=20261129i"></script>
-<script src="app.js?v=20261129i"></script>
-<script src="traffic.js?v=20261129i"></script>
-<script src="sim.js?v=20261129i"></script>
+<script src="i18n.js?v=20261129j"></script>
+<script src="devices.js?v=20261129j"></script>
+<script src="app.js?v=20261129j"></script>
+<script src="traffic.js?v=20261129j"></script>
+<script src="sim.js?v=20261129j"></script>
 </body>
 </html>

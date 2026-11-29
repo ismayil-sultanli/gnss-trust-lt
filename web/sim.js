@@ -32,6 +32,40 @@ function radiusKm(eirpDbm, gain, band, thr, hj, hr) {
   return Math.min(d, horizonKm(hj, hr));
 }
 
+// free-space radius (no horizon cap): used with the Copernicus DEM line-of-sight test for ground receivers
+function radiusFsKm(eirpDbm, gain, band, thr, hj, hr) {
+  const s = SIG[band];
+  const slant = Math.pow(10, (eirpDbm + gain - s.s - thr - 20 * Math.log10(s.f) - 32.44) / 20);
+  const dh = Math.abs(hr - hj) / 1000;
+  return slant > dh ? Math.sqrt(slant * slant - dh * dh) : 0;
+}
+
+// ---- Copernicus DEM GLO-90 terrain (data/dem_lt.bin, 0.01° grid, built by impact/build_dem.py)
+async function demLoad() {
+  if (SIM.dem || SIM.demTried) return;
+  SIM.demTried = true;
+  try {
+    const [m, b] = await Promise.all([fetch(DATA + "dem_lt.json").then((r) => r.json()), fetch(DATA + "dem_lt.bin").then((r) => r.arrayBuffer())]);
+    SIM.dem = { ...m, z: new Int16Array(b) };
+    simRun();
+  } catch (e) { SIM.demErr = e.message; simRun(); }
+}
+function elev(lat, lon) {
+  const D = SIM.dem, r = Math.floor((D.lat_top - lat) / D.step_deg), c = Math.floor((lon - D.lon_left) / D.step_deg);
+  return r < 0 || c < 0 || r >= D.rows || c >= D.cols ? 0 : Math.max(0, D.z[r * D.cols + c]);
+}
+// line of sight over terrain + 4/3-Earth curvature between antenna a (ha m above ground) and b (hb m)
+function los(aLat, aLon, ha, bLat, bLon, hb) {
+  const Dk = trKm(aLat, aLon, bLat, bLon), n = Math.max(4, Math.ceil(Dk / 0.8));
+  const za = elev(aLat, aLon) + ha, zb = elev(bLat, bLon) + hb;
+  for (let i = 1; i < n; i++) {
+    const f = i / n, d1 = f * Dk, d2 = Dk - d1;
+    const bulge = d1 * d2 / 16.99;                     // metres: d1·d2 / (2·k·R), k = 4/3, R = 6371 km
+    if (elev(aLat + (bLat - aLat) * f, aLon + (bLon - aLon) * f) + bulge > za + (zb - za) * f) return false;
+  }
+  return true;
+}
+
 function simParams() {
   const w = Math.pow(10, Number(document.getElementById("sim-pow").value));   // watts
   return { type: document.getElementById("sim-type").value, w, eirp: 10 * Math.log10(w * 1000),
@@ -65,15 +99,21 @@ function simRun() {
       cls === "crit" ? red++ : yel++;
     }
   }
-  // ground exposure inside the L1 loss-of-lock disc: sample the disc, give each sample to the nearest cell centre
-  // (≈ H3 membership) and take that share of the cell's real Copernicus/GHSL totals (H3 res-4 cell here ≈ 1,500 km², measured by scripts/verify_map_accuracy.py)
-  const gr = R.L1.g_lost;
+  // ground exposure inside the L1 loss-of-lock area. With the Copernicus DEM: sample the free-space disc and keep
+  // only points the jammer can see over terrain and Earth curvature; each sample goes to the nearest cell centre
+  // (≈ H3 membership) and takes that share of the cell's real Copernicus/GHSL totals (H3 res-4 cell here ≈ 1,500 km²)
+  const terr = !!SIM.dem;
+  const gr = terr ? radiusFsKm(p.eirp, 0, "L1", JS_LOST, p.hj, 2) : R.L1.g_lost;
+  let vis = 0, Ns = 0;
   if (gr > 0 && S.impact) {
-    const N = 600, near = S.grid.features.filter((f) => trKm(lat, lon, f.properties.center[1], f.properties.center[0]) <= gr + 40);
-    const cnt = new Map();
+    const N = 700, near = S.grid.features.filter((f) => trKm(lat, lon, f.properties.center[1], f.properties.center[0]) <= gr + 40);
+    const cnt = new Map(), dots = [];
     for (let i = 0; i < N; i++) {
       const r = gr * Math.sqrt((i + 0.5) / N), a = i * 2.399963;          // Fermat spiral = uniform disc
       const pl = lat + (r * Math.cos(a)) / 111.2, po = lon + (r * Math.sin(a)) / (111.2 * Math.cos(lat * Math.PI / 180));
+      Ns++;
+      if (terr && !los(lat, lon, p.hj, pl, po, 2)) continue;
+      vis++; dots.push([pl, po]);
       let best = null, bd = 1e9;
       for (const f of near) { const d = trKm(pl, po, f.properties.center[1], f.properties.center[0]); if (d < bd) { bd = d; best = f.properties.h3; } }
       if (best) cnt.set(best, (cnt.get(best) || 0) + 1);
@@ -84,14 +124,18 @@ function simRun() {
       const share = Math.min(1, (area * k / N) / 1500);
       exp.pop += c.population * share; exp.crop += c.cropland_ha * share; exp.built += c.built_up_ha * share; exp.cells++;
     }
+    if (terr) for (const [a, b] of dots) L.circleMarker([a, b], { radius: 2, stroke: false, fillColor: "#c53030", fillOpacity: 0.55, interactive: false }).addTo(SIM.layer);
   }
+  const visPct = Ns ? Math.round(100 * vis / Ns) : 0;
   const ring = (r, col, dash) => r > 0 && L.circle(SIM.at, { radius: r * 1000, color: col, weight: 2, dashArray: dash, fill: false, interactive: false }).addTo(SIM.layer);
-  ring(R.L1.g_lost, "#c53030", null); ring(R.L1.g_deg, "#b7791f", "6 5");
+  if (terr) ring(gr, "#c53030", "2 4"); else { ring(R.L1.g_lost, "#c53030", null); ring(R.L1.g_deg, "#b7791f", "6 5"); }
   const sites = (S.sites ? S.sites.features : []).filter((f) => ["airport", "port", "city"].includes(f.properties.type))
     .map((f) => ({ n: f.properties.name, t: f.properties.type, d: trKm(lat, lon, f.geometry.coordinates[1], f.geometry.coordinates[0]) }))
     .filter((x) => x.d <= Math.max(R.L1.a_deg, R.L1.g_deg)).sort((a, b) => a.d - b.d);
-  const stations = (S.gst ? S.gst.features : []).map((f) => ({ n: f.properties.name, d: trKm(lat, lon, f.geometry.coordinates[1], f.geometry.coordinates[0]) }))
-    .filter((x) => x.d <= R.L1.g_deg).sort((a, b) => a.d - b.d);
+  const gDegFs = terr ? radiusFsKm(p.eirp, 0, "L1", JS_DEG, p.hj, 2) : R.L1.g_deg;
+  const stations = (S.gst ? S.gst.features : []).map((f) => ({ n: f.properties.name, la: f.geometry.coordinates[1], lo: f.geometry.coordinates[0],
+    d: trKm(lat, lon, f.geometry.coordinates[1], f.geometry.coordinates[0]) }))
+    .filter((x) => x.d <= gDegFs && (!terr || los(lat, lon, p.hj, x.la, x.lo, 2))).sort((a, b) => a.d - b.d);
   const km = (x) => (x < 1 ? `${Math.round(x * 1000)} m` : `${x < 10 ? x.toFixed(1) : Math.round(x)} km`);
   const row = (b) => {
     const r = R[b];
@@ -109,7 +153,10 @@ function simRun() {
     <table class="sim-t"><thead><tr><th>${st("Signal", "Signalas")}</th><th>${st("Ground user (2 m)", "Antžeminis (2 m)")}</th><th>${st(`Aircraft FL${p.fl}`, `Orlaivis FL${p.fl}`)}</th></tr></thead>
     <tbody>${row("L1")}${row("L2")}${row("L5")}</tbody></table>
     <p><b>${red}</b> ${st("map cells would turn red and", "langelių taptų raudoni ir")} <b>${yel}</b> ${st("yellow in our air layer.", "geltoni mūsų oro sluoksnyje.")}
-      ${st("Ground exposure inside the L1 loss radius (Copernicus/GHSL, real):", "Antžeminė ekspozicija L1 praradimo spinduliu (Copernicus/GHSL, tikri duomenys):")}
+      ${terr ? st(`<b>Terrain-aware (Copernicus DEM):</b> the jammer has line of sight to ${visPct} % of the ${km(gr)} free-space L1 loss disc (red dots); hills and Earth curvature shield the rest.`,
+                 `<b>Su reljefu (Copernicus DEM):</b> slopintuvas mato ${visPct} % ${km(gr)} L1 praradimo disko (raudoni taškai); likusią dalį dengia reljefas ir Žemės kreivumas.`)
+             : st(`(Terrain model unavailable${SIM.demErr ? ": " + esc(SIM.demErr) : ", loading"} — smooth-Earth horizon used.)`, "(Reljefo modelis nepasiekiamas — naudojamas lygios Žemės horizontas.)")}
+      ${st("Ground exposure where L1 is lost (Copernicus/GHSL, real):", "Antžeminė ekspozicija ten, kur L1 prarandamas (Copernicus/GHSL, tikri duomenys):")}
       <b>${nC(exp.pop)}</b> ${st("people", "gyv.")}, <b>${nC(exp.crop)}</b> ha ${st("cropland", "dirbamos žemės")}, <b>${nC(exp.built)}</b> ha ${st("built-up", "užstatyta")}.</p>
     ${sites.length ? `<p>${st("Key sites that would be affected (air or ground):", "Svarbūs objektai, kurie būtų paveikti:")} ${sites.slice(0, 6).map((x) => `${esc(x.n)} (${Math.round(x.d)} km)`).join(", ")}</p>` : ""}
     <p>${stations.length ? st(`Our ground stations that would detect it: ${stations.map((x) => `${esc(x.n)} (${Math.round(x.d)} km)`).join(", ")}.`,
@@ -139,6 +186,7 @@ function simSet(on) {
     if (SIM.layer) SIM.layer.addTo(map);
     if (SIM.marker) SIM.marker.addTo(map);
     map.on("click", simMapClick);
+    demLoad();
     if (!SIM.at) { SIM.at = null; }
     simRun();
   } else {
