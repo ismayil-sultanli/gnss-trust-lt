@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>GTL-ef7ef3c5cbd47b3b</identifier>
+  <sender>gnss-trust-lt@users.noreply.github.com</sender>
+  <sent>2026-11-29T10:01:02-00:00</sent>
+  <status>Test</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <note>Not an official warning. Real open data (ADS-B, EUREF RINEX), automated analysis.</note>
+  <info>
+    <language>en-GB</language>
+    <category>Infra</category>
+    <category>Transport</category>
+    <event>GNSS interference</event>
+    <urgency>Past</urgency>
+    <severity>Severe</severity>
+    <certainty>Observed</certainty>
+    <effective>2026-11-29T09:00:00-00:00</effective>
+    <expires>2026-11-29T11:00:00-00:00</expires>
+    <senderName>GNSS Trust LT</senderName>
+    <headline>GNSS interference 2026-11-29 09:00 UTC</headline>
+    <description>Aircraft: GNSS degraded (peak 50 % of aircraft, 3 cell-hours); affected from FL070 up, 5 aircraft below stayed OK; ground station Redzikowo (61 km): no data yet for these hours Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-044</web>
+    <area>
+      <areaDesc>H3 cells 841f0d3ffffffff, 841f0dbffffffff, 841f725ffffffff</areaDesc>
+      <polygon>54.7851,17.7619 54.5871,17.6345 54.4371,17.8955 54.4845,18.2839 54.6823,18.4132 54.8328,18.1522 54.7851,17.7619</polygon><polygon>55.1307,17.6267 54.9338,17.4991 54.7851,17.7619 54.8328,18.1522 55.0294,18.2818 55.1787,18.0190 55.1307,17.6267</polygon><polygon>54.6823,18.4132 54.4845,18.2839 54.3328,18.5432 54.3782,18.9318 54.5757,19.0630 54.7279,18.8038 54.6823,18.4132</polygon>
+    </area>
+  </info>
+</alert>
