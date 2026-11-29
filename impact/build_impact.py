@@ -11,7 +11,7 @@ Population: GHSL GHS-POP R2023A, epoch 2025, WGS84 30 arc-sec (JRC / Copernicus 
 Zonal sums: hex polygons are rasterised onto each raster's grid (exact cell membership),
 pixel areas are computed per row from latitude.
 
-Output: data/impact.json (contract in docs/GNSS_Trust_LT_TEAM_HANDOFF.md §7), plus `lt_focus`
+Output: data/impact.json (contract checked by scripts/validate_data.py), plus `lt_focus`
 per cell (cell centre inside the Lithuania focus box).
 
 Usage:  python3 impact/build_impact.py

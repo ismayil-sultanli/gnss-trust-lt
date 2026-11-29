@@ -1,6 +1,6 @@
 """Build the air layer from the live ADS-B collection (raw/adsb_live/*.jsonl).
 
-Outputs (contracts in docs/GNSS_Trust_LT_TEAM_HANDOFF.md §7):
+Outputs (contracts checked by scripts/validate_data.py):
   data/hex_grid.geojson      H3 res-4 cells covering the Baltic region (see AOI)
   data/air_timeseries.json   per cell and UTC hour: n aircraft, % degraded, spoof count
 

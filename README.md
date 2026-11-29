@@ -39,7 +39,7 @@ impact/     build_impact.py (WorldCover COG overviews + GHSL zonal sums) · key_
 fusion/     fuse.py (air + ground events, verdicts, spoofing events)
 scripts/    refresh.sh (download → process → validate → publish, --loop) · validate_data.py (data contracts)
 web/        static dashboard (Leaflet, Chart.js; service worker for offline use) — no build step
-data/       published outputs (contracts in docs/GNSS_Trust_LT_TEAM_HANDOFF.md §7)
+data/       published outputs (contracts checked by scripts/validate_data.py)
 pitch/      pitch deck, demo script, numbers (pitch_numbers.py), screenshots
 ```
 

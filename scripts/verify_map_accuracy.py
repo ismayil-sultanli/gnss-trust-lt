@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Usage (repo root): python3 scripts/verify_map_accuracy.py — independent recount of the map data (see docs/NEXT_FEATURES_PLAN.md)
+# Usage (repo root): python3 scripts/verify_map_accuracy.py — independent recount of the map data
 """Independent accuracy checks of what the map shows (separate code path from the pipeline)."""
 import json, glob, random, math, datetime as dt, sys
 from collections import defaultdict
