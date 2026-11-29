@@ -4,7 +4,21 @@
     <title>GNSS Trust LT — interference alerts (last 24 h)</title>
     <link>https://ismayil-sultanli.github.io/gnss-trust-lt/</link>
     <description>Automated GNSS interference and possible-spoofing alerts around Lithuania from open data. Not official warnings.</description>
-    <lastBuildDate>Sun, 29 Nov 2026 12:10:41 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 12:25:42 +0000</lastBuildDate>
+    <item>
+      <title>GNSS interference — medium — 2026-11-29 12:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-bcc438dccd530985.xml</link>
+      <guid isPermaLink="false">GTL-bcc438dccd530985</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
+      <description>Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); lowest affected aircraft FL340; no ground reference station within 150 km</description>
+    </item>
+    <item>
+      <title>Possible GNSS spoofing — medium — 2026-11-29 12:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-5c5755f4373185c6.xml</link>
+      <guid isPermaLink="false">GTL-5c5755f4373185c6</guid>
+      <pubDate>Sun, 29 Nov 2026 12:00:00 +0000</pubDate>
+      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Suurupi (62 km): no data yet for this hour</description>
+    </item>
     <item>
       <title>Possible GNSS spoofing — medium — 2026-11-29 12:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-56fbae126e41325f.xml</link>
@@ -17,7 +31,7 @@
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-cdc2985f93ce7f42.xml</link>
       <guid isPermaLink="false">GTL-cdc2985f93ce7f42</guid>
       <pubDate>Sun, 29 Nov 2026 11:00:00 +0000</pubDate>
-      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL161; ground station Toravere (42 km): no data yet for these hours</description>
+      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL161; ground station Toravere (42 km): all signals usable (no 5-min slot &gt; 3 dB down)</description>
     </item>
     <item>
       <title>GNSS interference — medium — 2026-11-29 11:00 UTC</title>
