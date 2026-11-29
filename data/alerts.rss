@@ -4,13 +4,27 @@
     <title>GNSS Trust LT — interference alerts (last 24 h)</title>
     <link>https://ismayil-sultanli.github.io/gnss-trust-lt/</link>
     <description>Automated GNSS interference and possible-spoofing alerts around Lithuania from open data. Not official warnings.</description>
-    <lastBuildDate>Sun, 29 Nov 2026 16:41:22 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 16:58:54 +0000</lastBuildDate>
+    <item>
+      <title>GNSS interference — medium — 2026-11-29 16:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-c0a08b7b47892805.xml</link>
+      <guid isPermaLink="false">GTL-c0a08b7b47892805</guid>
+      <pubDate>Sun, 29 Nov 2026 16:00:00 +0000</pubDate>
+      <description>Aircraft: GNSS degraded (peak 14 % of aircraft, 1 cell-hour); affected from FL137 up, 2 aircraft below stayed OK; ground station Redzikowo (61 km): no data yet for these hours</description>
+    </item>
+    <item>
+      <title>GNSS interference — medium — 2026-11-29 16:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-51758dbcc4dcc289.xml</link>
+      <guid isPermaLink="false">GTL-51758dbcc4dcc289</guid>
+      <pubDate>Sun, 29 Nov 2026 16:00:00 +0000</pubDate>
+      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL268; ground station Vainode (87 km): no data yet for these hours</description>
+    </item>
     <item>
       <title>GNSS interference — medium — 2026-11-29 15:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-f5e4b5d142cd14cd.xml</link>
       <guid isPermaLink="false">GTL-f5e4b5d142cd14cd</guid>
       <pubDate>Sun, 29 Nov 2026 15:00:00 +0000</pubDate>
-      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL022; ground station Redzikowo (70 km): no data yet for these hours</description>
+      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL022; ground station Redzikowo (70 km): all signals usable (no 5-min slot &gt; 3 dB down)</description>
     </item>
     <item>
       <title>GNSS interference — medium — 2026-11-29 14:00 UTC</title>
