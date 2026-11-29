@@ -137,18 +137,18 @@
    "drops": {
     "GPS_L1": -0.1,
     "GPS_L2": 0.0,
-    "GPS_L5": -0.0,
-    "GAL_E1": 0.0,
-    "GAL_E5a": 0.3,
-    "GAL_E5b": 0.2,
+    "GPS_L5": -0.1,
+    "GAL_E1": 0.1,
+    "GAL_E5a": 0.4,
+    "GAL_E5b": 0.3,
     "GAL_E6": 0.1,
     "EGNOS_L1": 0.0
    },
    "worst_5min": {
     "GPS_L1": -0.4,
     "GPS_L2": -0.1,
-    "GPS_L5": -0.2,
-    "GAL_E1": -0.3,
+    "GPS_L5": -0.3,
+    "GAL_E1": -0.2,
     "GAL_E5a": 0.0,
     "GAL_E5b": 0.0,
     "GAL_E6": -0.2,
@@ -160,10 +160,10 @@
   "drop_db": {
    "GPS_L1": -0.1,
    "GPS_L2": 0.0,
-   "GPS_L5": -0.0,
-   "GAL_E1": 0.0,
-   "GAL_E5a": 0.3,
-   "GAL_E5b": 0.2,
+   "GPS_L5": -0.1,
+   "GAL_E1": 0.1,
+   "GAL_E5a": 0.4,
+   "GAL_E5b": 0.3,
    "GAL_E6": 0.1,
    "EGNOS_L1": 0.0
   },
@@ -329,7 +329,7 @@
     "GPS_L1": 0.0,
     "GPS_L2": 0.1,
     "GPS_L5": 0.2,
-    "GAL_E1": -0.6,
+    "GAL_E1": -0.5,
     "GAL_E5a": -0.3,
     "GAL_E5b": -0.3,
     "GAL_E6": -0.8,
@@ -352,7 +352,7 @@
    "GPS_L1": 0.0,
    "GPS_L2": 0.1,
    "GPS_L5": 0.2,
-   "GAL_E1": -0.6,
+   "GAL_E1": -0.5,
    "GAL_E5a": -0.3,
    "GAL_E5b": -0.3,
    "GAL_E6": -0.8,
@@ -1664,7 +1664,7 @@
    "degraded_reports": 18,
    "aircraft_n": 29,
    "spoof": 0,
-   "last_hour_partial": true,
+   "last_hour_partial": false,
    "alt_floor_ft": 23650,
    "ok_below_max": 3
   },
@@ -2385,24 +2385,65 @@
   "start": "2026-11-29T09:00:00Z",
   "end": "2026-11-29T11:00:00Z",
   "h3": [
-   "841f741ffffffff"
+   "841f741ffffffff",
+   "841f743ffffffff"
   ],
   "air": {
    "peak_pct": 33.3,
-   "cell_hours": 2,
-   "degraded_reports": 4,
-   "aircraft_n": 9,
+   "cell_hours": 3,
+   "degraded_reports": 6,
+   "aircraft_n": 12,
    "spoof": 0,
-   "last_hour_partial": true,
-   "alt_floor_ft": 34000,
+   "last_hour_partial": false,
+   "alt_floor_ft": 27700,
    "ok_below_max": 2
   },
+  "station_id": "VAIN00LVA",
+  "distance_km": 122,
   "ground_check": {
-   "status": "no_station"
+   "status": "clean",
+   "bands": {
+    "GPS_L1": "usable",
+    "GPS_L2": "usable",
+    "GPS_L5": "usable",
+    "GAL_E1": "usable",
+    "GAL_E5a": "usable",
+    "GAL_E5b": "usable",
+    "GAL_E6": "usable"
+   },
+   "drops": {
+    "GPS_L1": 0.1,
+    "GPS_L2": 0.1,
+    "GPS_L5": 0.2,
+    "GAL_E1": -0.9,
+    "GAL_E5a": -0.9,
+    "GAL_E5b": -1.0,
+    "GAL_E6": -0.9
+   },
+   "worst_5min": {
+    "GPS_L1": -0.1,
+    "GPS_L2": 0.0,
+    "GPS_L5": -0.3,
+    "GAL_E1": -1.4,
+    "GAL_E5a": -1.4,
+    "GAL_E5b": -1.6,
+    "GAL_E6": -2.0
+   },
+   "coverage": 1.0,
+   "ground_events_1min": 0
+  },
+  "drop_db": {
+   "GPS_L1": 0.1,
+   "GPS_L2": 0.1,
+   "GPS_L5": 0.2,
+   "GAL_E1": -0.9,
+   "GAL_E5a": -0.9,
+   "GAL_E5b": -1.0,
+   "GAL_E6": -0.9
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 2 cell-hours); affected from FL340 up, 2 aircraft below stayed OK; no ground reference station within 150 km",
+  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 3 cell-hours); affected from FL277 up, 2 aircraft below stayed OK; ground station Vainode (122 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-049",
   "duration_min": 120
  },
@@ -2441,6 +2482,49 @@
  {
   "start": "2026-11-29T10:00:00Z",
   "end": "2026-11-29T11:00:00Z",
+  "h3": [
+   "841f099ffffffff"
+  ],
+  "air": {
+   "peak_pct": 11.1,
+   "cell_hours": 1,
+   "degraded_reports": 2,
+   "aircraft_n": 9,
+   "spoof": 0,
+   "last_hour_partial": false,
+   "alt_floor_ft": 2200,
+   "ok_below_max": 4
+  },
+  "station_id": "REDZ00POL",
+  "distance_km": 70,
+  "ground_check": {
+   "status": "no_data"
+  },
+  "source": "air",
+  "severity": "medium",
+  "verdict": "Aircraft: GNSS degraded (peak 11 % of aircraft, 1 cell-hour); affected from FL022 up, 4 aircraft below stayed OK; ground station Redzikowo (70 km): no data yet for these hours",
+  "event_id": "EV-052",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-11-29T10:00:00Z",
+  "end": "2026-11-29T11:00:00Z",
+  "source": "air",
+  "type": "spoofing",
+  "h3": [
+   "8408931ffffffff"
+  ],
+  "severity": "medium",
+  "air": {
+   "spoof_aircraft": 1
+  },
+  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Irbene (61 km): all signals usable",
+  "event_id": "EV-053",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-11-29T10:00:00Z",
+  "end": "2026-11-29T11:00:00Z",
   "source": "air",
   "type": "spoofing",
   "h3": [
@@ -2451,7 +2535,23 @@
    "spoof_aircraft": 1
   },
   "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Redzikowo (76 km): no data yet for this hour",
-  "event_id": "EV-052",
+  "event_id": "EV-054",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-11-29T11:00:00Z",
+  "end": "2026-11-29T12:00:00Z",
+  "source": "air",
+  "type": "spoofing",
+  "h3": [
+   "841f52bffffffff"
+  ],
+  "severity": "medium",
+  "air": {
+   "spoof_aircraft": 1
+  },
+  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted",
+  "event_id": "EV-055",
   "duration_min": 60
  }
 ]
