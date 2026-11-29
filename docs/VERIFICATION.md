@@ -108,3 +108,10 @@ Re-checks after the fixes: independent air recount 1070/1071 identical (1 diff i
 ## Known limits (stated on the dashboard)
 
 Live air data starts on 28 Nov 09:28 UTC (history comes from GPSJam daily maps). Only one station is inside Lithuania, and it tracks GPS only. Reference-station antennas are better than consumer receivers. The spoofing flag is a kinematic signature, not cryptographic proof.
+
+## 7. Independent check vs GPSJam — 28 Nov 2026 (first full overlap day)
+Same UTC day, same H3 res-4 cells (≥ 3 aircraft in both datasets), GPSJam formula, classes green/yellow/red.
+242 cells compared · class agreement 58.7 % · red/not-red: TP 27, FP 23, FN 19, TN 173 ·
+precision 54.0 %, recall 58.7 %, F1 0.56 · **Cohen's κ = 0.45 (moderate agreement)**.
+Caveats: our collection covers only part of the day (Mac slept ~14–19 UTC) from 2 of 4 poll circles per poll and a
+different receiver network (adsb.lol vs ADS-B Exchange/airplanes.live). We report this as is; it is not a perfect match.
