@@ -318,6 +318,7 @@ def main():
         "meta": {
             "source": "adsb.lol live API (ODbL), fallback adsb.fi open data (non-commercial); polled about every 60 s by air/collect_live.py",
             "spoof_aircraft": len(flagged_ac),
+            "spoof_hexes": sorted(flagged_ac),
             "generated": iso(dt.datetime.now(dt.timezone.utc)),
             "first_poll": iso(t_first), "last_poll": iso(t_last), "polls": polls,
             "last_hour_partial": True,

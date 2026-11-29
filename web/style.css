@@ -277,3 +277,36 @@ a { color: var(--ink); text-underline-offset: 2px; }
 .persona-verdict { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; font-size: 14px; background: var(--fill); }
 .persona-verdict.good { background: var(--good-bg); color: #0d6630; } .persona-verdict.warn { background: var(--warn-bg); color: #7a4f0c; }
 .persona-verdict.crit { background: var(--crit-bg); color: #9b2424; }
+
+/* ---- map tools: traffic layer + spoof tracks */
+.map-tools { position: absolute; top: 10px; right: 10px; z-index: 800; display: flex; gap: 6px; }
+.maptool { font: 600 12.5px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; color: var(--text-primary);
+  background: rgba(255,255,255,.94); border: 1px solid var(--border-strong); border-radius: 999px; padding: 8px 12px; cursor: pointer; box-shadow: var(--shadow); }
+.maptool[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.traffic-chip { position: absolute; top: 48px; right: 10px; z-index: 800; background: rgba(255,255,255,.95); border: 1px solid var(--border);
+  border-radius: 10px; padding: 7px 10px; font-size: 11.5px; line-height: 1.45; color: var(--text-secondary); box-shadow: var(--shadow); cursor: pointer; max-width: 300px; }
+.plane svg { display: block; filter: drop-shadow(0 0 1px rgba(0,0,0,.35)); transition: transform .3s; }
+/* ---- what-if simulation (always visibly labelled) */
+.sim-banner { position: absolute; top: 96px; left: 50%; transform: translateX(-50%); z-index: 900; color: #fff; font-weight: 600; font-size: 12.5px;
+  padding: 8px 14px; border-radius: 999px; background: repeating-linear-gradient(135deg, #3a3a3c 0 10px, #1d1d1f 10px 20px); box-shadow: var(--shadow); white-space: nowrap; }
+.sim-banner button { margin-left: 8px; font: inherit; color: #1d1d1f; background: #fff; border: 0; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+body.sim-mode #map { outline: 4px dashed #3a3a3c; outline-offset: -4px; }
+body.sim-mode .legend { opacity: .35; }
+.tab-sim { font-style: italic; }
+.sim-tag { display: inline-block; font-size: 10px; letter-spacing: .06em; color: #fff; background: #3a3a3c; border-radius: 4px; padding: 1px 6px; }
+.sim-l { display: block; font-size: 12.5px; color: var(--text-secondary); margin: 8px 0; }
+.sim-l select, .sim-l input { display: block; width: 100%; margin-top: 4px; font: inherit; }
+.sim-verdict { background: var(--fill); border-radius: 10px; padding: 10px 12px; margin: 10px 0; font-size: 13px; line-height: 1.45; }
+.sim-t { width: 100%; border-collapse: collapse; font-size: 12px; margin: 6px 0 10px; }
+.sim-t th, .sim-t td { text-align: left; padding: 5px 4px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.sim-model { font-size: 11.5px; color: var(--text-muted); margin-top: 8px; }
+.sim-jammer { width: 26px; height: 26px; border-radius: 50%; background: #1d1d1f; color: #fff; font: 700 13px/26px -apple-system, sans-serif; text-align: center;
+  border: 2px solid #fff; box-shadow: 0 0 0 3px rgba(197,48,48,.5); cursor: grab; }
+@media (max-width: 700px) { .map-tools { top: auto; bottom: 10px; right: 6px; } .traffic-chip { top: 6px; right: 6px; max-width: 220px; } .sim-banner { font-size: 11px; white-space: normal; width: 80%; text-align: center; } }
+.live-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e0201b; margin-right: 5px; vertical-align: 1px; animation: livepulse 1.4s infinite; }
+@keyframes livepulse { 0%,100% { opacity: 1 } 50% { opacity: .25 } }
+.leg-plane svg { display: block; width: 16px; height: 16px; }
+.leg-plane { display: inline-flex; width: 18px; justify-content: center; margin-right: 6px; }
+.leg-kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+.leg-kind { display: flex; align-items: center; font-size: 11px; }
+.plane svg { transition: none; }

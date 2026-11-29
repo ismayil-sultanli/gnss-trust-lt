@@ -1,0 +1,118 @@
+"""Near-real-time aircraft feed for the dashboard -> branch `live` of the GitHub repo (file live.json).
+
+ADS-B APIs send no CORS headers and GitHub Pages only rebuilds every few minutes, so every LIVE_S seconds this
+script takes the newest positions from our collector's recordings (raw/adsb_live, last 4 polls = all 4 poll
+circles), keeps each airborne aircraft's latest fix (<= 4 min old) and force-pushes a single-commit `live`
+branch. The dashboard reads it from raw.githubusercontent.com (CORS *) and moves each aircraft along its own
+reported ground speed and track between updates. Real broadcast data only.
+
+Usage:  python3 air/live_push.py [--loop]
+"""
+import datetime as dt
+import glob
+import json
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+REPO = Path.home() / "gnss-trust-lt-local" / "live-repo"
+REMOTE = "https://github.com/ismayil-sultanli/gnss-trust-lt.git"
+LIVE_S = 60
+MAX_AGE_S = 240
+sys.path.insert(0, str(ROOT / "air"))
+import build_timeseries as B  # noqa: E402
+
+
+def log(m):
+    print(f"{dt.datetime.now(dt.timezone.utc):%Y-%m-%dT%H:%M:%SZ} {m}", flush=True)
+
+
+def git(*a):
+    return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, text=True, timeout=60)
+
+
+def setup():
+    if not (REPO / ".git").exists():
+        REPO.mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "init", "-q", "-b", "live", str(REPO)], check=True)
+        git("remote", "add", "origin", REMOTE)
+        git("config", "user.name", "gnss-trust-lt live feed")
+        git("config", "user.email", "gnss-trust-lt@users.noreply.github.com")
+
+
+def snapshot():
+    files = sorted(glob.glob(str(ROOT / "raw" / "adsb_live" / "*.jsonl")))[-2:]
+    lines = []
+    for f in files:
+        with open(f) as fh:
+            lines += fh.readlines()[-6:]
+    recs = []
+    for l in lines[-4:]:
+        try:
+            recs.append(json.loads(l))
+        except Exception:  # noqa: BLE001
+            pass
+    if not recs:
+        return None
+    try:
+        spoof = set(json.loads((ROOT / "data" / "air_timeseries.json").read_text())["meta"].get("spoof_hexes") or [])
+    except Exception:  # noqa: BLE001
+        spoof = set()
+    now = dt.datetime.now(dt.timezone.utc)
+    best = {}
+    for r in recs:
+        t = dt.datetime.fromisoformat(r["t"].replace("Z", "+00:00"))
+        for a in r["ac"]:
+            if "lat" not in a or not isinstance(a.get("alt_baro"), (int, float)) or a.get("seen_pos", 99) > 60:
+                continue
+            tp = t - dt.timedelta(seconds=a["seen_pos"])
+            if (now - tp).total_seconds() > MAX_AGE_S:
+                continue
+            if a["hex"] in best and best[a["hex"]]["_t"] >= tp:
+                continue
+            best[a["hex"]] = {"_t": tp, "hex": a["hex"], "cs": (a.get("flight") or "").strip(),
+                              "cat": a.get("category") or "", "lat": round(a["lat"], 5), "lon": round(a["lon"], 5),
+                              "alt": int(a["alt_baro"]), "gs": a.get("gs"), "trk": a.get("track"),
+                              "nacp": a.get("nac_p"), "gnss": bool(B.usable(a)), "src": a.get("type") or "",
+                              "spoof": a["hex"] in spoof}
+    ac = []
+    for v in best.values():
+        v["t"] = v.pop("_t").strftime("%Y-%m-%dT%H:%M:%SZ")
+        ac.append(v)
+    return {"generated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "newest_poll_utc": recs[-1]["t"],
+            "polls": [r.get("point_list") for r in recs], "aircraft": ac,
+            "source": "GNSS Trust LT collector — adsb.lol (ODbL) / adsb.fi open data, as broadcast"}
+
+
+def push(snap):
+    (REPO / "live.json").write_text(json.dumps(snap, separators=(",", ":")))
+    git("add", "live.json")
+    git("commit", "-q", "--amend", "-m", "live aircraft feed") if git("rev-parse", "HEAD").returncode == 0 \
+        else git("commit", "-q", "-m", "live aircraft feed")
+    r = git("push", "-q", "-f", "origin", "live")
+    return r.returncode == 0, r.stderr.strip()[-200:]
+
+
+def main():
+    setup()
+    loop = "--loop" in sys.argv
+    while True:
+        t0 = time.time()
+        try:
+            s = snapshot()
+            if s is None:
+                log("!!! no recordings — nothing pushed")
+            else:
+                ok, err = push(s)
+                log(f"{'ok' if ok else '!!! PUSH FAILED'} {len(s['aircraft'])} aircraft, newest poll {s['newest_poll_utc']} {err}")
+        except Exception as e:  # noqa: BLE001
+            log(f"!!! live push error: {e}")
+        if not loop:
+            break
+        time.sleep(max(5, LIVE_S - (time.time() - t0)))
+
+
+if __name__ == "__main__":
+    main()

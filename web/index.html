@@ -96,6 +96,12 @@
 <main class="layout">
   <section class="mapwrap" aria-label="Map">
     <div id="map"></div>
+    <div class="map-tools" role="toolbar" aria-label="Map layers">
+      <button class="maptool" id="btn-traffic" type="button" aria-pressed="false" title="Live aircraft, coloured by the GNSS accuracy each one broadcasts">✈ Live traffic</button>
+      <button class="maptool" id="btn-spooftracks" type="button" aria-pressed="false" title="Recorded tracks of aircraft flagged for an impossible position jump">Spoof tracks</button>
+    </div>
+    <div id="traffic-chip" class="traffic-chip" hidden title="Click to change replay speed"></div>
+    <div id="sim-banner" class="sim-banner" hidden role="status">SIMULATION — hypothetical jammer on a physics model. Not observed data. <button type="button" id="sim-exit">Exit</button></div>
     <div id="tour" class="tour" hidden role="dialog" aria-live="polite" aria-label="Guided demo">
       <div class="tour-step" id="tour-step"></div>
       <div class="tour-text" id="tour-text"></div>
@@ -128,6 +134,7 @@
       <button role="tab" class="tab" data-tab="place" aria-selected="false" data-i18n="tab_place">Place</button>
       <button role="tab" class="tab" data-tab="station" aria-selected="false" data-i18n="tab_station">Station</button>
       <button role="tab" class="tab" data-tab="events" aria-selected="false" data-i18n="tab_events">Events</button>
+      <button role="tab" class="tab tab-sim" data-tab="sim" aria-selected="false">What-if</button>
     </nav>
 
     <div class="tabpanel" data-panel="overview">
@@ -178,6 +185,23 @@
       </div>
     </div>
 
+    <div class="tabpanel" data-panel="sim" hidden>
+      <div class="card sim-card">
+        <div class="card-label">What-if jammer · <span class="sim-tag">SIMULATION</span></div>
+        <p class="muted">Place a hypothetical jammer to see which signals fail, where, and what is exposed. The jammer is invented; the map cells, Copernicus exposure, stations and key sites are real.</p>
+        <label class="sim-l">Jammer type
+          <select id="sim-type"><option value="ppd">Cheap L1-only jammer ("privacy device")</option><option value="multi">Multi-band jammer (L1 + L2 + L5)</option></select></label>
+        <label class="sim-l">Power (EIRP) <b id="sim-pow-val"></b>
+          <input id="sim-pow" type="range" min="-2" max="2" step="0.1" value="-1"></label>
+        <label class="sim-l">Jammer height
+          <select id="sim-h"><option value="2">2 m — in a car</option><option value="30">30 m — mast / rooftop</option><option value="300">300 m — drone / high ground</option></select></label>
+        <label class="sim-l">Aircraft level
+          <select id="sim-fl"><option value="50">FL050 (approach)</option><option value="100">FL100</option><option value="350" selected>FL350 (cruise)</option></select></label>
+        <div id="sim-out"></div>
+        <details class="sim-model"><summary>Model and assumptions</summary>
+          <p>Free-space path loss; radio horizon 4.12·(√h₁+√h₂) km (4/3 Earth), no terrain or buildings. Minimum received signal: GPS L1 −128.5 dBm, L2 −130 dBm, L5/E5a −127.9 dBm. Degraded at J/S ≥ 25 dB, loss of lock at J/S ≥ 35 dB (typical C/A-code receiver). Aircraft antenna gain toward the ground −10 dB. Real receivers, antennas and terrain differ — this is an order-of-magnitude planning view, not a measurement.</p></details>
+      </div>
+    </div>
     <div class="tabpanel" data-panel="events" hidden>
       <div class="card" id="events-card">
         <div class="card-label" data-i18n="lab_events">Interference events</div>
@@ -203,5 +227,7 @@
 <script src="i18n.js"></script>
 <script src="devices.js"></script>
 <script src="app.js"></script>
+<script src="traffic.js"></script>
+<script src="sim.js"></script>
 </body>
 </html>

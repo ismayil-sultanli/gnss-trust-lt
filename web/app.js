@@ -199,7 +199,7 @@ function initMap() {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
   // Lithuania focus box (AOI used for impact)
-  L.rectangle([[53.7, 20.5], [56.6, 27.0]], { color: "#2a78d6", weight: 1.5, dashArray: "6 4", fill: false, interactive: false })
+  L.rectangle([[53.7, 20.5], [56.6, 27.0]], { color: "#3a3a3c", weight: 1.5, dashArray: "6 4", fill: false, interactive: false })
     .addTo(map).bindTooltip("Lithuania focus area");
 }
 
