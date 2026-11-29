@@ -1661,11 +1661,11 @@
    "peak_pct": 75.0,
    "cell_hours": 7,
    "degraded_reports": 16,
-   "aircraft_n": 23,
+   "aircraft_n": 25,
    "spoof": 0,
    "last_hour_partial": true,
    "alt_floor_ft": 23650,
-   "ok_below_max": 2
+   "ok_below_max": 3
   },
   "station_id": "VAIN00LVA",
   "distance_km": 88,
@@ -1712,7 +1712,7 @@
   },
   "source": "air",
   "severity": "high",
-  "verdict": "Aircraft: GNSS degraded (peak 75 % of aircraft, 7 cell-hours); affected from FL236 up, 2 aircraft below stayed OK; ground station Vainode (88 km): signals usable in the 67 % of the window with data — not conclusive",
+  "verdict": "Aircraft: GNSS degraded (peak 75 % of aircraft, 7 cell-hours); affected from FL236 up, 3 aircraft below stayed OK; ground station Vainode (88 km): signals usable in the 67 % of the window with data — not conclusive",
   "event_id": "EV-037",
   "duration_min": 180
  },
@@ -2243,22 +2243,6 @@
   "source": "air",
   "type": "spoofing",
   "h3": [
-   "841f463ffffffff"
-  ],
-  "severity": "medium",
-  "air": {
-   "spoof_aircraft": 1
-  },
-  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Suwalki (70 km): no data yet for this hour",
-  "event_id": "EV-050",
-  "duration_min": 60
- },
- {
-  "start": "2026-11-29T09:00:00Z",
-  "end": "2026-11-29T10:00:00Z",
-  "source": "air",
-  "type": "spoofing",
-  "h3": [
    "841f55bffffffff"
   ],
   "severity": "medium",
@@ -2266,7 +2250,7 @@
    "spoof_aircraft": 1
   },
   "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Suwalki (34 km): no data yet for this hour",
-  "event_id": "EV-051",
+  "event_id": "EV-050",
   "duration_min": 60
  },
  {
@@ -2282,6 +2266,22 @@
    "spoof_aircraft": 1
   },
   "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Redzikowo (143 km): no data yet for this hour",
+  "event_id": "EV-051",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-11-29T10:00:00Z",
+  "end": "2026-11-29T11:00:00Z",
+  "source": "air",
+  "type": "spoofing",
+  "h3": [
+   "841f083ffffffff"
+  ],
+  "severity": "medium",
+  "air": {
+   "spoof_aircraft": 1
+  },
+  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Redzikowo (76 km): no data yet for this hour",
   "event_id": "EV-052",
   "duration_min": 60
  }
