@@ -4,7 +4,21 @@
     <title>GNSS Trust LT — interference alerts (last 24 h)</title>
     <link>https://ismayil-sultanli.github.io/gnss-trust-lt/</link>
     <description>Automated GNSS interference and possible-spoofing alerts around Lithuania from open data. Not official warnings.</description>
-    <lastBuildDate>Sun, 29 Nov 2026 11:10:42 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 11:25:00 +0000</lastBuildDate>
+    <item>
+      <title>GNSS interference — medium — 2026-11-29 11:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-9ec227483b74d220.xml</link>
+      <guid isPermaLink="false">GTL-9ec227483b74d220</guid>
+      <pubDate>Sun, 29 Nov 2026 11:00:00 +0000</pubDate>
+      <description>Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); affected from FL206 up, 2 aircraft below stayed OK; ground station Vainode (84 km): no data yet for these hours</description>
+    </item>
+    <item>
+      <title>Possible GNSS spoofing — medium — 2026-11-29 11:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-0d76ed2677b081ab.xml</link>
+      <guid isPermaLink="false">GTL-0d76ed2677b081ab</guid>
+      <pubDate>Sun, 29 Nov 2026 11:00:00 +0000</pubDate>
+      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Vilnius (47 km): no data yet for this hour</description>
+    </item>
     <item>
       <title>Possible GNSS spoofing — medium — 2026-11-29 11:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-e91af958548f4a8f.xml</link>
