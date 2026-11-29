@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
-  <identifier>GTL-ae7994c95ed5c7f7</identifier>
+  <identifier>GTL-df6892f237d9da9d</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-11-29T12:55:03-00:00</sent>
+  <sent>2026-11-29T13:34:17-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -12,16 +12,16 @@
     <category>Infra</category>
     <category>Transport</category>
     <event>GNSS interference</event>
-    <urgency>Past</urgency>
-    <severity>Moderate</severity>
+    <urgency>Immediate</urgency>
+    <severity>Severe</severity>
     <certainty>Observed</certainty>
-    <effective>2026-11-28T12:00:00-00:00</effective>
-    <expires>2026-11-28T14:00:00-00:00</expires>
+    <effective>2026-11-29T12:00:00-00:00</effective>
+    <expires>2026-11-29T15:00:00-00:00</expires>
     <senderName>GNSS Trust LT</senderName>
-    <headline>GNSS interference 2026-11-28 12:00 UTC</headline>
-    <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL310; ground station Toravere (64 km): all signals usable (no 5-min slot &gt; 3 dB down) Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <headline>GNSS interference 2026-11-29 12:00 UTC</headline>
+    <description>Aircraft: GNSS degraded (peak 50 % of aircraft, 2 cell-hours); lowest affected aircraft FL310; ground station Toravere (64 km): signals usable in the 50 % of the window with data — not conclusive Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
     <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
-    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-014</web>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-064</web>
     <area>
       <areaDesc>H3 cells 841134dffffffff</areaDesc>
       <polygon>58.4015,25.0827 58.2468,25.3423 58.3074,25.6981 58.5238,25.7971 58.6794,25.5362 58.6177,25.1776 58.4015,25.0827</polygon>
