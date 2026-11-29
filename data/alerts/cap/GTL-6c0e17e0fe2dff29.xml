@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
-  <identifier>GTL-88a02a115f8a1b3d</identifier>
+  <identifier>GTL-6c0e17e0fe2dff29</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-11-29T13:49:52-00:00</sent>
+  <sent>2026-11-29T14:06:53-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -15,16 +15,16 @@
     <urgency>Past</urgency>
     <severity>Moderate</severity>
     <certainty>Possible</certainty>
-    <effective>2026-11-28T13:00:00-00:00</effective>
-    <expires>2026-11-28T15:00:00-00:00</expires>
+    <effective>2026-11-29T13:00:00-00:00</effective>
+    <expires>2026-11-29T15:00:00-00:00</expires>
     <senderName>GNSS Trust LT</senderName>
-    <headline>Possible GNSS spoofing 2026-11-28 13:00 UTC</headline>
-    <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <headline>Possible GNSS spoofing 2026-11-29 13:00 UTC</headline>
+    <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Vilnius (77 km): no data yet for this hour Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
     <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Treat reported positions as possibly false.</instruction>
     <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=spoofing</web>
     <area>
-      <areaDesc>H3 cells 841f56dffffffff</areaDesc>
-      <polygon>53.3793,18.2880 53.1773,18.1617 53.0221,18.4160 53.0686,18.7966 53.2704,18.9248 53.4260,18.6705 53.3793,18.2880</polygon>
+      <areaDesc>H3 cells 841f405ffffffff</areaDesc>
+      <polygon>54.6615,23.8929 54.4696,23.7462 54.3061,23.9928 54.3340,24.3855 54.5255,24.5338 54.6896,24.2878 54.6615,23.8929</polygon>
     </area>
   </info>
 </alert>
