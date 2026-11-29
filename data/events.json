@@ -3810,5 +3810,84 @@
   "verdict": "Aircraft: GNSS degraded (peak 40 % of aircraft, 1 cell-hour); lowest affected aircraft FL182; ground station Suwalki (140 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-081",
   "duration_min": 60
+ },
+ {
+  "start": "2026-11-29T22:00:00Z",
+  "end": "2026-11-29T23:00:00Z",
+  "h3": [
+   "841f52bffffffff"
+  ],
+  "air": {
+   "peak_pct": 33.3,
+   "cell_hours": 1,
+   "degraded_reports": 2,
+   "aircraft_n": 3,
+   "spoof": 0,
+   "last_hour_partial": true,
+   "alt_floor_ft": 21150,
+   "ok_below_max": 1
+  },
+  "ground_check": {
+   "status": "no_station"
+  },
+  "source": "air",
+  "severity": "medium",
+  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL212; no ground reference station within 150 km",
+  "event_id": "EV-082",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-11-29T22:00:00Z",
+  "end": "2026-11-29T23:00:00Z",
+  "h3": [
+   "841f601ffffffff"
+  ],
+  "air": {
+   "peak_pct": 20.0,
+   "cell_hours": 1,
+   "degraded_reports": 2,
+   "aircraft_n": 5,
+   "spoof": 0,
+   "last_hour_partial": true,
+   "alt_floor_ft": 15250,
+   "ok_below_max": 3
+  },
+  "station_id": "IRBE00LVA",
+  "distance_km": 136,
+  "ground_check": {
+   "status": "no_data"
+  },
+  "source": "air",
+  "severity": "medium",
+  "verdict": "Aircraft: GNSS degraded (peak 20 % of aircraft, 1 cell-hour); affected from FL152 up, 3 aircraft below stayed OK; ground station Irbene (136 km): no data yet for these hours",
+  "event_id": "EV-083",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-11-29T22:00:00Z",
+  "end": "2026-11-29T23:00:00Z",
+  "h3": [
+   "841f62bffffffff"
+  ],
+  "air": {
+   "peak_pct": 66.7,
+   "cell_hours": 1,
+   "degraded_reports": 3,
+   "aircraft_n": 3,
+   "spoof": 0,
+   "last_hour_partial": true,
+   "alt_floor_ft": 11000,
+   "ok_below_max": 0
+  },
+  "station_id": "VAIN00LVA",
+  "distance_km": 105,
+  "ground_check": {
+   "status": "no_data"
+  },
+  "source": "air",
+  "severity": "high",
+  "verdict": "Aircraft: GNSS degraded (peak 67 % of aircraft, 1 cell-hour); lowest affected aircraft FL110; ground station Vainode (105 km): no data yet for these hours",
+  "event_id": "EV-084",
+  "duration_min": 60
  }
 ]

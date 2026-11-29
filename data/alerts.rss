@@ -4,7 +4,28 @@
     <title>GNSS Trust LT — interference alerts (last 24 h)</title>
     <link>https://ismayil-sultanli.github.io/gnss-trust-lt/</link>
     <description>Automated GNSS interference and possible-spoofing alerts around Lithuania from open data. Not official warnings.</description>
-    <lastBuildDate>Sun, 29 Nov 2026 22:43:02 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 22:56:19 +0000</lastBuildDate>
+    <item>
+      <title>GNSS interference — medium — 2026-11-29 22:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-4a34f1042d532eb5.xml</link>
+      <guid isPermaLink="false">GTL-4a34f1042d532eb5</guid>
+      <pubDate>Sun, 29 Nov 2026 22:00:00 +0000</pubDate>
+      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL212; no ground reference station within 150 km</description>
+    </item>
+    <item>
+      <title>GNSS interference — medium — 2026-11-29 22:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-a4562898a915ea0d.xml</link>
+      <guid isPermaLink="false">GTL-a4562898a915ea0d</guid>
+      <pubDate>Sun, 29 Nov 2026 22:00:00 +0000</pubDate>
+      <description>Aircraft: GNSS degraded (peak 20 % of aircraft, 1 cell-hour); affected from FL152 up, 3 aircraft below stayed OK; ground station Irbene (136 km): no data yet for these hours</description>
+    </item>
+    <item>
+      <title>GNSS interference — high — 2026-11-29 22:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-ab007014be78a639.xml</link>
+      <guid isPermaLink="false">GTL-ab007014be78a639</guid>
+      <pubDate>Sun, 29 Nov 2026 22:00:00 +0000</pubDate>
+      <description>Aircraft: GNSS degraded (peak 67 % of aircraft, 1 cell-hour); lowest affected aircraft FL110; ground station Vainode (105 km): no data yet for these hours</description>
+    </item>
     <item>
       <title>GNSS interference — medium — 2026-11-29 17:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-e89595fff96f0747.xml</link>
