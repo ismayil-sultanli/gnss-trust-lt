@@ -170,9 +170,21 @@ let map, hexLayer, spoofLayer, stationLayer, siteLayer, fpLayer;
 const stationMarkers = {};
 
 function airCell(h3) { return S.air ? S.air.cells[h3] : null; }
+// LIVE mode (latest hour selected and a fresh live feed): colour cells from the rolling last 60 min of aircraft,
+// recomputed by air/live_push.py with every poll (~30 s) using the same filters and formula as the hourly layer
+function liveCellsOn(h) {
+  return typeof TR !== "undefined" && TR.live && TR.live.cells && S.nowIdx != null && S.idx >= S.nowIdx &&
+    h === S.hours[S.idx] && Date.now() - Date.parse(TR.live.newest_poll_utc) < 10 * 60e3;
+}
 function airPct(h3, h) {
   const i = S.airIdx.get(h);
   const c = airCell(h3);
+  if (liveCellsOn(h)) {
+    const v = TR.live.cells[h3], n = v ? v[0] : 0, bad = v ? v[1] : 0;
+    const li = S.air.hours.length - 1, lc = airCell(h3);
+    return { pct: n >= 3 ? Math.max(0, Math.round(1000 * (bad - 1) / n) / 10) : null, n, bad,
+      spoof: lc && lc.spoof ? lc.spoof[li] : null, has: n > 0, src: "live60" };
+  }
   if (h == null || !isFinite(h)) return { pct: null, n: 0, spoof: null, has: false };
   // GPSJam daily value for that UTC day (history before our live data, and fallback where live data is thin)
   const d = S.gj && S.gjIdx.get(new Date(h).toISOString().slice(0, 10));
@@ -226,7 +238,7 @@ function drawHexes() {
         if (p.src === "gpsjam") return (p.pct == null ? `GPSJam daily: not enough aircraft (${p.n})` :
           `GPSJam daily (24 h): <b>${p.pct}%</b> of ${p.n} aircraft with low accuracy`) + chTxt;
         if (p.pct == null) return `Not enough aircraft (${p.n} &lt; 3)` + chTxt;
-        return `<b>${p.pct}%</b> of ${p.n} aircraft with degraded GNSS` + floorText(p, "<br>") +
+        return `<b>${p.pct}%</b> of ${p.n} aircraft with degraded GNSS` + (p.src === "live60" ? " <span style=\"color:#e0201b\">· LIVE, last 60 min</span>" : "") + floorText(p, "<br>") +
           (p.spoof ? `<br><b>Possible spoofing:</b> ${p.spoof} aircraft with an impossible position jump` : "") + chTxt;
       }, { sticky: true });
     },
@@ -285,7 +297,10 @@ function update() {
   const h = S.hours[S.idx];
   $("timelabel").textContent = `${fmtLT(h)} LT · ${fmt(h).slice(11)} UTC`;
   $("slider").setAttribute("aria-valuetext", `${fmtLT(h)} Lithuanian time`);
-  $("now-time").textContent = `${fmtLT(h)}–${fmtLT(h + HOUR).slice(-5)} LT  (${fmt(h).slice(11)} UTC)`;
+  $("now-time").textContent = liveCellsOn(h)
+    ? `LIVE · last 60 min, updated ${fmt(Date.parse(TR.live.newest_poll_utc)).slice(11)} UTC`
+    : `${fmtLT(h)}–${fmtLT(h + HOUR).slice(-5)} LT  (${fmt(h).slice(11)} UTC)`;
+  if (liveCellsOn(h)) $("timelabel").textContent = `LIVE · ${fmt(Date.parse(TR.live.newest_poll_utc)).slice(11)} UTC`;
   updateStatusStrip(h);
 
   // air
@@ -430,7 +445,7 @@ function updateStatusStrip(h) {
   for (const c of ltCells()) {
     const a = airPct(c, h);
     if (a.pct != null) { data++; if (a.pct >= 10) red++; else if (a.pct >= 2) amber++; }
-    for (let k = 0; k < 24; k++) { const b = airPct(c, h - k * HOUR); if (b.src === "live" && b.spoof) spoof += b.spoof; }
+    for (let k = 0; k < 24; k++) { const b = airPct(c, h - k * HOUR); if ((b.src === "live" || b.src === "live60") && b.spoof) spoof += b.spoof; }
   }
   const daily = src === "gpsjam" ? ` <span>(${T("st_daily")})</span>` : "";
   if (!data) out.push(pill("na", T("st_air_none")));

@@ -85,8 +85,10 @@ async function liveLoad() {
     if (TR.live && Date.parse(d.newest_poll_utc) < Date.parse(TR.live.newest_poll_utc)) return true;   // never go back
     const age = (Date.now() - Date.parse(d.newest_poll_utc)) / 60e3;
     if (age > 15) throw new Error(`feed is ${Math.round(age)} min old`);
+    const fresh = !TR.live || TR.live.newest_poll_utc !== d.newest_poll_utc;
     TR.live = d;
     TR.liveAt = Date.now();
+    if (fresh && typeof update === "function" && S.nowIdx != null && S.idx >= S.nowIdx) update();   // live cells
     return true;
   } catch (e) {
     TR.liveErr = e.message;
@@ -352,6 +354,9 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("hashchange", hashHook);
   // start once the map and the timeline exist (large data files can take several seconds on slow links)
   const boot = setInterval(() => {
-    if (typeof map !== "undefined" && map && typeof S !== "undefined" && S.hours.length) { clearInterval(boot); hashHook(); }
+    if (typeof map !== "undefined" && map && typeof S !== "undefined" && S.hours.length) {
+      clearInterval(boot); hashHook();
+      setInterval(() => { if (!TR.on) liveLoad(); }, 15e3);   // live cells keep updating even with aircraft hidden
+    }
   }, 400);
 });

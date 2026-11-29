@@ -43,12 +43,52 @@ def setup():
         git("config", "user.email", "gnss-trust-lt@users.noreply.github.com")
 
 
+CELL_WINDOW_MIN = 60   # rolling window, refreshed with every poll (~30 s)
+_SUS = {"t": 0, "set": set()}
+_CELLS = {}
+
+
+def suspects():
+    """Aircraft with no GNSS equipment (same rule as the hourly layer); recomputed every 30 min."""
+    if time.time() - _SUS["t"] > 1800:
+        _SUS["set"] = B.equipment_suspects(sorted(glob.glob(str(ROOT / "raw" / "adsb_live" / "*.jsonl"))))
+        _SUS["t"] = time.time()
+    return _SUS["set"]
+
+
+def live_cells(lines, now):
+    """Per H3 cell over the last CELL_WINDOW_MIN minutes, same filters and formula inputs as the hourly layer:
+    n = own-GNSS aircraft seen, bad = of those, reported NACp < 8 at least once there."""
+    import h3
+    if not _CELLS:
+        grid = json.loads((ROOT / "data" / "hex_grid.geojson").read_text())
+        _CELLS["set"] = {f["properties"]["h3"] for f in grid["features"]}
+    sus, acs = suspects(), {}
+    for l in lines:
+        try:
+            r = json.loads(l)
+        except Exception:  # noqa: BLE001
+            continue
+        t = dt.datetime.fromisoformat(r["t"].replace("Z", "+00:00"))
+        if (now - t).total_seconds() > CELL_WINDOW_MIN * 60:
+            continue
+        for a in r["ac"]:
+            if not B.usable(a) or a["hex"] in sus or a.get("seen_pos", 1e9) > B.MAX_SEEN_POS_S:
+                continue
+            c = h3.latlng_to_cell(a["lat"], a["lon"], 4)
+            if c not in _CELLS["set"]:
+                continue
+            k = acs.setdefault(c, {})
+            k[a["hex"]] = k.get(a["hex"], False) or B.degraded(a)
+    return {c: [len(v), sum(v.values())] for c, v in acs.items()}
+
+
 def snapshot():
     files = sorted(glob.glob(str(ROOT / "raw" / "adsb_live" / "*.jsonl")))[-2:]
     lines = []
     for f in files:
         with open(f) as fh:
-            lines += fh.readlines()[-6:]
+            lines += fh.readlines()[-(CELL_WINDOW_MIN * 2 + 4):]
     recs = []
     for l in lines[-4:]:
         try:
@@ -83,6 +123,7 @@ def snapshot():
         v["t"] = v.pop("_t").strftime("%Y-%m-%dT%H:%M:%SZ")
         ac.append(v)
     return {"generated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "newest_poll_utc": recs[-1]["t"],
+            "cells_window_min": CELL_WINDOW_MIN, "cells": live_cells(lines, now),
             "polls": [r.get("point_list") for r in recs], "aircraft": ac,
             "source": "GNSS Trust LT collector — adsb.lol (ODbL) / adsb.fi open data, as broadcast"}
 
