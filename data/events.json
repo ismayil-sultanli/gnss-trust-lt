@@ -1550,20 +1550,20 @@
  },
  {
   "start": "2026-11-29T08:00:00Z",
-  "end": "2026-11-29T09:00:00Z",
+  "end": "2026-11-29T10:00:00Z",
   "h3": [
    "841f291ffffffff",
    "841f297ffffffff",
    "841f2bbffffffff"
   ],
   "air": {
-   "peak_pct": 20.0,
-   "cell_hours": 3,
-   "degraded_reports": 6,
-   "aircraft_n": 20,
+   "peak_pct": 40.0,
+   "cell_hours": 4,
+   "degraded_reports": 9,
+   "aircraft_n": 25,
    "spoof": 0,
-   "last_hour_partial": false,
-   "alt_floor_ft": 29000,
+   "last_hour_partial": true,
+   "alt_floor_ft": 19025,
    "ok_below_max": 2
   },
   "station_id": "REDZ00POL",
@@ -1573,31 +1573,31 @@
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 20 % of aircraft, 3 cell-hours); affected from FL290 up, 2 aircraft below stayed OK; ground station Redzikowo (144 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 40 % of aircraft, 4 cell-hours); affected from FL190 up, 2 aircraft below stayed OK; ground station Redzikowo (144 km): no data yet for these hours",
   "event_id": "EV-036",
-  "duration_min": 60
+  "duration_min": 120
  },
  {
   "start": "2026-11-29T08:00:00Z",
-  "end": "2026-11-29T09:00:00Z",
+  "end": "2026-11-29T10:00:00Z",
   "h3": [
    "841f445ffffffff",
    "841f44dffffffff"
   ],
   "air": {
    "peak_pct": 75.0,
-   "cell_hours": 2,
-   "degraded_reports": 6,
-   "aircraft_n": 7,
+   "cell_hours": 3,
+   "degraded_reports": 8,
+   "aircraft_n": 10,
    "spoof": 0,
-   "last_hour_partial": false,
-   "alt_floor_ft": 25500,
+   "last_hour_partial": true,
+   "alt_floor_ft": 25325,
    "ok_below_max": 1
   },
   "station_id": "VAIN00LVA",
   "distance_km": 117,
   "ground_check": {
-   "status": "clean",
+   "status": "partial",
    "bands": {
     "GPS_L1": "usable",
     "GPS_L2": "usable",
@@ -1625,7 +1625,7 @@
     "GAL_E5b": -1.2,
     "GAL_E6": -0.9
    },
-   "coverage": 1.0,
+   "coverage": 0.5,
    "ground_events_1min": 0
   },
   "drop_db": {
@@ -1639,9 +1639,9 @@
   },
   "source": "air",
   "severity": "high",
-  "verdict": "Aircraft: GNSS degraded (peak 75 % of aircraft, 2 cell-hours); lowest affected aircraft FL255; ground station Vainode (117 km): all signals usable (no 5-min slot > 3 dB down)",
+  "verdict": "Aircraft: GNSS degraded (peak 75 % of aircraft, 3 cell-hours); lowest affected aircraft FL253; ground station Vainode (117 km): signals usable in the 50 % of the window with data — not conclusive",
   "event_id": "EV-037",
-  "duration_min": 60
+  "duration_min": 120
  },
  {
   "start": "2026-11-29T08:00:00Z",
@@ -1674,17 +1674,44 @@
   "start": "2026-11-29T09:00:00Z",
   "end": "2026-11-29T10:00:00Z",
   "h3": [
+   "84089bdffffffff"
+  ],
+  "air": {
+   "peak_pct": 20.0,
+   "cell_hours": 1,
+   "degraded_reports": 2,
+   "aircraft_n": 5,
+   "spoof": 0,
+   "last_hour_partial": true,
+   "alt_floor_ft": 26250,
+   "ok_below_max": 3
+  },
+  "station_id": "SUR400EST",
+  "distance_km": 20,
+  "ground_check": {
+   "status": "no_data"
+  },
+  "source": "air",
+  "severity": "medium",
+  "verdict": "Aircraft: GNSS degraded (peak 20 % of aircraft, 1 cell-hour); affected from FL262 up, 3 aircraft below stayed OK; ground station Suurupi (20 km): no data yet for these hours",
+  "event_id": "EV-039",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-11-29T09:00:00Z",
+  "end": "2026-11-29T10:00:00Z",
+  "h3": [
    "841f40dffffffff"
   ],
   "air": {
-   "peak_pct": 25.0,
+   "peak_pct": 20.0,
    "cell_hours": 1,
    "degraded_reports": 2,
-   "aircraft_n": 4,
+   "aircraft_n": 5,
    "spoof": 0,
    "last_hour_partial": true,
    "alt_floor_ft": 15000,
-   "ok_below_max": 2
+   "ok_below_max": 3
   },
   "station_id": "VLNS00LTU",
   "distance_km": 84,
@@ -1693,8 +1720,8 @@
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); affected from FL150 up, 2 aircraft below stayed OK; ground station Vilnius (84 km): no data yet for these hours",
-  "event_id": "EV-039",
+  "verdict": "Aircraft: GNSS degraded (peak 20 % of aircraft, 1 cell-hour); affected from FL150 up, 3 aircraft below stayed OK; ground station Vilnius (84 km): no data yet for these hours",
+  "event_id": "EV-040",
   "duration_min": 60
  },
  {
@@ -1710,7 +1737,7 @@
    "spoof_aircraft": 1
   },
   "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Redzikowo (143 km): no data yet for this hour",
-  "event_id": "EV-040",
+  "event_id": "EV-041",
   "duration_min": 60
  }
 ]
