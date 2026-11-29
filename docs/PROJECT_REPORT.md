@@ -175,7 +175,7 @@ All checks are scripted and repeatable (`scripts/validate_data.py`, `scripts/ver
 | Live feed vs raw recorded positions | 100 % identical |
 | Station positions on the map vs reference | 3–5 m |
 | Airport positions vs published reference points | 0.10–0.14 km |
-| Ground detector false-alarm rate (6 dB / 3 min, 194 station-days) | 0.015 per station-day |
+| Ground detector false alarms (6 dB / 3 min, 194 station-days) | none observed besides Redzikowo; 95 % upper bound ≤ 0.015 per station-day |
 | Redzikowo event significance | GPS L1 about −47σ of the station's noise |
 | CAP alerts vs OASIS CAP 1.2 schema | all valid |
 | **Independent check vs GPSJam (28 Nov, 242 cells)** | **Cohen's κ = 0.45 (moderate)**, 58.7 % class agreement |
