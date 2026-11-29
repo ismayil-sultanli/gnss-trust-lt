@@ -4,27 +4,27 @@
     <title>GNSS Trust LT — interference alerts (last 24 h)</title>
     <link>https://ismayil-sultanli.github.io/gnss-trust-lt/</link>
     <description>Automated GNSS interference and possible-spoofing alerts around Lithuania from open data. Not official warnings.</description>
-    <lastBuildDate>Sun, 29 Nov 2026 08:50:30 +0000</lastBuildDate>
+    <lastBuildDate>Sun, 29 Nov 2026 09:05:16 +0000</lastBuildDate>
     <item>
       <title>GNSS interference — medium — 2026-11-29 08:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-5ef139c04451217a.xml</link>
       <guid isPermaLink="false">GTL-5ef139c04451217a</guid>
       <pubDate>Sun, 29 Nov 2026 08:00:00 +0000</pubDate>
-      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL015; ground station Redzikowo (70 km): no data yet for these hours</description>
+      <description>Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); affected from FL015 up, 2 aircraft below stayed OK; ground station Redzikowo (70 km): no data yet for these hours</description>
     </item>
     <item>
       <title>GNSS interference — medium — 2026-11-29 08:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-3296e2f0adcf697a.xml</link>
       <guid isPermaLink="false">GTL-3296e2f0adcf697a</guid>
       <pubDate>Sun, 29 Nov 2026 08:00:00 +0000</pubDate>
-      <description>Aircraft: GNSS degraded (peak 25 % of aircraft, 3 cell-hours); affected from FL290 up, 2 aircraft below stayed OK; ground station Redzikowo (144 km): no data yet for these hours</description>
+      <description>Aircraft: GNSS degraded (peak 20 % of aircraft, 3 cell-hours); affected from FL290 up, 2 aircraft below stayed OK; ground station Redzikowo (144 km): no data yet for these hours</description>
     </item>
     <item>
       <title>GNSS interference — high — 2026-11-29 08:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-8b6ffb27b0ba384c.xml</link>
       <guid isPermaLink="false">GTL-8b6ffb27b0ba384c</guid>
       <pubDate>Sun, 29 Nov 2026 08:00:00 +0000</pubDate>
-      <description>Aircraft: GNSS degraded (peak 67 % of aircraft, 2 cell-hours); lowest affected aircraft FL255; ground station Vainode (117 km): no data yet for these hours</description>
+      <description>Aircraft: GNSS degraded (peak 75 % of aircraft, 2 cell-hours); lowest affected aircraft FL255; ground station Vainode (117 km): no data yet for these hours</description>
     </item>
     <item>
       <title>GNSS interference — medium — 2026-11-29 08:00 UTC</title>
