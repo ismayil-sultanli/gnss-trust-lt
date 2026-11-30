@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>GTL-0ca903cc52fc9d84</identifier>
+  <sender>gnss-trust-lt@users.noreply.github.com</sender>
+  <sent>2026-11-30T15:08:46-00:00</sent>
+  <status>Test</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <note>Not an official warning. Real open data (ADS-B, EUREF RINEX), automated analysis.</note>
+  <info>
+    <language>en-GB</language>
+    <category>Infra</category>
+    <category>Transport</category>
+    <event>GNSS interference</event>
+    <urgency>Past</urgency>
+    <severity>Severe</severity>
+    <certainty>Observed</certainty>
+    <effective>2026-11-30T14:00:00-00:00</effective>
+    <expires>2026-11-30T16:00:00-00:00</expires>
+    <senderName>GNSS Trust LT</senderName>
+    <headline>GNSS interference 2026-11-30 14:00 UTC</headline>
+    <description>Aircraft: GNSS degraded (peak 50 % of aircraft, 3 cell-hours); affected from FL152 up, 2 aircraft below stayed OK; ground station Suwalki (48 km): no data yet for these hours Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-120</web>
+    <area>
+      <areaDesc>H3 cells 841f405ffffffff, 841f40dffffffff, 841f429ffffffff</areaDesc>
+      <polygon>54.6615,23.8929 54.4696,23.7462 54.3061,23.9928 54.3340,24.3855 54.5255,24.5338 54.6896,24.2878 54.6615,23.8929</polygon><polygon>55.0147,23.7920 54.8239,23.6447 54.6615,23.8929 54.6896,24.2878 54.8800,24.4367 55.0429,24.1891 55.0147,23.7920</polygon><polygon>54.4397,23.3529 54.2464,23.2084 54.0834,23.4555 54.1131,23.8466 54.3061,23.9928 54.4696,23.7462 54.4397,23.3529</polygon>
+    </area>
+  </info>
+</alert>
