@@ -4165,19 +4165,20 @@
  },
  {
   "start": "2026-11-30T04:00:00Z",
-  "end": "2026-11-30T06:00:00Z",
+  "end": "2026-11-30T07:00:00Z",
   "h3": [
    "841f099ffffffff",
+   "841f09bffffffff",
    "841f725ffffffff"
   ],
   "air": {
    "peak_pct": 66.7,
-   "cell_hours": 3,
-   "degraded_reports": 15,
-   "aircraft_n": 21,
+   "cell_hours": 5,
+   "degraded_reports": 20,
+   "aircraft_n": 31,
    "spoof": 0,
-   "last_hour_partial": false,
-   "alt_floor_ft": 1625,
+   "last_hour_partial": true,
+   "alt_floor_ft": -75,
    "ok_below_max": 4
   },
   "station_id": "REDZ00POL",
@@ -4208,7 +4209,7 @@
     "GAL_E5a": -1.0,
     "GAL_E5b": -0.7
    },
-   "coverage": 0.5,
+   "coverage": 0.33,
    "ground_events_1min": 0
   },
   "drop_db": {
@@ -4221,9 +4222,9 @@
   },
   "source": "air",
   "severity": "high",
-  "verdict": "Aircraft: GNSS degraded (peak 67 % of aircraft, 3 cell-hours); affected from FL016 up, 4 aircraft below stayed OK; ground station Redzikowo (70 km): signals usable in the 50 % of the window with data — not conclusive",
+  "verdict": "Aircraft: GNSS degraded (peak 67 % of aircraft, 5 cell-hours); affected from FL-01 up, 4 aircraft below stayed OK; ground station Redzikowo (70 km): signals usable in the 33 % of the window with data — not conclusive",
   "event_id": "EV-090",
-  "duration_min": 120
+  "duration_min": 180
  },
  {
   "start": "2026-11-30T04:00:00Z",
@@ -4390,7 +4391,7 @@
    "peak_pct": 40.0,
    "cell_hours": 3,
    "degraded_reports": 7,
-   "aircraft_n": 16,
+   "aircraft_n": 17,
    "spoof": 0,
    "last_hour_partial": true,
    "alt_floor_ft": 19700,
@@ -4494,33 +4495,6 @@
   "severity": "medium",
   "verdict": "Aircraft: GNSS degraded (peak 40 % of aircraft, 2 cell-hours); affected from FL140 up, 2 aircraft below stayed OK; no ground reference station within 150 km",
   "event_id": "EV-096",
-  "duration_min": 60
- },
- {
-  "start": "2026-11-30T06:00:00Z",
-  "end": "2026-11-30T07:00:00Z",
-  "h3": [
-   "841f09bffffffff"
-  ],
-  "air": {
-   "peak_pct": 33.3,
-   "cell_hours": 1,
-   "degraded_reports": 2,
-   "aircraft_n": 3,
-   "spoof": 0,
-   "last_hour_partial": true,
-   "alt_floor_ft": 5775,
-   "ok_below_max": 1
-  },
-  "station_id": "REDZ00POL",
-  "distance_km": 114,
-  "ground_check": {
-   "status": "no_data"
-  },
-  "source": "air",
-  "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL058; ground station Redzikowo (114 km): no data yet for these hours",
-  "event_id": "EV-097",
   "duration_min": 60
  }
 ]
