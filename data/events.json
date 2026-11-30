@@ -4383,26 +4383,65 @@
   "start": "2026-11-30T05:00:00Z",
   "end": "2026-11-30T07:00:00Z",
   "h3": [
+   "84089abffffffff",
    "84089bdffffffff"
   ],
   "air": {
-   "peak_pct": 25.0,
-   "cell_hours": 2,
-   "degraded_reports": 4,
-   "aircraft_n": 12,
+   "peak_pct": 40.0,
+   "cell_hours": 3,
+   "degraded_reports": 7,
+   "aircraft_n": 16,
    "spoof": 0,
    "last_hour_partial": true,
-   "alt_floor_ft": 24300,
+   "alt_floor_ft": 19700,
    "ok_below_max": 5
   },
   "station_id": "SUR400EST",
   "distance_km": 20,
   "ground_check": {
-   "status": "no_data"
+   "status": "partial",
+   "bands": {
+    "GPS_L1": "usable",
+    "GPS_L2": "usable",
+    "GPS_L5": "usable",
+    "GAL_E1": "usable",
+    "GAL_E5a": "usable",
+    "GAL_E5b": "usable",
+    "GAL_E6": "usable"
+   },
+   "drops": {
+    "GPS_L1": 0.1,
+    "GPS_L2": 0.2,
+    "GPS_L5": 0.1,
+    "GAL_E1": -0.5,
+    "GAL_E5a": -1.1,
+    "GAL_E5b": -0.9,
+    "GAL_E6": -0.8
+   },
+   "worst_5min": {
+    "GPS_L1": -0.1,
+    "GPS_L2": 0.0,
+    "GPS_L5": 0.0,
+    "GAL_E1": -0.9,
+    "GAL_E5a": -1.3,
+    "GAL_E5b": -1.1,
+    "GAL_E6": -1.1
+   },
+   "coverage": 0.5,
+   "ground_events_1min": 0
+  },
+  "drop_db": {
+   "GPS_L1": 0.1,
+   "GPS_L2": 0.2,
+   "GPS_L5": 0.1,
+   "GAL_E1": -0.5,
+   "GAL_E5a": -1.1,
+   "GAL_E5b": -0.9,
+   "GAL_E6": -0.8
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 25 % of aircraft, 2 cell-hours); affected from FL243 up, 5 aircraft below stayed OK; ground station Suurupi (20 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 40 % of aircraft, 3 cell-hours); affected from FL197 up, 5 aircraft below stayed OK; ground station Suurupi (20 km): signals usable in the 50 % of the window with data — not conclusive",
   "event_id": "EV-094",
   "duration_min": 120
  },

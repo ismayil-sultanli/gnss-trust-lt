@@ -4,7 +4,7 @@
     <title>GNSS Trust LT — interference alerts (last 24 h)</title>
     <link>https://ismayil-sultanli.github.io/gnss-trust-lt/</link>
     <description>Automated GNSS interference and possible-spoofing alerts around Lithuania from open data. Not official warnings.</description>
-    <lastBuildDate>Mon, 30 Nov 2026 06:13:11 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 30 Nov 2026 06:28:04 +0000</lastBuildDate>
     <item>
       <title>GNSS interference — medium — 2026-11-30 06:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-82096c5fb2b2cc28.xml</link>
@@ -28,10 +28,10 @@
     </item>
     <item>
       <title>GNSS interference — medium — 2026-11-30 05:00 UTC</title>
-      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-016aa19976a9cefa.xml</link>
-      <guid isPermaLink="false">GTL-016aa19976a9cefa</guid>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-6eb6b86990e17ce5.xml</link>
+      <guid isPermaLink="false">GTL-6eb6b86990e17ce5</guid>
       <pubDate>Mon, 30 Nov 2026 05:00:00 +0000</pubDate>
-      <description>Aircraft: GNSS degraded (peak 25 % of aircraft, 2 cell-hours); affected from FL243 up, 5 aircraft below stayed OK; ground station Suurupi (20 km): no data yet for these hours</description>
+      <description>Aircraft: GNSS degraded (peak 40 % of aircraft, 3 cell-hours); affected from FL197 up, 5 aircraft below stayed OK; ground station Suurupi (20 km): signals usable in the 50 % of the window with data — not conclusive</description>
     </item>
     <item>
       <title>GNSS interference — medium — 2026-11-30 05:00 UTC</title>
