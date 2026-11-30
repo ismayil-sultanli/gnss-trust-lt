@@ -4521,10 +4521,10 @@
    "841f76dffffffff"
   ],
   "air": {
-   "peak_pct": 28.6,
+   "peak_pct": 30.0,
    "cell_hours": 2,
-   "degraded_reports": 5,
-   "aircraft_n": 12,
+   "degraded_reports": 6,
+   "aircraft_n": 15,
    "spoof": 0,
    "last_hour_partial": true,
    "alt_floor_ft": 33125,
@@ -4537,8 +4537,35 @@
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 29 % of aircraft, 2 cell-hours); lowest affected aircraft FL331; ground station Redzikowo (137 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 30 % of aircraft, 2 cell-hours); lowest affected aircraft FL331; ground station Redzikowo (137 km): no data yet for these hours",
   "event_id": "EV-098",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-11-30T07:00:00Z",
+  "end": "2026-11-30T08:00:00Z",
+  "h3": [
+   "841f429ffffffff"
+  ],
+  "air": {
+   "peak_pct": 20.0,
+   "cell_hours": 1,
+   "degraded_reports": 2,
+   "aircraft_n": 5,
+   "spoof": 0,
+   "last_hour_partial": true,
+   "alt_floor_ft": 22425,
+   "ok_below_max": 3
+  },
+  "station_id": "SWKI00POL",
+  "distance_km": 48,
+  "ground_check": {
+   "status": "no_data"
+  },
+  "source": "air",
+  "severity": "medium",
+  "verdict": "Aircraft: GNSS degraded (peak 20 % of aircraft, 1 cell-hour); affected from FL224 up, 3 aircraft below stayed OK; ground station Suwalki (48 km): no data yet for these hours",
+  "event_id": "EV-099",
   "duration_min": 60
  },
  {
@@ -4565,7 +4592,7 @@
   "source": "air",
   "severity": "high",
   "verdict": "Aircraft: GNSS degraded (peak 50 % of aircraft, 1 cell-hour); lowest affected aircraft FL360; ground station Visby (112 km): no data yet for these hours",
-  "event_id": "EV-099",
+  "event_id": "EV-100",
   "duration_min": 60
  },
  {
@@ -4581,7 +4608,7 @@
    "spoof_aircraft": 1
   },
   "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Redzikowo (144 km): no data yet for this hour",
-  "event_id": "EV-100",
+  "event_id": "EV-101",
   "duration_min": 60
  }
 ]
