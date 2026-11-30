@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
-  <identifier>GTL-e91af958548f4a8f</identifier>
+  <identifier>GTL-e771aec741f9e07a</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-11-30T07:48:01-00:00</sent>
+  <sent>2026-11-30T12:02:23-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -15,16 +15,16 @@
     <urgency>Past</urgency>
     <severity>Moderate</severity>
     <certainty>Possible</certainty>
-    <effective>2026-11-29T11:00:00-00:00</effective>
-    <expires>2026-11-29T13:00:00-00:00</expires>
+    <effective>2026-11-30T07:00:00-00:00</effective>
+    <expires>2026-11-30T09:00:00-00:00</expires>
     <senderName>GNSS Trust LT</senderName>
-    <headline>Possible GNSS spoofing 2026-11-29 11:00 UTC</headline>
-    <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <headline>Possible GNSS spoofing 2026-11-30 07:00 UTC</headline>
+    <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Daugavpils (35 km): all signals usable Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
     <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Treat reported positions as possibly false.</instruction>
     <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=spoofing</web>
     <area>
-      <areaDesc>H3 cells 841f52bffffffff</areaDesc>
-      <polygon>52.6800,20.3111 52.4776,20.1796 52.3162,20.4272 52.3566,20.8061 52.5587,20.9393 52.7206,20.6919 52.6800,20.3111</polygon>
+      <areaDesc>H3 cells 841f6e5ffffffff</areaDesc>
+      <polygon>56.2119,25.9093 56.0279,25.7527 55.8648,25.9999 55.8852,26.4028 56.0688,26.5608 56.2324,26.3145 56.2119,25.9093</polygon>
     </area>
   </info>
 </alert>
