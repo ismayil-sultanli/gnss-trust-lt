@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>GTL-01a48683c8357dc6</identifier>
+  <sender>gnss-trust-lt@users.noreply.github.com</sender>
+  <sent>2026-11-30T13:32:16-00:00</sent>
+  <status>Test</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <note>Not an official warning. Real open data (ADS-B, EUREF RINEX), automated analysis.</note>
+  <info>
+    <language>en-GB</language>
+    <category>Infra</category>
+    <category>Transport</category>
+    <event>GNSS interference</event>
+    <urgency>Immediate</urgency>
+    <severity>Severe</severity>
+    <certainty>Observed</certainty>
+    <effective>2026-11-30T12:00:00-00:00</effective>
+    <expires>2026-11-30T15:00:00-00:00</expires>
+    <senderName>GNSS Trust LT</senderName>
+    <headline>GNSS interference 2026-11-30 12:00 UTC</headline>
+    <description>Aircraft: GNSS degraded (peak 67 % of aircraft, 5 cell-hours); affected from FL310 up, 4 aircraft below stayed OK; ground station Toravere (64 km): signals usable in the 50 % of the window with data — not conclusive Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-106</web>
+    <area>
+      <areaDesc>H3 cells 84089a5ffffffff, 84089a7ffffffff, 841134dffffffff, 841f659ffffffff</areaDesc>
+      <polygon>58.5058,23.9780 58.3275,23.8211 58.1750,24.0841 58.2003,24.5032 58.3783,24.6619 58.5313,24.3997 58.5058,23.9780</polygon><polygon>58.5313,24.3997 58.3783,24.6619 58.4015,25.0827 58.6177,25.1776 58.7714,24.9151 58.7081,24.5590 58.5313,24.3997</polygon><polygon>58.4015,25.0827 58.2468,25.3423 58.3074,25.6981 58.5238,25.7971 58.6794,25.5362 58.6177,25.1776 58.4015,25.0827</polygon><polygon>58.3783,24.6619 58.2003,24.5032 58.0461,24.7636 58.0693,25.1819 58.2468,25.3423 58.4015,25.0827 58.3783,24.6619</polygon>
+    </area>
+  </info>
+</alert>
