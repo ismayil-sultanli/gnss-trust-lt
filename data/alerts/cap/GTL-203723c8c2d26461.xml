@@ -2,7 +2,7 @@
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
   <identifier>GTL-203723c8c2d26461</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-11-30T03:56:02-00:00</sent>
+  <sent>2026-11-30T04:11:40-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>

@@ -3981,5 +3981,21 @@
   "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Vilnius (40 km): all signals usable",
   "event_id": "EV-085",
   "duration_min": 60
+ },
+ {
+  "start": "2026-11-30T04:00:00Z",
+  "end": "2026-11-30T05:00:00Z",
+  "source": "air",
+  "type": "spoofing",
+  "h3": [
+   "841f601ffffffff"
+  ],
+  "severity": "medium",
+  "air": {
+   "spoof_aircraft": 1
+  },
+  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Irbene (136 km): no data yet for this hour",
+  "event_id": "EV-086",
+  "duration_min": 60
  }
 ]
