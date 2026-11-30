@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
-  <identifier>GTL-d4e852f4f57bac87</identifier>
+  <identifier>GTL-ce1cad7abe5b4b85</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-11-30T04:56:07-00:00</sent>
+  <sent>2026-11-30T05:10:49-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -12,19 +12,19 @@
     <category>Infra</category>
     <category>Transport</category>
     <event>GNSS interference</event>
-    <urgency>Immediate</urgency>
+    <urgency>Past</urgency>
     <severity>Moderate</severity>
     <certainty>Observed</certainty>
     <effective>2026-11-30T04:00:00-00:00</effective>
     <expires>2026-11-30T06:00:00-00:00</expires>
     <senderName>GNSS Trust LT</senderName>
     <headline>GNSS interference 2026-11-30 04:00 UTC</headline>
-    <description>Aircraft: GNSS degraded (peak 10 % of aircraft, 1 cell-hour); affected from FL-02 up, 5 aircraft below stayed OK; ground station Vainode (144 km): no data yet for these hours Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL022; ground station Vilnius (84 km): no data yet for these hours Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
     <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
-    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-088</web>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-087</web>
     <area>
-      <areaDesc>H3 cells 841f607ffffffff</areaDesc>
-      <polygon>56.9595,23.8300 56.7754,23.6778 56.6186,23.9341 56.6453,24.3419 56.8290,24.4958 56.9863,24.2402 56.9595,23.8300</polygon>
+      <areaDesc>H3 cells 841f40dffffffff</areaDesc>
+      <polygon>55.0147,23.7920 54.8239,23.6447 54.6615,23.8929 54.6896,24.2878 54.8800,24.4367 55.0429,24.1891 55.0147,23.7920</polygon>
     </area>
   </info>
 </alert>
