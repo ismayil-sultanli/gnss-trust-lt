@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
+  <identifier>GTL-270f356837d22c20</identifier>
+  <sender>gnss-trust-lt@users.noreply.github.com</sender>
+  <sent>2026-11-30T07:32:50-00:00</sent>
+  <status>Test</status>
+  <msgType>Alert</msgType>
+  <scope>Public</scope>
+  <note>Not an official warning. Real open data (ADS-B, EUREF RINEX), automated analysis.</note>
+  <info>
+    <language>en-GB</language>
+    <category>Infra</category>
+    <category>Transport</category>
+    <event>Possible GNSS spoofing</event>
+    <urgency>Immediate</urgency>
+    <severity>Moderate</severity>
+    <certainty>Possible</certainty>
+    <effective>2026-11-30T07:00:00-00:00</effective>
+    <expires>2026-11-30T09:00:00-00:00</expires>
+    <senderName>GNSS Trust LT</senderName>
+    <headline>Possible GNSS spoofing 2026-11-30 07:00 UTC</headline>
+    <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Redzikowo (144 km): no data yet for this hour Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Treat reported positions as possibly false.</instruction>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=spoofing</web>
+    <area>
+      <areaDesc>H3 cells 841f2bbffffffff</areaDesc>
+      <polygon>55.9093,16.6882 55.7142,16.5622 55.5699,16.8300 55.6201,17.2239 55.8150,17.3520 55.9598,17.0841 55.9093,16.6882</polygon>
+    </area>
+  </info>
+</alert>
