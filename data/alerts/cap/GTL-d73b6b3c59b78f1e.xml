@@ -2,7 +2,7 @@
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
   <identifier>GTL-d73b6b3c59b78f1e</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-11-30T12:47:04-00:00</sent>
+  <sent>2026-11-30T13:02:27-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -12,16 +12,16 @@
     <category>Infra</category>
     <category>Transport</category>
     <event>GNSS interference</event>
-    <urgency>Immediate</urgency>
+    <urgency>Past</urgency>
     <severity>Moderate</severity>
     <certainty>Observed</certainty>
     <effective>2026-11-30T12:00:00-00:00</effective>
     <expires>2026-11-30T14:00:00-00:00</expires>
     <senderName>GNSS Trust LT</senderName>
     <headline>GNSS interference 2026-11-30 12:00 UTC</headline>
-    <description>Aircraft: GNSS degraded (peak 20 % of aircraft, 2 cell-hours); lowest affected aircraft FL320; ground station Visby (56 km): no data yet for these hours Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <description>Aircraft: GNSS degraded (peak 17 % of aircraft, 2 cell-hours); lowest affected aircraft FL320; ground station Visby (56 km): no data yet for these hours Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
     <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
-    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-104</web>
+    <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-105</web>
     <area>
       <areaDesc>H3 cells 8408961ffffffff, 840896dffffffff</areaDesc>
       <polygon>57.3000,18.0007 57.1109,17.8670 56.9676,18.1387 57.0130,18.5440 57.2018,18.6798 57.3456,18.4081 57.3000,18.0007</polygon><polygon>57.0634,17.4620 56.8730,17.3309 56.7303,17.6025 56.7775,18.0054 56.9676,18.1387 57.1109,17.8670 57.0634,17.4620</polygon>
