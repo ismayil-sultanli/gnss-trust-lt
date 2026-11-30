@@ -4174,8 +4174,8 @@
   "air": {
    "peak_pct": 66.7,
    "cell_hours": 5,
-   "degraded_reports": 20,
-   "aircraft_n": 31,
+   "degraded_reports": 21,
+   "aircraft_n": 34,
    "spoof": 0,
    "last_hour_partial": true,
    "alt_floor_ft": -75,
@@ -4195,34 +4195,34 @@
    },
    "drops": {
     "GPS_L1": 0.1,
-    "GPS_L2": 0.2,
+    "GPS_L2": 0.3,
     "GPS_L5": 0.1,
-    "GAL_E1": 0.1,
-    "GAL_E5a": -0.3,
-    "GAL_E5b": -0.1
+    "GAL_E1": -0.1,
+    "GAL_E5a": -0.6,
+    "GAL_E5b": -0.5
    },
    "worst_5min": {
     "GPS_L1": -0.2,
     "GPS_L2": 0.1,
     "GPS_L5": 0.0,
-    "GAL_E1": -0.1,
-    "GAL_E5a": -1.0,
-    "GAL_E5b": -0.7
+    "GAL_E1": -0.6,
+    "GAL_E5a": -1.2,
+    "GAL_E5b": -1.2
    },
-   "coverage": 0.33,
+   "coverage": 0.67,
    "ground_events_1min": 0
   },
   "drop_db": {
    "GPS_L1": 0.1,
-   "GPS_L2": 0.2,
+   "GPS_L2": 0.3,
    "GPS_L5": 0.1,
-   "GAL_E1": 0.1,
-   "GAL_E5a": -0.3,
-   "GAL_E5b": -0.1
+   "GAL_E1": -0.1,
+   "GAL_E5a": -0.6,
+   "GAL_E5b": -0.5
   },
   "source": "air",
   "severity": "high",
-  "verdict": "Aircraft: GNSS degraded (peak 67 % of aircraft, 5 cell-hours); affected from FL-01 up, 4 aircraft below stayed OK; ground station Redzikowo (70 km): signals usable in the 33 % of the window with data — not conclusive",
+  "verdict": "Aircraft: GNSS degraded (peak 67 % of aircraft, 5 cell-hours); affected from FL-01 up, 4 aircraft below stayed OK; ground station Redzikowo (70 km): signals usable in the 67 % of the window with data — not conclusive",
   "event_id": "EV-090",
   "duration_min": 180
  },
