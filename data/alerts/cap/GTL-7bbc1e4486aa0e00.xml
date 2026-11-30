@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
-  <identifier>GTL-3e7b78ffce435964</identifier>
+  <identifier>GTL-7bbc1e4486aa0e00</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-11-30T14:38:15-00:00</sent>
+  <sent>2026-11-30T14:53:28-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -19,12 +19,12 @@
     <expires>2026-11-30T16:00:00-00:00</expires>
     <senderName>GNSS Trust LT</senderName>
     <headline>GNSS interference 2026-11-30 14:00 UTC</headline>
-    <description>Aircraft: GNSS degraded (peak 17 % of aircraft, 1 cell-hour); lowest affected aircraft FL025; no ground reference station within 150 km Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <description>Aircraft: GNSS degraded (peak 25 % of aircraft, 3 cell-hours); affected from FL025 up, 3 aircraft below stayed OK; no ground reference station within 150 km Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
     <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
     <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-117</web>
     <area>
-      <areaDesc>H3 cells 841e25bffffffff</areaDesc>
-      <polygon>52.6627,18.5427 52.4586,18.4169 52.3009,18.6680 52.3469,19.0449 52.5508,19.1725 52.7089,18.9214 52.6627,18.5427</polygon>
+      <areaDesc>H3 cells 841e25bffffffff, 841f565ffffffff, 841f56dffffffff</areaDesc>
+      <polygon>52.6627,18.5427 52.4586,18.4169 52.3009,18.6680 52.3469,19.0449 52.5508,19.1725 52.7089,18.9214 52.6627,18.5427</polygon><polygon>53.0221,18.4160 52.8191,18.2900 52.6627,18.5427 52.7089,18.9214 52.9117,19.0493 53.0686,18.7966 53.0221,18.4160</polygon><polygon>53.3793,18.2880 53.1773,18.1617 53.0221,18.4160 53.0686,18.7966 53.2704,18.9248 53.4260,18.6705 53.3793,18.2880</polygon>
     </area>
   </info>
 </alert>
