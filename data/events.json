@@ -4197,7 +4197,7 @@
     "GPS_L1": 0.2,
     "GPS_L2": 0.3,
     "GPS_L5": 0.1,
-    "GAL_E1": -0.1,
+    "GAL_E1": -0.0,
     "GAL_E5a": -0.6,
     "GAL_E5b": -0.5
    },
@@ -4216,7 +4216,7 @@
    "GPS_L1": 0.2,
    "GPS_L2": 0.3,
    "GPS_L5": 0.1,
-   "GAL_E1": -0.1,
+   "GAL_E1": -0.0,
    "GAL_E5a": -0.6,
    "GAL_E5b": -0.5
   },
@@ -4549,7 +4549,7 @@
     "GPS_L5": 0.2,
     "GAL_E1": 0.2,
     "GAL_E5a": -0.0,
-    "GAL_E5b": 0.0
+    "GAL_E5b": 0.1
    },
    "worst_5min": {
     "GPS_L1": 0.0,
@@ -4568,7 +4568,7 @@
    "GPS_L5": 0.2,
    "GAL_E1": 0.2,
    "GAL_E5a": -0.0,
-   "GAL_E5b": 0.0
+   "GAL_E5b": 0.1
   },
   "source": "air",
   "severity": "medium",
@@ -4610,7 +4610,7 @@
     "GPS_L5": 0.1,
     "GAL_E1": 0.3,
     "GAL_E5a": -0.1,
-    "GAL_E5b": -0.2
+    "GAL_E5b": -0.1
    },
    "worst_5min": {
     "GPS_L1": -0.3,
@@ -4629,7 +4629,7 @@
    "GPS_L5": 0.1,
    "GAL_E1": 0.3,
    "GAL_E5a": -0.1,
-   "GAL_E5b": -0.2
+   "GAL_E5b": -0.1
   },
   "source": "air",
   "severity": "medium",
@@ -4673,7 +4673,7 @@
     "GPS_L5": 0.1,
     "GAL_E1": 0.3,
     "GAL_E5a": -0.1,
-    "GAL_E5b": -0.2
+    "GAL_E5b": -0.1
    },
    "worst_5min": {
     "GPS_L1": -0.3,
@@ -4692,7 +4692,7 @@
    "GPS_L5": 0.1,
    "GAL_E1": 0.3,
    "GAL_E5a": -0.1,
-   "GAL_E5b": -0.2
+   "GAL_E5b": -0.1
   },
   "source": "air",
   "severity": "medium",
@@ -6296,6 +6296,34 @@
   },
   "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Biala Podlaska (45 km): all signals usable",
   "event_id": "EV-134",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-12-02T07:00:00Z",
+  "end": "2026-12-02T08:00:00Z",
+  "h3": [
+   "841f511ffffffff",
+   "841f517ffffffff"
+  ],
+  "air": {
+   "peak_pct": 33.3,
+   "cell_hours": 2,
+   "degraded_reports": 4,
+   "aircraft_n": 7,
+   "spoof": 0,
+   "last_hour_partial": false,
+   "alt_floor_ft": 33000,
+   "ok_below_max": 1
+  },
+  "station_id": "BPDL00POL",
+  "distance_km": 81,
+  "ground_check": {
+   "status": "no_data"
+  },
+  "source": "air",
+  "severity": "medium",
+  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 2 cell-hours); lowest affected aircraft FL330; ground station Biala Podlaska (81 km): no data yet for these hours",
+  "event_id": "EV-135",
   "duration_min": 60
  }
 ]
