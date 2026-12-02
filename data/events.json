@@ -1555,7 +1555,7 @@
     "GPS_L5": 0.1,
     "GAL_E1": -1.0,
     "GAL_E5a": -0.7,
-    "GAL_E5b": -0.7
+    "GAL_E5b": -0.6
    },
    "worst_5min": {
     "GPS_L1": -0.3,
@@ -1574,7 +1574,7 @@
    "GPS_L5": 0.1,
    "GAL_E1": -1.0,
    "GAL_E5a": -0.7,
-   "GAL_E5b": -0.7
+   "GAL_E5b": -0.6
   },
   "source": "air",
   "severity": "medium",
@@ -1681,7 +1681,7 @@
     "GAL_E5b": "usable"
    },
    "drops": {
-    "GPS_L1": 0.0,
+    "GPS_L1": 0.1,
     "GPS_L2": -0.1,
     "GPS_L5": 0.1,
     "GAL_E1": -0.9,
@@ -1700,7 +1700,7 @@
    "ground_events_1min": 0
   },
   "drop_db": {
-   "GPS_L1": 0.0,
+   "GPS_L1": 0.1,
    "GPS_L2": -0.1,
    "GPS_L5": 0.1,
    "GAL_E1": -0.9,
@@ -4548,7 +4548,7 @@
     "GPS_L2": 0.3,
     "GPS_L5": 0.2,
     "GAL_E1": 0.2,
-    "GAL_E5a": -0.0,
+    "GAL_E5a": 0.0,
     "GAL_E5b": 0.1
    },
    "worst_5min": {
@@ -4556,7 +4556,7 @@
     "GPS_L2": 0.1,
     "GPS_L5": 0.1,
     "GAL_E1": 0.1,
-    "GAL_E5a": -0.1,
+    "GAL_E5a": 0.0,
     "GAL_E5b": -0.1
    },
    "coverage": 1.0,
@@ -4567,7 +4567,7 @@
    "GPS_L2": 0.3,
    "GPS_L5": 0.2,
    "GAL_E1": 0.2,
-   "GAL_E5a": -0.0,
+   "GAL_E5a": 0.0,
    "GAL_E5b": 0.1
   },
   "source": "air",
@@ -4610,15 +4610,15 @@
     "GPS_L5": 0.1,
     "GAL_E1": 0.3,
     "GAL_E5a": -0.1,
-    "GAL_E5b": -0.1
+    "GAL_E5b": -0.0
    },
    "worst_5min": {
     "GPS_L1": -0.3,
     "GPS_L2": -0.1,
     "GPS_L5": 0.0,
     "GAL_E1": 0.0,
-    "GAL_E5a": -0.4,
-    "GAL_E5b": -0.5
+    "GAL_E5a": -0.3,
+    "GAL_E5b": -0.3
    },
    "coverage": 1.0,
    "ground_events_1min": 0
@@ -4629,7 +4629,7 @@
    "GPS_L5": 0.1,
    "GAL_E1": 0.3,
    "GAL_E5a": -0.1,
-   "GAL_E5b": -0.1
+   "GAL_E5b": -0.0
   },
   "source": "air",
   "severity": "medium",
@@ -4673,15 +4673,15 @@
     "GPS_L5": 0.1,
     "GAL_E1": 0.3,
     "GAL_E5a": -0.1,
-    "GAL_E5b": -0.1
+    "GAL_E5b": -0.0
    },
    "worst_5min": {
     "GPS_L1": -0.3,
     "GPS_L2": -0.1,
     "GPS_L5": 0.0,
     "GAL_E1": 0.0,
-    "GAL_E5a": -0.4,
-    "GAL_E5b": -0.5
+    "GAL_E5a": -0.3,
+    "GAL_E5b": -0.3
    },
    "coverage": 1.0,
    "ground_events_1min": 0
@@ -4692,7 +4692,7 @@
    "GPS_L5": 0.1,
    "GAL_E1": 0.3,
    "GAL_E5a": -0.1,
-   "GAL_E5b": -0.1
+   "GAL_E5b": -0.0
   },
   "source": "air",
   "severity": "medium",
@@ -6318,11 +6318,45 @@
   "station_id": "BPDL00POL",
   "distance_km": 81,
   "ground_check": {
-   "status": "no_data"
+   "status": "clean",
+   "bands": {
+    "GPS_L1": "usable",
+    "GPS_L2": "usable",
+    "GPS_L5": "usable",
+    "GAL_E1": "usable",
+    "GAL_E5a": "usable",
+    "GAL_E5b": "usable"
+   },
+   "drops": {
+    "GPS_L1": 0.2,
+    "GPS_L2": 0.3,
+    "GPS_L5": 0.2,
+    "GAL_E1": -0.7,
+    "GAL_E5a": -0.8,
+    "GAL_E5b": -0.8
+   },
+   "worst_5min": {
+    "GPS_L1": -0.2,
+    "GPS_L2": 0.1,
+    "GPS_L5": 0.1,
+    "GAL_E1": -1.2,
+    "GAL_E5a": -1.4,
+    "GAL_E5b": -1.1
+   },
+   "coverage": 1.0,
+   "ground_events_1min": 0
+  },
+  "drop_db": {
+   "GPS_L1": 0.2,
+   "GPS_L2": 0.3,
+   "GPS_L5": 0.2,
+   "GAL_E1": -0.7,
+   "GAL_E5a": -0.8,
+   "GAL_E5b": -0.8
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 2 cell-hours); lowest affected aircraft FL330; ground station Biala Podlaska (81 km): no data yet for these hours",
+  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 2 cell-hours); lowest affected aircraft FL330; ground station Biala Podlaska (81 km): all signals usable (no 5-min slot > 3 dB down)",
   "event_id": "EV-135",
   "duration_min": 60
  },
@@ -6338,7 +6372,7 @@
    "degraded_reports": 2,
    "aircraft_n": 5,
    "spoof": 0,
-   "last_hour_partial": true,
+   "last_hour_partial": false,
    "alt_floor_ft": 32050,
    "ok_below_max": 0
   },
@@ -6365,7 +6399,7 @@
    "degraded_reports": 2,
    "aircraft_n": 3,
    "spoof": 0,
-   "last_hour_partial": true,
+   "last_hour_partial": false,
    "alt_floor_ft": 14425,
    "ok_below_max": 0
   },
