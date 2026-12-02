@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
-  <identifier>GTL-e70c423975f83a70</identifier>
+  <identifier>GTL-40aef7b9a12cc6b9</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-11-30T23:33:52-00:00</sent>
+  <sent>2026-12-02T07:34:32-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -15,16 +15,16 @@
     <urgency>Past</urgency>
     <severity>Moderate</severity>
     <certainty>Possible</certainty>
-    <effective>2026-11-30T13:00:00-00:00</effective>
-    <expires>2026-11-30T15:00:00-00:00</expires>
+    <effective>2026-12-01T20:00:00-00:00</effective>
+    <expires>2026-12-01T22:00:00-00:00</expires>
     <senderName>GNSS Trust LT</senderName>
-    <headline>Possible GNSS spoofing 2026-11-30 13:00 UTC</headline>
-    <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Irbene (136 km): all signals usable Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <headline>Possible GNSS spoofing 2026-12-01 20:00 UTC</headline>
+    <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
     <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Treat reported positions as possibly false.</instruction>
     <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=spoofing</web>
     <area>
-      <areaDesc>H3 cells 841f601ffffffff</areaDesc>
-      <polygon>57.2980,23.7247 57.1150,23.5720 56.9595,23.8300 56.9863,24.2402 57.1690,24.3947 57.3251,24.1373 57.2980,23.7247</polygon>
+      <areaDesc>H3 cells 840891bffffffff</areaDesc>
+      <polygon>59.1872,19.8119 59.0067,19.6671 58.8652,19.9442 58.9036,20.3659 59.0837,20.5128 59.2259,20.2359 59.1872,19.8119</polygon>
     </area>
   </info>
 </alert>

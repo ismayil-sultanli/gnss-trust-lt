@@ -32,6 +32,38 @@
    "red_f1": 0.675,
    "cohen_kappa": 0.557,
    "note": "ours = our live collection only (partial UTC day, different receiver network and coverage circles); GPSJam = full day, ADS-B Exchange/airplanes.live feeders"
+  },
+  {
+   "day": "2026-11-30",
+   "cells_compared": 276,
+   "class_agreement_pct": 64.5,
+   "confusion_red": {
+    "tp": 60,
+    "fp": 38,
+    "fn": 8,
+    "tn": 170
+   },
+   "red_precision_pct": 61.2,
+   "red_recall_pct": 88.2,
+   "red_f1": 0.723,
+   "cohen_kappa": 0.609,
+   "note": "ours = our live collection only (partial UTC day, different receiver network and coverage circles); GPSJam = full day, ADS-B Exchange/airplanes.live feeders"
+  },
+  {
+   "day": "2026-12-01",
+   "cells_compared": 81,
+   "class_agreement_pct": 63.0,
+   "confusion_red": {
+    "tp": 6,
+    "fp": 4,
+    "fn": 4,
+    "tn": 67
+   },
+   "red_precision_pct": 60.0,
+   "red_recall_pct": 60.0,
+   "red_f1": 0.6,
+   "cohen_kappa": 0.544,
+   "note": "ours = our live collection only (partial UTC day, different receiver network and coverage circles); GPSJam = full day, ADS-B Exchange/airplanes.live feeders"
   }
  ]
 }

@@ -8,28 +8,28 @@
   "drop_db": {
    "GPS_L1": -9.6,
    "GPS_L2": -13.5,
-   "GPS_L5": -2.9,
+   "GPS_L5": -3.0,
    "GAL_E1": -11.3,
-   "GAL_E5a": -3.3,
+   "GAL_E5a": -3.2,
    "GAL_E5b": -3.2
   },
   "peak_drop_db": {
    "GPS_L1": -10.7,
    "GPS_L2": -13.7,
    "GPS_L5": -3.1,
-   "GAL_E1": -12.3,
+   "GAL_E1": -12.2,
    "GAL_E5a": -4.0,
-   "GAL_E5b": -4.0
+   "GAL_E5b": -4.1
   },
   "lost_lock": [],
   "status": {
    "GPS_L1": "unreliable",
    "GPS_L2": "unreliable",
-   "GPS_L5": "usable",
+   "GPS_L5": "degraded",
    "GAL_E1": "unreliable",
    "GAL_E5a": "degraded",
    "GAL_E5b": "degraded"
   },
-  "verdict": "GPS L1, GPS L2, Galileo E1 unreliable; Galileo E5a, Galileo E5b degraded; GPS L5 usable"
+  "verdict": "GPS L1, GPS L2, Galileo E1 unreliable; GPS L5, Galileo E5a, Galileo E5b degraded"
  }
 ]
