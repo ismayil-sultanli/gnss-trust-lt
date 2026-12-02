@@ -4,27 +4,41 @@
     <title>GNSS Trust LT — interference alerts (last 24 h)</title>
     <link>https://ismayil-sultanli.github.io/gnss-trust-lt/</link>
     <description>Automated GNSS interference and possible-spoofing alerts around Lithuania from open data. Not official warnings.</description>
-    <lastBuildDate>Wed, 02 Dec 2026 09:02:25 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 21:12:16 +0000</lastBuildDate>
+    <item>
+      <title>GNSS interference — medium — 2026-12-02 21:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-9e93bebaa4435ae5.xml</link>
+      <guid isPermaLink="false">GTL-9e93bebaa4435ae5</guid>
+      <pubDate>Wed, 02 Dec 2026 21:00:00 +0000</pubDate>
+      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL370; no ground reference station within 150 km</description>
+    </item>
+    <item>
+      <title>GNSS interference — medium — 2026-12-02 21:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-69c016dac406fb79.xml</link>
+      <guid isPermaLink="false">GTL-69c016dac406fb79</guid>
+      <pubDate>Wed, 02 Dec 2026 21:00:00 +0000</pubDate>
+      <description>Aircraft: GNSS degraded (peak 10 % of aircraft, 1 cell-hour); affected from FL101 up, 7 aircraft below stayed OK; no ground reference station within 150 km</description>
+    </item>
     <item>
       <title>GNSS interference — medium — 2026-12-02 08:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-5e3f6cf7b6fdf620.xml</link>
       <guid isPermaLink="false">GTL-5e3f6cf7b6fdf620</guid>
       <pubDate>Wed, 02 Dec 2026 08:00:00 +0000</pubDate>
-      <description>Aircraft: GNSS degraded (peak 20 % of aircraft, 1 cell-hour); lowest affected aircraft FL320; ground station Redzikowo (106 km): no data yet for these hours</description>
+      <description>Aircraft: GNSS degraded (peak 20 % of aircraft, 1 cell-hour); lowest affected aircraft FL320; ground station Redzikowo (106 km): all signals usable (no 5-min slot &gt; 3 dB down)</description>
     </item>
     <item>
       <title>GNSS interference — medium — 2026-12-02 08:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-1bbd312ded6a1e5e.xml</link>
       <guid isPermaLink="false">GTL-1bbd312ded6a1e5e</guid>
       <pubDate>Wed, 02 Dec 2026 08:00:00 +0000</pubDate>
-      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL144; ground station Vainode (98 km): no data yet for these hours</description>
+      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL144; ground station Vainode (98 km): all signals usable (no 5-min slot &gt; 3 dB down)</description>
     </item>
     <item>
       <title>Possible GNSS spoofing — medium — 2026-12-02 08:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-a1e86353ec7e5700.xml</link>
       <guid isPermaLink="false">GTL-a1e86353ec7e5700</guid>
       <pubDate>Wed, 02 Dec 2026 08:00:00 +0000</pubDate>
-      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Vainode (125 km): no data yet for this hour</description>
+      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Vainode (125 km): all signals usable</description>
     </item>
     <item>
       <title>GNSS interference — medium — 2026-12-02 07:00 UTC</title>
@@ -39,34 +53,6 @@
       <guid isPermaLink="false">GTL-10fd5e748d4c9683</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 +0000</pubDate>
       <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Biala Podlaska (45 km): all signals usable</description>
-    </item>
-    <item>
-      <title>Possible GNSS spoofing — medium — 2026-12-01 20:00 UTC</title>
-      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-40aef7b9a12cc6b9.xml</link>
-      <guid isPermaLink="false">GTL-40aef7b9a12cc6b9</guid>
-      <pubDate>Tue, 01 Dec 2026 20:00:00 +0000</pubDate>
-      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted</description>
-    </item>
-    <item>
-      <title>GNSS interference — medium — 2026-12-01 09:00 UTC</title>
-      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-85ecadf42762d2e5.xml</link>
-      <guid isPermaLink="false">GTL-85ecadf42762d2e5</guid>
-      <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
-      <description>Aircraft: GNSS degraded (peak 40 % of aircraft, 2 cell-hours); affected from FL034 up, 15 aircraft below stayed OK; no ground reference station within 150 km</description>
-    </item>
-    <item>
-      <title>GNSS interference — high — 2026-12-01 09:00 UTC</title>
-      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-188a27126eddf81c.xml</link>
-      <guid isPermaLink="false">GTL-188a27126eddf81c</guid>
-      <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
-      <description>Aircraft: GNSS degraded (peak 50 % of aircraft, 1 cell-hour); lowest affected aircraft FL190; ground station Redzikowo (144 km): all signals usable (no 5-min slot &gt; 3 dB down)</description>
-    </item>
-    <item>
-      <title>Possible GNSS spoofing — medium — 2026-12-01 09:00 UTC</title>
-      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-8f2c32541ba93a8a.xml</link>
-      <guid isPermaLink="false">GTL-8f2c32541ba93a8a</guid>
-      <pubDate>Tue, 01 Dec 2026 09:00:00 +0000</pubDate>
-      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Redzikowo (144 km): all signals usable</description>
     </item>
   </channel>
 </rss>
