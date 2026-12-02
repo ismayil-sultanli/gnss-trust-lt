@@ -2,7 +2,7 @@
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
   <identifier>GTL-9e93bebaa4435ae5</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-12-02T21:12:16-00:00</sent>
+  <sent>2026-12-02T21:27:19-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -19,7 +19,7 @@
     <expires>2026-12-02T23:00:00-00:00</expires>
     <senderName>GNSS Trust LT</senderName>
     <headline>GNSS interference 2026-12-02 21:00 UTC</headline>
-    <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL370; no ground reference station within 150 km Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
+    <description>Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); affected from FL370 up, 2 aircraft below stayed OK; no ground reference station within 150 km Source: air data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
     <instruction>Do not rely on satellite positioning alone in this area; cross-check with other means. Prefer receivers that can use Galileo E5a/E5b or GPS L5.</instruction>
     <web>https://ismayil-sultanli.github.io/gnss-trust-lt/web/#event=EV-139</web>
     <area>

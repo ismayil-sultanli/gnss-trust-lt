@@ -6509,47 +6509,22 @@
    "841e241ffffffff"
   ],
   "air": {
-   "peak_pct": 33.3,
+   "peak_pct": 25.0,
    "cell_hours": 1,
    "degraded_reports": 2,
-   "aircraft_n": 3,
+   "aircraft_n": 4,
    "spoof": 0,
    "last_hour_partial": true,
-   "alt_floor_ft": 37000,
-   "ok_below_max": 1
+   "alt_floor_ft": 36975,
+   "ok_below_max": 2
   },
   "ground_check": {
    "status": "no_station"
   },
   "source": "air",
   "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL370; no ground reference station within 150 km",
+  "verdict": "Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); affected from FL370 up, 2 aircraft below stayed OK; no ground reference station within 150 km",
   "event_id": "EV-139",
-  "duration_min": 60
- },
- {
-  "start": "2026-12-02T21:00:00Z",
-  "end": "2026-12-02T22:00:00Z",
-  "h3": [
-   "841f523ffffffff"
-  ],
-  "air": {
-   "peak_pct": 10.0,
-   "cell_hours": 1,
-   "degraded_reports": 2,
-   "aircraft_n": 10,
-   "spoof": 0,
-   "last_hour_partial": true,
-   "alt_floor_ft": 10100,
-   "ok_below_max": 7
-  },
-  "ground_check": {
-   "status": "no_station"
-  },
-  "source": "air",
-  "severity": "medium",
-  "verdict": "Aircraft: GNSS degraded (peak 10 % of aircraft, 1 cell-hour); affected from FL101 up, 7 aircraft below stayed OK; no ground reference station within 150 km",
-  "event_id": "EV-140",
   "duration_min": 60
  }
 ]
