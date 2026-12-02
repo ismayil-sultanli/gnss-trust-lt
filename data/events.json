@@ -4734,11 +4734,11 @@
     "GPS_L1": 0.1,
     "GPS_L2": 0.1,
     "GPS_L5": 0.1,
-    "GAL_E1": 0.5,
+    "GAL_E1": 0.6,
     "GAL_E5a": 0.1,
-    "GAL_E5b": 0.1,
-    "GAL_E6": -0.0,
-    "EGNOS_L1": -0.0
+    "GAL_E5b": 0.2,
+    "GAL_E6": 0.0,
+    "EGNOS_L1": 0.0
    },
    "worst_5min": {
     "GPS_L1": -0.2,
@@ -4757,11 +4757,11 @@
    "GPS_L1": 0.1,
    "GPS_L2": 0.1,
    "GPS_L5": 0.1,
-   "GAL_E1": 0.5,
+   "GAL_E1": 0.6,
    "GAL_E5a": 0.1,
-   "GAL_E5b": 0.1,
-   "GAL_E6": -0.0,
-   "EGNOS_L1": -0.0
+   "GAL_E5b": 0.2,
+   "GAL_E6": 0.0,
+   "EGNOS_L1": 0.0
   },
   "source": "air",
   "severity": "medium",
