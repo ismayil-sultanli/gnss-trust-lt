@@ -4,7 +4,14 @@
     <title>GNSS Trust LT — interference alerts (last 24 h)</title>
     <link>https://ismayil-sultanli.github.io/gnss-trust-lt/</link>
     <description>Automated GNSS interference and possible-spoofing alerts around Lithuania from open data. Not official warnings.</description>
-    <lastBuildDate>Thu, 03 Dec 2026 10:45:13 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 11:00:09 +0000</lastBuildDate>
+    <item>
+      <title>GNSS interference — medium — 2026-12-03 10:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-d79b791b7535de14.xml</link>
+      <guid isPermaLink="false">GTL-d79b791b7535de14</guid>
+      <pubDate>Thu, 03 Dec 2026 10:00:00 +0000</pubDate>
+      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL360; ground station Redzikowo (61 km): no data yet for these hours</description>
+    </item>
     <item>
       <title>GNSS interference — medium — 2026-12-02 21:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-9e93bebaa4435ae5.xml</link>

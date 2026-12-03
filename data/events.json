@@ -6526,5 +6526,32 @@
   "verdict": "Aircraft: GNSS degraded (peak 25 % of aircraft, 1 cell-hour); affected from FL370 up, 2 aircraft below stayed OK; no ground reference station within 150 km",
   "event_id": "EV-139",
   "duration_min": 60
+ },
+ {
+  "start": "2026-12-03T10:00:00Z",
+  "end": "2026-12-03T11:00:00Z",
+  "h3": [
+   "841f0d3ffffffff"
+  ],
+  "air": {
+   "peak_pct": 33.3,
+   "cell_hours": 1,
+   "degraded_reports": 2,
+   "aircraft_n": 3,
+   "spoof": 0,
+   "last_hour_partial": true,
+   "alt_floor_ft": 36000,
+   "ok_below_max": 1
+  },
+  "station_id": "REDZ00POL",
+  "distance_km": 61,
+  "ground_check": {
+   "status": "no_data"
+  },
+  "source": "air",
+  "severity": "medium",
+  "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL360; ground station Redzikowo (61 km): no data yet for these hours",
+  "event_id": "EV-140",
+  "duration_min": 60
  }
 ]
