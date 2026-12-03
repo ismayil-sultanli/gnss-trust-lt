@@ -6539,7 +6539,7 @@
    "degraded_reports": 2,
    "aircraft_n": 3,
    "spoof": 0,
-   "last_hour_partial": true,
+   "last_hour_partial": false,
    "alt_floor_ft": 36000,
    "ok_below_max": 1
   },
