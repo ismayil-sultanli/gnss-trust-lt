@@ -4,13 +4,41 @@
     <title>GNSS Trust LT — interference alerts (last 24 h)</title>
     <link>https://ismayil-sultanli.github.io/gnss-trust-lt/</link>
     <description>Automated GNSS interference and possible-spoofing alerts around Lithuania from open data. Not official warnings.</description>
-    <lastBuildDate>Thu, 03 Dec 2026 23:11:57 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 23:27:04 +0000</lastBuildDate>
+    <item>
+      <title>Possible GNSS spoofing — medium — 2026-12-03 23:00 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-cea69baad4a1f551.xml</link>
+      <guid isPermaLink="false">GTL-cea69baad4a1f551</guid>
+      <pubDate>Thu, 03 Dec 2026 23:00:00 +0000</pubDate>
+      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Vainode (105 km): no data yet for this hour</description>
+    </item>
     <item>
       <title>GNSS interference — medium — 2026-12-03 10:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-d79b791b7535de14.xml</link>
       <guid isPermaLink="false">GTL-d79b791b7535de14</guid>
       <pubDate>Thu, 03 Dec 2026 10:00:00 +0000</pubDate>
-      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL360; ground station Redzikowo (61 km): no data yet for these hours</description>
+      <description>Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL360; ground station Redzikowo (61 km): all signals usable (no 5-min slot &gt; 3 dB down)</description>
+    </item>
+    <item>
+      <title>GNSS interference — high — 2026-12-03 09:59 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-475323068f19c50d.xml</link>
+      <guid isPermaLink="false">GTL-475323068f19c50d</guid>
+      <pubDate>Thu, 03 Dec 2026 09:59:00 +0000</pubDate>
+      <description>Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Kuressaare</description>
+    </item>
+    <item>
+      <title>GNSS interference — high — 2026-12-03 09:59 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-fe3e6d9beb9cb266.xml</link>
+      <guid isPermaLink="false">GTL-fe3e6d9beb9cb266</guid>
+      <pubDate>Thu, 03 Dec 2026 09:59:00 +0000</pubDate>
+      <description>Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Suurupi</description>
+    </item>
+    <item>
+      <title>GNSS interference — high — 2026-12-03 09:59 UTC</title>
+      <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-ec7630c9a37566fe.xml</link>
+      <guid isPermaLink="false">GTL-ec7630c9a37566fe</guid>
+      <pubDate>Thu, 03 Dec 2026 09:59:00 +0000</pubDate>
+      <description>Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Toravere</description>
     </item>
   </channel>
 </rss>
