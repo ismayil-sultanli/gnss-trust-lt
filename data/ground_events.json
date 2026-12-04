@@ -2,14 +2,14 @@
  {
   "station_id": "KURE00EST",
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-03T23:00:00Z",
-  "duration_min": 781,
+  "end": "2026-12-04T00:00:00Z",
+  "duration_min": 841,
   "severity": "high",
   "drop_db": {
    "GPS_L1": -0.0,
    "GPS_L2": -0.0,
    "GPS_L5": -0.1,
-   "GAL_E1": -0.0,
+   "GAL_E1": -0.1,
    "GAL_E5a": -0.1,
    "GAL_E5b": -0.2,
    "GAL_E6": null
@@ -73,8 +73,8 @@
  {
   "station_id": "SUR400EST",
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-03T23:00:00Z",
-  "duration_min": 781,
+  "end": "2026-12-04T00:00:00Z",
+  "duration_min": 841,
   "severity": "high",
   "drop_db": {
    "GPS_L1": 0.0,
@@ -111,11 +111,11 @@
  {
   "station_id": "TOR300EST",
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-03T23:00:00Z",
-  "duration_min": 781,
+  "end": "2026-12-04T00:00:00Z",
+  "duration_min": 841,
   "severity": "high",
   "drop_db": {
-   "GPS_L1": -0.1,
+   "GPS_L1": -0.0,
    "GPS_L2": -0.0,
    "GPS_L5": -0.1,
    "GAL_E1": -0.0,

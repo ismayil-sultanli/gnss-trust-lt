@@ -6529,7 +6529,7 @@
  },
  {
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-03T23:00:00Z",
+  "end": "2026-12-04T00:00:00Z",
   "source": "ground",
   "station_id": "KURE00EST",
   "h3": [
@@ -6540,7 +6540,7 @@
    "GPS_L1": -0.0,
    "GPS_L2": -0.0,
    "GPS_L5": -0.1,
-   "GAL_E1": -0.0,
+   "GAL_E1": -0.1,
    "GAL_E5a": -0.1,
    "GAL_E5b": -0.2,
    "GAL_E6": null
@@ -6566,14 +6566,14 @@
   "lost_lock": [
    "GAL_E6"
   ],
-  "duration_min": 781,
+  "duration_min": 841,
   "air_daily": null,
   "verdict": "Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Kuressaare",
   "event_id": "EV-140"
  },
  {
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-03T23:00:00Z",
+  "end": "2026-12-04T00:00:00Z",
   "source": "ground",
   "station_id": "SUR400EST",
   "h3": [
@@ -6610,14 +6610,14 @@
   "lost_lock": [
    "GAL_E6"
   ],
-  "duration_min": 781,
+  "duration_min": 841,
   "air_daily": null,
   "verdict": "Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Suurupi",
   "event_id": "EV-141"
  },
  {
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-03T23:00:00Z",
+  "end": "2026-12-04T00:00:00Z",
   "source": "ground",
   "station_id": "TOR300EST",
   "h3": [
@@ -6625,7 +6625,7 @@
   ],
   "severity": "high",
   "drop_db": {
-   "GPS_L1": -0.1,
+   "GPS_L1": -0.0,
    "GPS_L2": -0.0,
    "GPS_L5": -0.1,
    "GAL_E1": -0.0,
@@ -6654,7 +6654,7 @@
   "lost_lock": [
    "GAL_E6"
   ],
-  "duration_min": 781,
+  "duration_min": 841,
   "air_daily": null,
   "verdict": "Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Toravere",
   "event_id": "EV-142"
@@ -6750,6 +6750,22 @@
   },
   "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Vainode (105 km): all signals usable",
   "event_id": "EV-145",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-12-04T00:00:00Z",
+  "end": "2026-12-04T01:00:00Z",
+  "source": "air",
+  "type": "spoofing",
+  "h3": [
+   "84089b5ffffffff"
+  ],
+  "severity": "medium",
+  "air": {
+   "spoof_aircraft": 1
+  },
+  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Suurupi (50 km): no data yet for this hour",
+  "event_id": "EV-146",
   "duration_min": 60
  }
 ]
