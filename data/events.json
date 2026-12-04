@@ -4734,14 +4734,14 @@
     "GPS_L1": 0.1,
     "GPS_L2": 0.1,
     "GPS_L5": 0.1,
-    "GAL_E1": 0.5,
+    "GAL_E1": 0.6,
     "GAL_E5a": 0.1,
-    "GAL_E5b": 0.1,
-    "GAL_E6": -0.0,
+    "GAL_E5b": 0.2,
+    "GAL_E6": 0.0,
     "EGNOS_L1": 0.0
    },
    "worst_5min": {
-    "GPS_L1": -0.3,
+    "GPS_L1": -0.2,
     "GPS_L2": 0.0,
     "GPS_L5": 0.0,
     "GAL_E1": 0.3,
@@ -4757,10 +4757,10 @@
    "GPS_L1": 0.1,
    "GPS_L2": 0.1,
    "GPS_L5": 0.1,
-   "GAL_E1": 0.5,
+   "GAL_E1": 0.6,
    "GAL_E5a": 0.1,
-   "GAL_E5b": 0.1,
-   "GAL_E6": -0.0,
+   "GAL_E5b": 0.2,
+   "GAL_E6": 0.0,
    "EGNOS_L1": 0.0
   },
   "source": "air",
@@ -6821,7 +6821,7 @@
    "degraded_reports": 2,
    "aircraft_n": 3,
    "spoof": 0,
-   "last_hour_partial": true,
+   "last_hour_partial": false,
    "alt_floor_ft": 28050,
    "ok_below_max": 1
   },
@@ -6840,6 +6840,33 @@
   "start": "2026-12-04T07:00:00Z",
   "end": "2026-12-04T08:00:00Z",
   "h3": [
+   "841f511ffffffff"
+  ],
+  "air": {
+   "peak_pct": 20.0,
+   "cell_hours": 1,
+   "degraded_reports": 2,
+   "aircraft_n": 5,
+   "spoof": 0,
+   "last_hour_partial": false,
+   "alt_floor_ft": 32975,
+   "ok_below_max": 0
+  },
+  "station_id": "SWKI00POL",
+  "distance_km": 111,
+  "ground_check": {
+   "status": "no_data"
+  },
+  "source": "air",
+  "severity": "medium",
+  "verdict": "Aircraft: GNSS degraded (peak 20 % of aircraft, 1 cell-hour); lowest affected aircraft FL330; ground station Suwalki (111 km): no data yet for these hours",
+  "event_id": "EV-149",
+  "duration_min": 60
+ },
+ {
+  "start": "2026-12-04T07:00:00Z",
+  "end": "2026-12-04T08:00:00Z",
+  "h3": [
    "841f745ffffffff"
   ],
   "air": {
@@ -6848,7 +6875,7 @@
    "degraded_reports": 2,
    "aircraft_n": 3,
    "spoof": 0,
-   "last_hour_partial": true,
+   "last_hour_partial": false,
    "alt_floor_ft": 35000,
    "ok_below_max": 0
   },
@@ -6858,7 +6885,7 @@
   "source": "air",
   "severity": "medium",
   "verdict": "Aircraft: GNSS degraded (peak 33 % of aircraft, 1 cell-hour); lowest affected aircraft FL350; no ground reference station within 150 km",
-  "event_id": "EV-149",
+  "event_id": "EV-150",
   "duration_min": 60
  }
 ]
