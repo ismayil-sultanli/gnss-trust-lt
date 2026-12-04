@@ -4414,7 +4414,7 @@
     "GPS_L1": 0.2,
     "GPS_L2": 0.2,
     "GPS_L5": 0.1,
-    "GAL_E1": -0.4,
+    "GAL_E1": -0.5,
     "GAL_E5a": -0.9,
     "GAL_E5b": -0.8,
     "GAL_E6": -0.9
@@ -4435,7 +4435,7 @@
    "GPS_L1": 0.2,
    "GPS_L2": 0.2,
    "GPS_L5": 0.1,
-   "GAL_E1": -0.4,
+   "GAL_E1": -0.5,
    "GAL_E5a": -0.9,
    "GAL_E5b": -0.8,
    "GAL_E6": -0.9
@@ -6529,7 +6529,7 @@
  },
  {
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-04T06:00:00Z",
+  "end": "2026-12-04T07:00:00Z",
   "source": "ground",
   "station_id": "KURE00EST",
   "h3": [
@@ -6566,7 +6566,7 @@
   "lost_lock": [
    "GAL_E6"
   ],
-  "duration_min": 1201,
+  "duration_min": 1261,
   "air_daily": {
    "source": "GPSJam",
    "day": "2026-12-03",
@@ -6578,7 +6578,7 @@
  },
  {
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-04T06:00:00Z",
+  "end": "2026-12-04T07:00:00Z",
   "source": "ground",
   "station_id": "SUR400EST",
   "h3": [
@@ -6615,7 +6615,7 @@
   "lost_lock": [
    "GAL_E6"
   ],
-  "duration_min": 1201,
+  "duration_min": 1261,
   "air_daily": {
    "source": "GPSJam",
    "day": "2026-12-03",
@@ -6627,7 +6627,7 @@
  },
  {
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-04T06:00:00Z",
+  "end": "2026-12-04T07:00:00Z",
   "source": "ground",
   "station_id": "TOR300EST",
   "h3": [
@@ -6638,7 +6638,7 @@
    "GPS_L1": -0.1,
    "GPS_L2": -0.1,
    "GPS_L5": -0.1,
-   "GAL_E1": -0.1,
+   "GAL_E1": -0.0,
    "GAL_E5a": -0.1,
    "GAL_E5b": -0.1,
    "GAL_E6": null
@@ -6664,7 +6664,7 @@
   "lost_lock": [
    "GAL_E6"
   ],
-  "duration_min": 1201,
+  "duration_min": 1261,
   "air_daily": {
    "source": "GPSJam",
    "day": "2026-12-03",
@@ -6787,15 +6787,16 @@
   "start": "2026-12-04T06:00:00Z",
   "end": "2026-12-04T07:00:00Z",
   "h3": [
+   "841f293ffffffff",
    "841f297ffffffff"
   ],
   "air": {
    "peak_pct": 50.0,
-   "cell_hours": 1,
-   "degraded_reports": 3,
-   "aircraft_n": 4,
+   "cell_hours": 2,
+   "degraded_reports": 5,
+   "aircraft_n": 7,
    "spoof": 0,
-   "last_hour_partial": true,
+   "last_hour_partial": false,
    "alt_floor_ft": 35000,
    "ok_below_max": 0
   },
@@ -6804,7 +6805,7 @@
   },
   "source": "air",
   "severity": "high",
-  "verdict": "Aircraft: GNSS degraded (peak 50 % of aircraft, 1 cell-hour); lowest affected aircraft FL350; no ground reference station within 150 km",
+  "verdict": "Aircraft: GNSS degraded (peak 50 % of aircraft, 2 cell-hours); lowest affected aircraft FL350; no ground reference station within 150 km",
   "event_id": "EV-147",
   "duration_min": 60
  }
