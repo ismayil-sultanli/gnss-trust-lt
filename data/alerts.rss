@@ -4,20 +4,20 @@
     <title>GNSS Trust LT — interference alerts (last 24 h)</title>
     <link>https://ismayil-sultanli.github.io/gnss-trust-lt/</link>
     <description>Automated GNSS interference and possible-spoofing alerts around Lithuania from open data. Not official warnings.</description>
-    <lastBuildDate>Thu, 03 Dec 2026 23:55:48 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:10:04 +0000</lastBuildDate>
     <item>
       <title>Possible GNSS spoofing — medium — 2026-12-03 23:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-5b57d558d26ef75d.xml</link>
       <guid isPermaLink="false">GTL-5b57d558d26ef75d</guid>
       <pubDate>Thu, 03 Dec 2026 23:00:00 +0000</pubDate>
-      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Vainode (144 km): no data yet for this hour</description>
+      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Vainode (144 km): all signals usable</description>
     </item>
     <item>
       <title>Possible GNSS spoofing — medium — 2026-12-03 23:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-cea69baad4a1f551.xml</link>
       <guid isPermaLink="false">GTL-cea69baad4a1f551</guid>
       <pubDate>Thu, 03 Dec 2026 23:00:00 +0000</pubDate>
-      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Vainode (105 km): no data yet for this hour</description>
+      <description>Possible GNSS spoofing: 1 aircraft reported an impossible position jump (&gt; 1,200 km/h) — treat satellite positions here as untrusted; ground station Vainode (105 km): all signals usable</description>
     </item>
     <item>
       <title>GNSS interference — medium — 2026-12-03 10:00 UTC</title>

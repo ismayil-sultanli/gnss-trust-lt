@@ -6732,7 +6732,7 @@
   "air": {
    "spoof_aircraft": 1
   },
-  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Vainode (144 km): no data yet for this hour",
+  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Vainode (144 km): all signals usable",
   "event_id": "EV-144",
   "duration_min": 60
  },
@@ -6748,7 +6748,7 @@
   "air": {
    "spoof_aircraft": 1
   },
-  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Vainode (105 km): no data yet for this hour",
+  "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Vainode (105 km): all signals usable",
   "event_id": "EV-145",
   "duration_min": 60
  }
