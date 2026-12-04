@@ -4,7 +4,7 @@
     <title>GNSS Trust LT — interference alerts (last 24 h)</title>
     <link>https://ismayil-sultanli.github.io/gnss-trust-lt/</link>
     <description>Automated GNSS interference and possible-spoofing alerts around Lithuania from open data. Not official warnings.</description>
-    <lastBuildDate>Fri, 04 Dec 2026 00:24:32 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:39:58 +0000</lastBuildDate>
     <item>
       <title>Possible GNSS spoofing — medium — 2026-12-04 00:00 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-9bd23487ac176eac.xml</link>
@@ -38,21 +38,21 @@
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-475323068f19c50d.xml</link>
       <guid isPermaLink="false">GTL-475323068f19c50d</guid>
       <pubDate>Thu, 03 Dec 2026 09:59:00 +0000</pubDate>
-      <description>Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Kuressaare</description>
+      <description>Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Kuressaare; daily air map (GPSJam) 2026-12-03: 3 red cells within 150 km (other days 2–19; interference in the area is recurring)</description>
     </item>
     <item>
       <title>GNSS interference — high — 2026-12-03 09:59 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-fe3e6d9beb9cb266.xml</link>
       <guid isPermaLink="false">GTL-fe3e6d9beb9cb266</guid>
       <pubDate>Thu, 03 Dec 2026 09:59:00 +0000</pubDate>
-      <description>Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Suurupi</description>
+      <description>Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Suurupi; daily air map (GPSJam) 2026-12-03: 6 red cells within 150 km (other days 3–10; interference in the area is recurring)</description>
     </item>
     <item>
       <title>GNSS interference — high — 2026-12-03 09:59 UTC</title>
       <link>https://ismayil-sultanli.github.io/gnss-trust-lt/data/alerts/cap/GTL-ec7630c9a37566fe.xml</link>
       <guid isPermaLink="false">GTL-ec7630c9a37566fe</guid>
       <pubDate>Thu, 03 Dec 2026 09:59:00 +0000</pubDate>
-      <description>Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Toravere</description>
+      <description>Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Toravere; daily air map (GPSJam) 2026-12-03: 8 red cells within 150 km (other days 5–12; interference in the area is recurring)</description>
     </item>
   </channel>
 </rss>

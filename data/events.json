@@ -40,7 +40,7 @@
    "red_cells_150km": 14,
    "cells_150km": 30
   },
-  "verdict": "GPS L1, GPS L2, Galileo E1 unreliable; GPS L5, Galileo E5a, Galileo E5b degraded — ground station Redzikowo; daily air map (GPSJam) 2026-11-23: 14 red cells within 150 km (other days 5–16; interference in the area is recurring)",
+  "verdict": "GPS L1, GPS L2, Galileo E1 unreliable; GPS L5, Galileo E5a, Galileo E5b degraded — ground station Redzikowo; daily air map (GPSJam) 2026-11-23: 14 red cells within 150 km (other days 3–16; interference in the area is recurring)",
   "event_id": "EV-001"
  },
  {
@@ -6567,8 +6567,13 @@
    "GAL_E6"
   ],
   "duration_min": 841,
-  "air_daily": null,
-  "verdict": "Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Kuressaare",
+  "air_daily": {
+   "source": "GPSJam",
+   "day": "2026-12-03",
+   "red_cells_150km": 3,
+   "cells_150km": 49
+  },
+  "verdict": "Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Kuressaare; daily air map (GPSJam) 2026-12-03: 3 red cells within 150 km (other days 2–19; interference in the area is recurring)",
   "event_id": "EV-140"
  },
  {
@@ -6611,8 +6616,13 @@
    "GAL_E6"
   ],
   "duration_min": 841,
-  "air_daily": null,
-  "verdict": "Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Suurupi",
+  "air_daily": {
+   "source": "GPSJam",
+   "day": "2026-12-03",
+   "red_cells_150km": 6,
+   "cells_150km": 25
+  },
+  "verdict": "Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Suurupi; daily air map (GPSJam) 2026-12-03: 6 red cells within 150 km (other days 3–10; interference in the area is recurring)",
   "event_id": "EV-141"
  },
  {
@@ -6655,8 +6665,13 @@
    "GAL_E6"
   ],
   "duration_min": 841,
-  "air_daily": null,
-  "verdict": "Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Toravere",
+  "air_daily": {
+   "source": "GPSJam",
+   "day": "2026-12-03",
+   "red_cells_150km": 8,
+   "cells_150km": 39
+  },
+  "verdict": "Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Toravere; daily air map (GPSJam) 2026-12-03: 8 red cells within 150 km (other days 5–12; interference in the area is recurring)",
   "event_id": "EV-142"
  },
  {
