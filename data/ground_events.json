@@ -2,25 +2,25 @@
  {
   "station_id": "KURE00EST",
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-04T10:00:00Z",
-  "duration_min": 1441,
+  "end": "2026-12-06T00:00:00Z",
+  "duration_min": 3721,
   "severity": "high",
   "drop_db": {
    "GPS_L1": -0.1,
-   "GPS_L2": -0.1,
+   "GPS_L2": -0.0,
    "GPS_L5": -0.1,
    "GAL_E1": -0.1,
    "GAL_E5a": -0.1,
-   "GAL_E5b": -0.2,
+   "GAL_E5b": -0.1,
    "GAL_E6": null
   },
   "peak_drop_db": {
    "GPS_L1": -1.6,
    "GPS_L2": -1.9,
    "GPS_L5": -2.3,
-   "GAL_E1": -1.7,
-   "GAL_E5a": -1.7,
-   "GAL_E5b": -1.8,
+   "GAL_E1": -1.8,
+   "GAL_E5a": -1.8,
+   "GAL_E5b": -1.9,
    "GAL_E6": null
   },
   "lost_lock": [
@@ -73,16 +73,16 @@
  {
   "station_id": "SUR400EST",
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-04T10:00:00Z",
-  "duration_min": 1441,
+  "end": "2026-12-06T00:00:00Z",
+  "duration_min": 3721,
   "severity": "high",
   "drop_db": {
-   "GPS_L1": -0.0,
+   "GPS_L1": -0.1,
    "GPS_L2": -0.0,
    "GPS_L5": -0.1,
    "GAL_E1": -0.0,
    "GAL_E5a": -0.1,
-   "GAL_E5b": -0.2,
+   "GAL_E5b": -0.1,
    "GAL_E6": null
   },
   "peak_drop_db": {
@@ -90,8 +90,8 @@
    "GPS_L2": -1.6,
    "GPS_L5": -2.2,
    "GAL_E1": -1.6,
-   "GAL_E5a": -1.7,
-   "GAL_E5b": -1.6,
+   "GAL_E5a": -1.9,
+   "GAL_E5b": -1.8,
    "GAL_E6": null
   },
   "lost_lock": [
@@ -107,6 +107,39 @@
    "GAL_E6": "unreliable"
   },
   "verdict": "Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable"
+ },
+ {
+  "station_id": "SWKI00POL",
+  "start": "2026-12-04T12:18:00Z",
+  "end": "2026-12-04T12:22:00Z",
+  "duration_min": 4,
+  "severity": "medium",
+  "drop_db": {
+   "GPS_L1": -5.8,
+   "GPS_L2": -9.5,
+   "GPS_L5": -1.4,
+   "GAL_E1": -5.1,
+   "GAL_E5a": -0.9,
+   "GAL_E5b": -2.4
+  },
+  "peak_drop_db": {
+   "GPS_L1": -9.9,
+   "GPS_L2": -12.0,
+   "GPS_L5": -2.5,
+   "GAL_E1": -8.6,
+   "GAL_E5a": -2.7,
+   "GAL_E5b": -5.5
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "degraded",
+   "GPS_L2": "unreliable",
+   "GPS_L5": "usable",
+   "GAL_E1": "degraded",
+   "GAL_E5a": "usable",
+   "GAL_E5b": "usable"
+  },
+  "verdict": "GPS L2 unreliable; GPS L1, Galileo E1 degraded; GPS L5, Galileo E5a, Galileo E5b usable"
  },
  {
   "station_id": "TOR300EST",
@@ -145,5 +178,401 @@
    "GAL_E6": "unreliable"
   },
   "verdict": "Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable"
+ },
+ {
+  "station_id": "VAIN00LVA",
+  "start": "2026-12-04T21:07:00Z",
+  "end": "2026-12-04T21:11:00Z",
+  "duration_min": 4,
+  "severity": "low",
+  "drop_db": {
+   "GPS_L1": -1.1,
+   "GPS_L2": -3.0,
+   "GPS_L5": -8.6,
+   "GAL_E1": -1.2,
+   "GAL_E5a": -8.6,
+   "GAL_E5b": -5.7,
+   "GAL_E6": -2.6
+  },
+  "peak_drop_db": {
+   "GPS_L1": -2.0,
+   "GPS_L2": -3.4,
+   "GPS_L5": -9.4,
+   "GAL_E1": -2.6,
+   "GAL_E5a": -9.3,
+   "GAL_E5b": -6.4,
+   "GAL_E6": -3.6
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "usable",
+   "GPS_L2": "degraded",
+   "GPS_L5": "unreliable",
+   "GAL_E1": "usable",
+   "GAL_E5a": "unreliable",
+   "GAL_E5b": "degraded",
+   "GAL_E6": "usable"
+  },
+  "verdict": "GPS L5, Galileo E5a unreliable; GPS L2, Galileo E5b degraded; GPS L1, Galileo E1, Galileo E6 usable"
+ },
+ {
+  "station_id": "VAIN00LVA",
+  "start": "2026-12-04T21:25:00Z",
+  "end": "2026-12-04T21:34:00Z",
+  "duration_min": 9,
+  "severity": "low",
+  "drop_db": {
+   "GPS_L1": -2.6,
+   "GPS_L2": -3.5,
+   "GPS_L5": -7.0,
+   "GAL_E1": -2.4,
+   "GAL_E5a": -6.9,
+   "GAL_E5b": -4.7,
+   "GAL_E6": -3.2
+  },
+  "peak_drop_db": {
+   "GPS_L1": -3.8,
+   "GPS_L2": -4.9,
+   "GPS_L5": -9.6,
+   "GAL_E1": -3.8,
+   "GAL_E5a": -9.5,
+   "GAL_E5b": -6.6,
+   "GAL_E6": -4.8
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "usable",
+   "GPS_L2": "degraded",
+   "GPS_L5": "unreliable",
+   "GAL_E1": "usable",
+   "GAL_E5a": "unreliable",
+   "GAL_E5b": "degraded",
+   "GAL_E6": "degraded"
+  },
+  "verdict": "GPS L5, Galileo E5a unreliable; GPS L2, Galileo E5b, Galileo E6 degraded; GPS L1, Galileo E1 usable"
+ },
+ {
+  "station_id": "VAIN00LVA",
+  "start": "2026-12-04T21:37:00Z",
+  "end": "2026-12-04T22:10:00Z",
+  "duration_min": 33,
+  "severity": "high",
+  "drop_db": {
+   "GPS_L1": -3.9,
+   "GPS_L2": -5.0,
+   "GPS_L5": -9.9,
+   "GAL_E1": -4.0,
+   "GAL_E5a": -9.9,
+   "GAL_E5b": -6.8,
+   "GAL_E6": -4.7
+  },
+  "peak_drop_db": {
+   "GPS_L1": -8.6,
+   "GPS_L2": -10.2,
+   "GPS_L5": -16.8,
+   "GAL_E1": -8.5,
+   "GAL_E5a": -17.2,
+   "GAL_E5b": -13.7,
+   "GAL_E6": -10.1
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "degraded",
+   "GPS_L2": "degraded",
+   "GPS_L5": "unreliable",
+   "GAL_E1": "degraded",
+   "GAL_E5a": "unreliable",
+   "GAL_E5b": "unreliable",
+   "GAL_E6": "degraded"
+  },
+  "verdict": "GPS L5, Galileo E5a, Galileo E5b unreliable; GPS L1, GPS L2, Galileo E1, Galileo E6 degraded"
+ },
+ {
+  "station_id": "VAIN00LVA",
+  "start": "2026-12-04T22:18:00Z",
+  "end": "2026-12-04T23:00:00Z",
+  "duration_min": 42,
+  "severity": "high",
+  "drop_db": {
+   "GPS_L1": -4.5,
+   "GPS_L2": -6.5,
+   "GPS_L5": -12.0,
+   "GAL_E1": -4.4,
+   "GAL_E5a": -11.6,
+   "GAL_E5b": -8.4,
+   "GAL_E6": -6.3
+  },
+  "peak_drop_db": {
+   "GPS_L1": -9.4,
+   "GPS_L2": -10.7,
+   "GPS_L5": -15.4,
+   "GAL_E1": -9.3,
+   "GAL_E5a": -14.5,
+   "GAL_E5b": -11.8,
+   "GAL_E6": -8.9
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "degraded",
+   "GPS_L2": "unreliable",
+   "GPS_L5": "unreliable",
+   "GAL_E1": "degraded",
+   "GAL_E5a": "unreliable",
+   "GAL_E5b": "unreliable",
+   "GAL_E6": "unreliable"
+  },
+  "verdict": "GPS L2, GPS L5, Galileo E5a, Galileo E5b, Galileo E6 unreliable; GPS L1, Galileo E1 degraded"
+ },
+ {
+  "station_id": "VAIN00LVA",
+  "start": "2026-12-04T23:05:00Z",
+  "end": "2026-12-04T23:12:00Z",
+  "duration_min": 7,
+  "severity": "low",
+  "drop_db": {
+   "GPS_L1": -2.3,
+   "GPS_L2": -3.4,
+   "GPS_L5": -6.9,
+   "GAL_E1": -1.5,
+   "GAL_E5a": -6.4,
+   "GAL_E5b": -3.7,
+   "GAL_E6": -2.5
+  },
+  "peak_drop_db": {
+   "GPS_L1": -3.5,
+   "GPS_L2": -4.2,
+   "GPS_L5": -7.5,
+   "GAL_E1": -3.2,
+   "GAL_E5a": -7.5,
+   "GAL_E5b": -4.0,
+   "GAL_E6": -3.0
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "usable",
+   "GPS_L2": "degraded",
+   "GPS_L5": "unreliable",
+   "GAL_E1": "usable",
+   "GAL_E5a": "unreliable",
+   "GAL_E5b": "degraded",
+   "GAL_E6": "usable"
+  },
+  "verdict": "GPS L5, Galileo E5a unreliable; GPS L2, Galileo E5b degraded; GPS L1, Galileo E1, Galileo E6 usable"
+ },
+ {
+  "station_id": "VAIN00LVA",
+  "start": "2026-12-04T23:22:00Z",
+  "end": "2026-12-04T23:28:00Z",
+  "duration_min": 6,
+  "severity": "low",
+  "drop_db": {
+   "GPS_L1": -1.8,
+   "GPS_L2": -2.3,
+   "GPS_L5": -7.1,
+   "GAL_E1": -0.5,
+   "GAL_E5a": -6.0,
+   "GAL_E5b": -3.3,
+   "GAL_E6": -2.0
+  },
+  "peak_drop_db": {
+   "GPS_L1": -2.3,
+   "GPS_L2": -3.0,
+   "GPS_L5": -8.2,
+   "GAL_E1": -0.7,
+   "GAL_E5a": -6.8,
+   "GAL_E5b": -3.8,
+   "GAL_E6": -2.5
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "usable",
+   "GPS_L2": "usable",
+   "GPS_L5": "unreliable",
+   "GAL_E1": "usable",
+   "GAL_E5a": "unreliable",
+   "GAL_E5b": "degraded",
+   "GAL_E6": "usable"
+  },
+  "verdict": "GPS L5, Galileo E5a unreliable; Galileo E5b degraded; GPS L1, GPS L2, Galileo E1, Galileo E6 usable"
+ },
+ {
+  "station_id": "VAIN00LVA",
+  "start": "2026-12-05T00:34:00Z",
+  "end": "2026-12-05T00:49:00Z",
+  "duration_min": 15,
+  "severity": "low",
+  "drop_db": {
+   "GPS_L1": -2.4,
+   "GPS_L2": -3.3,
+   "GPS_L5": -7.4,
+   "GAL_E1": -0.9,
+   "GAL_E5a": -6.1,
+   "GAL_E5b": -3.8,
+   "GAL_E6": -2.4
+  },
+  "peak_drop_db": {
+   "GPS_L1": -3.9,
+   "GPS_L2": -5.0,
+   "GPS_L5": -8.7,
+   "GAL_E1": -2.4,
+   "GAL_E5a": -7.1,
+   "GAL_E5b": -4.9,
+   "GAL_E6": -3.5
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "usable",
+   "GPS_L2": "degraded",
+   "GPS_L5": "unreliable",
+   "GAL_E1": "usable",
+   "GAL_E5a": "unreliable",
+   "GAL_E5b": "degraded",
+   "GAL_E6": "usable"
+  },
+  "verdict": "GPS L5, Galileo E5a unreliable; GPS L2, Galileo E5b degraded; GPS L1, Galileo E1, Galileo E6 usable"
+ },
+ {
+  "station_id": "VAIN00LVA",
+  "start": "2026-12-05T00:52:00Z",
+  "end": "2026-12-05T00:57:00Z",
+  "duration_min": 5,
+  "severity": "low",
+  "drop_db": {
+   "GPS_L1": -3.3,
+   "GPS_L2": -5.3,
+   "GPS_L5": -8.6,
+   "GAL_E1": -1.9,
+   "GAL_E5a": -6.9,
+   "GAL_E5b": -4.7,
+   "GAL_E6": -3.2
+  },
+  "peak_drop_db": {
+   "GPS_L1": -4.5,
+   "GPS_L2": -5.9,
+   "GPS_L5": -8.9,
+   "GAL_E1": -3.1,
+   "GAL_E5a": -7.7,
+   "GAL_E5b": -5.1,
+   "GAL_E6": -3.9
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "degraded",
+   "GPS_L2": "degraded",
+   "GPS_L5": "unreliable",
+   "GAL_E1": "usable",
+   "GAL_E5a": "unreliable",
+   "GAL_E5b": "degraded",
+   "GAL_E6": "degraded"
+  },
+  "verdict": "GPS L5, Galileo E5a unreliable; GPS L1, GPS L2, Galileo E5b, Galileo E6 degraded; Galileo E1 usable"
+ },
+ {
+  "station_id": "VAIN00LVA",
+  "start": "2026-12-05T01:10:00Z",
+  "end": "2026-12-05T01:24:00Z",
+  "duration_min": 14,
+  "severity": "medium",
+  "drop_db": {
+   "GPS_L1": -5.0,
+   "GPS_L2": -6.7,
+   "GPS_L5": -7.8,
+   "GAL_E1": -3.8,
+   "GAL_E5a": -9.6,
+   "GAL_E5b": -6.9,
+   "GAL_E6": -4.5
+  },
+  "peak_drop_db": {
+   "GPS_L1": -6.9,
+   "GPS_L2": -8.3,
+   "GPS_L5": -9.4,
+   "GAL_E1": -5.8,
+   "GAL_E5a": -10.8,
+   "GAL_E5b": -8.0,
+   "GAL_E6": -6.0
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "degraded",
+   "GPS_L2": "unreliable",
+   "GPS_L5": "unreliable",
+   "GAL_E1": "degraded",
+   "GAL_E5a": "unreliable",
+   "GAL_E5b": "unreliable",
+   "GAL_E6": "degraded"
+  },
+  "verdict": "GPS L2, GPS L5, Galileo E5a, Galileo E5b unreliable; GPS L1, Galileo E1, Galileo E6 degraded"
+ },
+ {
+  "station_id": "VAIN00LVA",
+  "start": "2026-12-05T05:17:00Z",
+  "end": "2026-12-05T05:40:00Z",
+  "duration_min": 23,
+  "severity": "medium",
+  "drop_db": {
+   "GPS_L1": -3.4,
+   "GPS_L2": -4.5,
+   "GPS_L5": -9.4,
+   "GAL_E1": -4.9,
+   "GAL_E5a": -10.6,
+   "GAL_E5b": -8.1,
+   "GAL_E6": -5.9
+  },
+  "peak_drop_db": {
+   "GPS_L1": -4.6,
+   "GPS_L2": -6.4,
+   "GPS_L5": -11.1,
+   "GAL_E1": -5.9,
+   "GAL_E5a": -12.5,
+   "GAL_E5b": -10.2,
+   "GAL_E6": -7.1
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "degraded",
+   "GPS_L2": "degraded",
+   "GPS_L5": "unreliable",
+   "GAL_E1": "degraded",
+   "GAL_E5a": "unreliable",
+   "GAL_E5b": "unreliable",
+   "GAL_E6": "degraded"
+  },
+  "verdict": "GPS L5, Galileo E5a, Galileo E5b unreliable; GPS L1, GPS L2, Galileo E1, Galileo E6 degraded"
+ },
+ {
+  "station_id": "VAIN00LVA",
+  "start": "2026-12-05T05:43:00Z",
+  "end": "2026-12-05T05:57:00Z",
+  "duration_min": 14,
+  "severity": "low",
+  "drop_db": {
+   "GPS_L1": -1.1,
+   "GPS_L2": -1.7,
+   "GPS_L5": -6.7,
+   "GAL_E1": -2.8,
+   "GAL_E5a": -7.8,
+   "GAL_E5b": -5.4,
+   "GAL_E6": -3.6
+  },
+  "peak_drop_db": {
+   "GPS_L1": -2.6,
+   "GPS_L2": -3.4,
+   "GPS_L5": -8.6,
+   "GAL_E1": -4.0,
+   "GAL_E5a": -9.8,
+   "GAL_E5b": -7.1,
+   "GAL_E6": -5.5
+  },
+  "lost_lock": [],
+  "status": {
+   "GPS_L1": "usable",
+   "GPS_L2": "usable",
+   "GPS_L5": "unreliable",
+   "GAL_E1": "usable",
+   "GAL_E5a": "unreliable",
+   "GAL_E5b": "degraded",
+   "GAL_E6": "degraded"
+  },
+  "verdict": "GPS L5, Galileo E5a unreliable; Galileo E5b, Galileo E6 degraded; GPS L1, GPS L2, Galileo E1 usable"
  }
 ]
