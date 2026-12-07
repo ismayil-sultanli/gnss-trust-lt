@@ -397,7 +397,7 @@
     "GPS_L1": 0.1,
     "GPS_L2": 0.2,
     "GPS_L5": 0.1,
-    "GAL_E1": -0.2,
+    "GAL_E1": -0.1,
     "GAL_E5a": -0.2,
     "GAL_E5b": -0.3,
     "GAL_E6": -0.3
@@ -406,9 +406,9 @@
     "GPS_L1": 0.1,
     "GPS_L2": 0.0,
     "GPS_L5": 0.0,
-    "GAL_E1": -0.6,
-    "GAL_E5a": -0.7,
-    "GAL_E5b": -0.9,
+    "GAL_E1": -0.4,
+    "GAL_E5a": -0.6,
+    "GAL_E5b": -0.8,
     "GAL_E6": -0.9
    },
    "coverage": 1.0,
@@ -418,7 +418,7 @@
    "GPS_L1": 0.1,
    "GPS_L2": 0.2,
    "GPS_L5": 0.1,
-   "GAL_E1": -0.2,
+   "GAL_E1": -0.1,
    "GAL_E5a": -0.2,
    "GAL_E5b": -0.3,
    "GAL_E6": -0.3
@@ -867,17 +867,17 @@
     "GPS_L2": 0.2,
     "GPS_L5": 0.3,
     "GAL_E1": -0.3,
-    "GAL_E5a": -0.7,
-    "GAL_E5b": -0.6,
+    "GAL_E5a": -0.6,
+    "GAL_E5b": -0.5,
     "GAL_E6": -0.7
    },
    "worst_5min": {
     "GPS_L1": 0.0,
     "GPS_L2": 0.1,
     "GPS_L5": 0.0,
-    "GAL_E1": -0.7,
-    "GAL_E5a": -1.1,
-    "GAL_E5b": -0.9,
+    "GAL_E1": -0.5,
+    "GAL_E5a": -0.9,
+    "GAL_E5b": -0.7,
     "GAL_E6": -1.2
    },
    "coverage": 1.0,
@@ -888,8 +888,8 @@
    "GPS_L2": 0.2,
    "GPS_L5": 0.3,
    "GAL_E1": -0.3,
-   "GAL_E5a": -0.7,
-   "GAL_E5b": -0.6,
+   "GAL_E5a": -0.6,
+   "GAL_E5b": -0.5,
    "GAL_E6": -0.7
   },
   "source": "air",
@@ -1233,9 +1233,9 @@
     "GPS_L1": 0.1,
     "GPS_L2": 0.1,
     "GPS_L5": 0.2,
-    "GAL_E1": -0.3,
-    "GAL_E5a": -0.2,
-    "GAL_E5b": -0.1,
+    "GAL_E1": -0.2,
+    "GAL_E5a": -0.1,
+    "GAL_E5b": -0.0,
     "GAL_E6": -0.2
    },
    "worst_5min": {
@@ -1243,7 +1243,7 @@
     "GPS_L2": 0.0,
     "GPS_L5": 0.0,
     "GAL_E1": -0.6,
-    "GAL_E5a": -0.7,
+    "GAL_E5a": -0.6,
     "GAL_E5b": -0.4,
     "GAL_E6": -0.8
    },
@@ -1254,9 +1254,9 @@
    "GPS_L1": 0.1,
    "GPS_L2": 0.1,
    "GPS_L5": 0.2,
-   "GAL_E1": -0.3,
-   "GAL_E5a": -0.2,
-   "GAL_E5b": -0.1,
+   "GAL_E1": -0.2,
+   "GAL_E5a": -0.1,
+   "GAL_E5b": -0.0,
    "GAL_E6": -0.2
   },
   "source": "air",
@@ -1949,7 +1949,7 @@
     "GPS_L5": 0.1,
     "GAL_E1": -0.2,
     "GAL_E5a": -0.2,
-    "GAL_E5b": -0.4,
+    "GAL_E5b": -0.3,
     "GAL_E6": -0.3
    },
    "worst_5min": {
@@ -1957,8 +1957,8 @@
     "GPS_L2": 0.0,
     "GPS_L5": 0.0,
     "GAL_E1": -0.8,
-    "GAL_E5a": -0.8,
-    "GAL_E5b": -1.0,
+    "GAL_E5a": -0.7,
+    "GAL_E5b": -0.8,
     "GAL_E6": -0.8
    },
    "coverage": 1.0,
@@ -1970,7 +1970,7 @@
    "GPS_L5": 0.1,
    "GAL_E1": -0.2,
    "GAL_E5a": -0.2,
-   "GAL_E5b": -0.4,
+   "GAL_E5b": -0.3,
    "GAL_E6": -0.3
   },
   "source": "air",
@@ -2605,18 +2605,18 @@
     "GPS_L1": 0.2,
     "GPS_L2": 0.2,
     "GPS_L5": 0.2,
-    "GAL_E1": -0.2,
+    "GAL_E1": -0.1,
     "GAL_E5a": -0.3,
-    "GAL_E5b": -0.3,
+    "GAL_E5b": -0.2,
     "GAL_E6": -0.3
    },
    "worst_5min": {
     "GPS_L1": 0.1,
     "GPS_L2": 0.0,
     "GPS_L5": -0.1,
-    "GAL_E1": -0.5,
+    "GAL_E1": -0.3,
     "GAL_E5a": -0.8,
-    "GAL_E5b": -0.5,
+    "GAL_E5b": -0.4,
     "GAL_E6": -0.5
    },
    "coverage": 1.0,
@@ -2626,9 +2626,9 @@
    "GPS_L1": 0.2,
    "GPS_L2": 0.2,
    "GPS_L5": 0.2,
-   "GAL_E1": -0.2,
+   "GAL_E1": -0.1,
    "GAL_E5a": -0.3,
-   "GAL_E5b": -0.3,
+   "GAL_E5b": -0.2,
    "GAL_E6": -0.3
   },
   "source": "air",
@@ -3053,17 +3053,17 @@
     "GPS_L2": 0.2,
     "GPS_L5": 0.2,
     "GAL_E1": 0.0,
-    "GAL_E5a": -0.1,
-    "GAL_E5b": -0.0,
+    "GAL_E5a": -0.0,
+    "GAL_E5b": 0.0,
     "GAL_E6": -0.0
    },
    "worst_5min": {
     "GPS_L1": 0.0,
     "GPS_L2": 0.0,
     "GPS_L5": 0.0,
-    "GAL_E1": -0.5,
-    "GAL_E5a": -0.7,
-    "GAL_E5b": -0.7,
+    "GAL_E1": -0.4,
+    "GAL_E5a": -0.5,
+    "GAL_E5b": -0.5,
     "GAL_E6": -0.7
    },
    "coverage": 1.0,
@@ -3074,8 +3074,8 @@
    "GPS_L2": 0.2,
    "GPS_L5": 0.2,
    "GAL_E1": 0.0,
-   "GAL_E5a": -0.1,
-   "GAL_E5b": -0.0,
+   "GAL_E5a": -0.0,
+   "GAL_E5b": 0.0,
    "GAL_E6": -0.0
   },
   "source": "air",
@@ -3345,7 +3345,7 @@
     "GPS_L2": 0.0,
     "GPS_L5": -0.1,
     "GAL_E1": 0.1,
-    "GAL_E5a": 0.2,
+    "GAL_E5a": 0.3,
     "GAL_E5b": 0.3,
     "GAL_E6": 0.0
    },
@@ -4414,16 +4414,16 @@
     "GPS_L1": 0.2,
     "GPS_L2": 0.2,
     "GPS_L5": 0.1,
-    "GAL_E1": -0.4,
-    "GAL_E5a": -0.8,
-    "GAL_E5b": -0.7,
+    "GAL_E1": -0.5,
+    "GAL_E5a": -0.9,
+    "GAL_E5b": -0.8,
     "GAL_E6": -0.9
    },
    "worst_5min": {
     "GPS_L1": 0.0,
     "GPS_L2": 0.0,
     "GPS_L5": 0.0,
-    "GAL_E1": -0.7,
+    "GAL_E1": -0.8,
     "GAL_E5a": -1.4,
     "GAL_E5b": -1.1,
     "GAL_E6": -1.4
@@ -4435,9 +4435,9 @@
    "GPS_L1": 0.2,
    "GPS_L2": 0.2,
    "GPS_L5": 0.1,
-   "GAL_E1": -0.4,
-   "GAL_E5a": -0.8,
-   "GAL_E5b": -0.7,
+   "GAL_E1": -0.5,
+   "GAL_E5a": -0.9,
+   "GAL_E5b": -0.8,
    "GAL_E6": -0.9
   },
   "source": "air",
@@ -4976,8 +4976,8 @@
     "GPS_L2": 0.1,
     "GPS_L5": 0.1,
     "GAL_E1": -0.1,
-    "GAL_E5a": -0.0,
-    "GAL_E5b": -0.1,
+    "GAL_E5a": 0.0,
+    "GAL_E5b": -0.0,
     "GAL_E6": -0.2
    },
    "worst_5min": {
@@ -4985,8 +4985,8 @@
     "GPS_L2": -0.1,
     "GPS_L5": -0.1,
     "GAL_E1": -0.6,
-    "GAL_E5a": -0.4,
-    "GAL_E5b": -0.5,
+    "GAL_E5a": -0.3,
+    "GAL_E5b": -0.4,
     "GAL_E6": -0.7
    },
    "coverage": 1.0,
@@ -4997,8 +4997,8 @@
    "GPS_L2": 0.1,
    "GPS_L5": 0.1,
    "GAL_E1": -0.1,
-   "GAL_E5a": -0.0,
-   "GAL_E5b": -0.1,
+   "GAL_E5a": 0.0,
+   "GAL_E5b": -0.0,
    "GAL_E6": -0.2
   },
   "source": "air",
@@ -5298,7 +5298,7 @@
     "GPS_L1": -0.1,
     "GPS_L2": 0.0,
     "GPS_L5": 0.0,
-    "GAL_E1": -0.5,
+    "GAL_E1": -0.4,
     "GAL_E5a": -0.1,
     "GAL_E5b": -0.3,
     "GAL_E6": -0.5
@@ -5873,12 +5873,12 @@
     "GAL_E6": -0.0
    },
    "worst_5min": {
-    "GPS_L1": -0.1,
+    "GPS_L1": 0.0,
     "GPS_L2": 0.0,
     "GPS_L5": 0.0,
     "GAL_E1": -0.3,
     "GAL_E5a": -0.2,
-    "GAL_E5b": -0.3,
+    "GAL_E5b": -0.4,
     "GAL_E6": -0.4
    },
    "coverage": 1.0,
@@ -5932,8 +5932,8 @@
     "GPS_L1": 0.2,
     "GPS_L2": 0.1,
     "GPS_L5": 0.2,
-    "GAL_E1": 0.4,
-    "GAL_E5a": 0.1,
+    "GAL_E1": 0.3,
+    "GAL_E5a": 0.2,
     "GAL_E5b": 0.1,
     "GAL_E6": 0.2
    },
@@ -5953,8 +5953,8 @@
    "GPS_L1": 0.2,
    "GPS_L2": 0.1,
    "GPS_L5": 0.2,
-   "GAL_E1": 0.4,
-   "GAL_E5a": 0.1,
+   "GAL_E1": 0.3,
+   "GAL_E5a": 0.2,
    "GAL_E5b": 0.1,
    "GAL_E6": 0.2
   },
@@ -6529,7 +6529,7 @@
  },
  {
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-06T12:00:00Z",
+  "end": "2026-12-07T03:00:00Z",
   "source": "ground",
   "station_id": "KURE00EST",
   "h3": [
@@ -6540,13 +6540,13 @@
    "GPS_L1": -0.1,
    "GPS_L2": -0.0,
    "GPS_L5": -0.1,
-   "GAL_E1": -0.0,
-   "GAL_E5a": -0.0,
+   "GAL_E1": -0.1,
+   "GAL_E5a": -0.1,
    "GAL_E5b": -0.1,
    "GAL_E6": null
   },
   "peak_drop_db": {
-   "GPS_L1": -1.5,
+   "GPS_L1": -1.7,
    "GPS_L2": -1.9,
    "GPS_L5": -2.3,
    "GAL_E1": -1.7,
@@ -6566,7 +6566,7 @@
   "lost_lock": [
    "GAL_E6"
   ],
-  "duration_min": 4441,
+  "duration_min": 5341,
   "air_daily": {
    "source": "GPSJam",
    "day": "2026-12-03",
@@ -6578,7 +6578,7 @@
  },
  {
   "start": "2026-12-03T09:59:00Z",
-  "end": "2026-12-06T00:00:00Z",
+  "end": "2026-12-07T03:00:00Z",
   "source": "ground",
   "station_id": "SUR400EST",
   "h3": [
@@ -6586,7 +6586,7 @@
   ],
   "severity": "high",
   "drop_db": {
-   "GPS_L1": -0.1,
+   "GPS_L1": -0.0,
    "GPS_L2": -0.0,
    "GPS_L5": -0.1,
    "GAL_E1": -0.0,
@@ -6599,7 +6599,7 @@
    "GPS_L2": -1.6,
    "GPS_L5": -2.2,
    "GAL_E1": -1.6,
-   "GAL_E5a": -1.9,
+   "GAL_E5a": -2.1,
    "GAL_E5b": -1.8,
    "GAL_E6": null
   },
@@ -6615,7 +6615,7 @@
   "lost_lock": [
    "GAL_E6"
   ],
-  "duration_min": 3721,
+  "duration_min": 5341,
   "air_daily": {
    "source": "GPSJam",
    "day": "2026-12-03",
@@ -6649,7 +6649,7 @@
    "GPS_L5": -3.2,
    "GAL_E1": -1.7,
    "GAL_E5a": -1.8,
-   "GAL_E5b": -1.6,
+   "GAL_E5b": -1.5,
    "GAL_E6": null
   },
   "status": {
@@ -7484,7 +7484,7 @@
  },
  {
   "start": "2026-12-04T23:59:00Z",
-  "end": "2026-12-06T00:00:00Z",
+  "end": "2026-12-07T03:00:00Z",
   "source": "ground",
   "station_id": "TOR300EST",
   "h3": [
@@ -7494,19 +7494,19 @@
   "drop_db": {
    "GPS_L1": -0.1,
    "GPS_L2": -0.0,
-   "GPS_L5": -0.1,
+   "GPS_L5": -0.0,
    "GAL_E1": -0.1,
-   "GAL_E5a": 0.0,
-   "GAL_E5b": -0.0,
+   "GAL_E5a": -0.0,
+   "GAL_E5b": -0.1,
    "GAL_E6": null
   },
   "peak_drop_db": {
-   "GPS_L1": -0.6,
+   "GPS_L1": -0.8,
    "GPS_L2": -0.7,
-   "GPS_L5": -2.6,
+   "GPS_L5": -2.9,
    "GAL_E1": -1.2,
-   "GAL_E5a": -1.3,
-   "GAL_E5b": -1.5,
+   "GAL_E5a": -1.9,
+   "GAL_E5b": -1.8,
    "GAL_E6": null
   },
   "status": {
@@ -7521,7 +7521,7 @@
   "lost_lock": [
    "GAL_E6"
   ],
-  "duration_min": 1441,
+  "duration_min": 3061,
   "air_daily": {
    "source": "GPSJam",
    "day": "2026-12-04",
@@ -7541,22 +7541,22 @@
   ],
   "severity": "low",
   "drop_db": {
-   "GPS_L1": -2.4,
+   "GPS_L1": -2.3,
    "GPS_L2": -3.3,
    "GPS_L5": -7.3,
-   "GAL_E1": -0.8,
-   "GAL_E5a": -6.0,
+   "GAL_E1": -0.9,
+   "GAL_E5a": -6.1,
    "GAL_E5b": -3.8,
-   "GAL_E6": -2.3
+   "GAL_E6": -2.4
   },
   "peak_drop_db": {
    "GPS_L1": -3.9,
    "GPS_L2": -5.0,
-   "GPS_L5": -8.7,
-   "GAL_E1": -2.3,
+   "GPS_L5": -8.6,
+   "GAL_E1": -2.4,
    "GAL_E5a": -7.1,
-   "GAL_E5b": -4.8,
-   "GAL_E6": -3.4
+   "GAL_E5b": -4.9,
+   "GAL_E6": -3.5
   },
   "status": {
    "GPS_L1": "usable",
@@ -7588,22 +7588,22 @@
   ],
   "severity": "low",
   "drop_db": {
-   "GPS_L1": -3.2,
-   "GPS_L2": -5.3,
+   "GPS_L1": -3.3,
+   "GPS_L2": -5.2,
    "GPS_L5": -8.6,
    "GAL_E1": -1.9,
    "GAL_E5a": -6.9,
-   "GAL_E5b": -4.6,
-   "GAL_E6": -3.1
+   "GAL_E5b": -4.7,
+   "GAL_E6": -3.2
   },
   "peak_drop_db": {
    "GPS_L1": -4.5,
    "GPS_L2": -5.9,
    "GPS_L5": -8.9,
    "GAL_E1": -3.1,
-   "GAL_E5a": -7.6,
+   "GAL_E5a": -7.7,
    "GAL_E5b": -5.1,
-   "GAL_E6": -3.8
+   "GAL_E6": -3.9
   },
   "status": {
    "GPS_L1": "degraded",
@@ -7637,20 +7637,20 @@
   "drop_db": {
    "GPS_L1": -5.0,
    "GPS_L2": -6.7,
-   "GPS_L5": -7.8,
+   "GPS_L5": -7.7,
    "GAL_E1": -3.8,
    "GAL_E5a": -9.6,
-   "GAL_E5b": -6.8,
+   "GAL_E5b": -6.9,
    "GAL_E6": -4.5
   },
   "peak_drop_db": {
    "GPS_L1": -6.9,
    "GPS_L2": -8.3,
-   "GPS_L5": -9.4,
-   "GAL_E1": -5.7,
-   "GAL_E5a": -10.7,
+   "GPS_L5": -9.3,
+   "GAL_E1": -5.8,
+   "GAL_E5a": -10.8,
    "GAL_E5b": -8.0,
-   "GAL_E6": -5.9
+   "GAL_E6": -6.0
   },
   "status": {
    "GPS_L1": "degraded",
@@ -7767,55 +7767,6 @@
   "event_id": "EV-167"
  },
  {
-  "start": "2026-12-06T15:59:00Z",
-  "end": "2026-12-06T18:00:00Z",
-  "source": "ground",
-  "station_id": "KURE00EST",
-  "h3": [
-   "84089e5ffffffff"
-  ],
-  "severity": "high",
-  "drop_db": {
-   "GPS_L1": -0.1,
-   "GPS_L2": -0.1,
-   "GPS_L5": -0.1,
-   "GAL_E1": -0.1,
-   "GAL_E5a": -0.2,
-   "GAL_E5b": -0.4,
-   "GAL_E6": null
-  },
-  "peak_drop_db": {
-   "GPS_L1": -1.7,
-   "GPS_L2": -1.2,
-   "GPS_L5": -0.9,
-   "GAL_E1": -1.6,
-   "GAL_E5a": -0.6,
-   "GAL_E5b": -0.8,
-   "GAL_E6": null
-  },
-  "status": {
-   "GPS_L1": "usable",
-   "GPS_L2": "usable",
-   "GPS_L5": "usable",
-   "GAL_E1": "usable",
-   "GAL_E5a": "usable",
-   "GAL_E5b": "usable",
-   "GAL_E6": "unreliable"
-  },
-  "lost_lock": [
-   "GAL_E6"
-  ],
-  "duration_min": 121,
-  "air_daily": {
-   "source": "GPSJam",
-   "day": "2026-12-06",
-   "red_cells_150km": 3,
-   "cells_150km": 49
-  },
-  "verdict": "Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Kuressaare; daily air map (GPSJam) 2026-12-06: 3 red cells within 150 km (other days 2–19; interference in the area is recurring)",
-  "event_id": "EV-168"
- },
- {
   "start": "2026-12-06T20:00:00Z",
   "end": "2026-12-06T21:00:00Z",
   "source": "air",
@@ -7828,7 +7779,7 @@
    "spoof_aircraft": 1
   },
   "verdict": "Possible GNSS spoofing: 1 aircraft reported an impossible position jump (> 1,200 km/h) — treat satellite positions here as untrusted; ground station Biala Podlaska (40 km): all signals usable",
-  "event_id": "EV-169",
+  "event_id": "EV-168",
   "duration_min": 60
  }
 ]

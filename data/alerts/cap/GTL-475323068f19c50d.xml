@@ -2,7 +2,7 @@
 <alert xmlns="urn:oasis:names:tc:emergency:cap:1.2">
   <identifier>GTL-475323068f19c50d</identifier>
   <sender>gnss-trust-lt@users.noreply.github.com</sender>
-  <sent>2026-12-07T03:27:18-00:00</sent>
+  <sent>2026-12-07T03:52:30-00:00</sent>
   <status>Test</status>
   <msgType>Alert</msgType>
   <scope>Public</scope>
@@ -16,7 +16,7 @@
     <severity>Severe</severity>
     <certainty>Observed</certainty>
     <effective>2026-12-03T09:59:00-00:00</effective>
-    <expires>2026-12-06T13:00:00-00:00</expires>
+    <expires>2026-12-07T04:00:00-00:00</expires>
     <senderName>GNSS Trust LT</senderName>
     <headline>GNSS interference 2026-12-03 09:59 UTC</headline>
     <description>Galileo E6 unreliable; GPS L1, GPS L2, GPS L5, Galileo E1, Galileo E5a, Galileo E5b usable — ground station Kuressaare; daily air map (GPSJam) 2026-12-03: 3 red cells within 150 km (other days 2–19; interference in the area is recurring) Source: ground data (GNSS Trust LT). Research output of the CASSINI Hackathon project GNSS Trust LT — NOT an official warning.</description>
